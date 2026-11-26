@@ -1,0 +1,3495 @@
+[
+  {
+    "groups": [
+      [
+        "REC_0000232",
+        "REC_0000239",
+        "REC_0000236",
+        "REC_0011718",
+        "REC_0000240",
+        "REC_0000237",
+        "REC_0000234",
+        "REC_0000238",
+        "REC_0000235",
+        "REC_0000233",
+        "REC_0005853",
+        "REC_0005856",
+        "REC_0005854",
+        "REC_0005851",
+        "REC_0005852",
+        "REC_0005855",
+        "REC_0005850"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 24,
+    "latency": 0.00013208389282226562
+  },
+  {
+    "groups": [
+      [
+        "REC_0000302",
+        "REC_0000298",
+        "REC_0000300",
+        "REC_0000303",
+        "REC_0000301",
+        "REC_0000299",
+        "REC_0000295",
+        "REC_0000297",
+        "REC_0011675",
+        "REC_0000296",
+        "REC_0000304",
+        "REC_0000430",
+        "REC_0000425",
+        "REC_0000423",
+        "REC_0000427",
+        "REC_0000424",
+        "REC_0000426",
+        "REC_0000428",
+        "REC_0000421",
+        "REC_0000429",
+        "REC_0000422"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 31,
+    "latency": 9.72747802734375e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0000551",
+        "REC_0000550",
+        "REC_0011709",
+        "REC_0000549",
+        "REC_0000553",
+        "REC_0000555",
+        "REC_0000554",
+        "REC_0000552",
+        "REC_0003975",
+        "REC_0003968",
+        "REC_0003969",
+        "REC_0003973",
+        "REC_0003971",
+        "REC_0003972",
+        "REC_0003970",
+        "REC_0003967",
+        "REC_0003974"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 57,
+    "latency": 6.818771362304688e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0000752",
+        "REC_0000757",
+        "REC_0011688",
+        "REC_0000756",
+        "REC_0000755",
+        "REC_0000751",
+        "REC_0000753",
+        "REC_0000750",
+        "REC_0000754",
+        "REC_0000758",
+        "REC_0001181",
+        "REC_0001178",
+        "REC_0001185",
+        "REC_0001184",
+        "REC_0001182",
+        "REC_0001183",
+        "REC_0001179",
+        "REC_0001176",
+        "REC_0001180",
+        "REC_0001177"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 79,
+    "latency": 8.320808410644531e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0000803",
+        "REC_0000798",
+        "REC_0000797",
+        "REC_0000796",
+        "REC_0000802",
+        "REC_0000801",
+        "REC_0011707",
+        "REC_0000800",
+        "REC_0000799",
+        "REC_0005886",
+        "REC_0005887",
+        "REC_0005891",
+        "REC_0005890",
+        "REC_0005885",
+        "REC_0005889",
+        "REC_0005884",
+        "REC_0005892",
+        "REC_0005888"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 84,
+    "latency": 7.510185241699219e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0000869",
+        "REC_0000873",
+        "REC_0000864",
+        "REC_0011719",
+        "REC_0000866",
+        "REC_0000865",
+        "REC_0000875",
+        "REC_0000867",
+        "REC_0000872",
+        "REC_0000874",
+        "REC_0000863",
+        "REC_0000870",
+        "REC_0000868",
+        "REC_0000862",
+        "REC_0000871",
+        "REC_0005894",
+        "REC_0005897",
+        "REC_0005896",
+        "REC_0005900",
+        "REC_0005899",
+        "REC_0005893",
+        "REC_0005895",
+        "REC_0005901",
+        "REC_0005898"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 91,
+    "latency": 0.00010824203491210938
+  },
+  {
+    "groups": [
+      [
+        "REC_0000885",
+        "REC_0000889",
+        "REC_0000886",
+        "REC_0000884",
+        "REC_0011702",
+        "REC_0000887",
+        "REC_0000888",
+        "REC_0006959",
+        "REC_0006963",
+        "REC_0006960",
+        "REC_0006964",
+        "REC_0006961",
+        "REC_0006958",
+        "REC_0006962"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 93,
+    "latency": 5.245208740234375e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0001449",
+        "REC_0001455",
+        "REC_0001451",
+        "REC_0011704",
+        "REC_0001454",
+        "REC_0001453",
+        "REC_0001457",
+        "REC_0001456",
+        "REC_0001452",
+        "REC_0001450",
+        "REC_0001020",
+        "REC_0001019",
+        "REC_0001023",
+        "REC_0001025",
+        "REC_0011696",
+        "REC_0001022",
+        "REC_0001026",
+        "REC_0001018",
+        "REC_0001021",
+        "REC_0001024",
+        "REC_0011612",
+        "REC_0011611",
+        "REC_0011613",
+        "REC_0011617",
+        "REC_0011610",
+        "REC_0011608",
+        "REC_0011615",
+        "REC_0011609",
+        "REC_0011616",
+        "REC_0011614"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 107,
+    "latency": 0.00014066696166992188
+  },
+  {
+    "groups": [
+      [
+        "REC_0009857",
+        "REC_0009852",
+        "REC_0009855",
+        "REC_0009858",
+        "REC_0009854",
+        "REC_0009853",
+        "REC_0011711",
+        "REC_0009850",
+        "REC_0009859",
+        "REC_0009856",
+        "REC_0009860",
+        "REC_0009851",
+        "REC_0001063",
+        "REC_0001064",
+        "REC_0001060",
+        "REC_0001058",
+        "REC_0001061",
+        "REC_0001062",
+        "REC_0001059"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 112,
+    "latency": 0.0001163482666015625
+  },
+  {
+    "groups": [
+      [
+        "REC_0008156",
+        "REC_0008157",
+        "REC_0008155",
+        "REC_0011679",
+        "REC_0008158",
+        "REC_0008159",
+        "REC_0008153",
+        "REC_0008152",
+        "REC_0008154",
+        "REC_0001206",
+        "REC_0001205",
+        "REC_0001209",
+        "REC_0001203",
+        "REC_0001208",
+        "REC_0001210",
+        "REC_0001211",
+        "REC_0001207",
+        "REC_0001204"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 127,
+    "latency": 6.747245788574219e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0001483",
+        "REC_0001484",
+        "REC_0001480",
+        "REC_0001488",
+        "REC_0001482",
+        "REC_0001230",
+        "REC_0001487",
+        "REC_0001222",
+        "REC_0001224",
+        "REC_0001227",
+        "REC_0001481",
+        "REC_0001489",
+        "REC_0001223",
+        "REC_0001225",
+        "REC_0001485",
+        "REC_0001228",
+        "REC_0001486",
+        "REC_0001229",
+        "REC_0001221",
+        "REC_0001226"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 129,
+    "latency": 0.00010180473327636719
+  },
+  {
+    "groups": [
+      [
+        "REC_0001423",
+        "REC_0001425",
+        "REC_0001628",
+        "REC_0001621",
+        "REC_0001421",
+        "REC_0001624",
+        "REC_0001625",
+        "REC_0001252",
+        "REC_0001254",
+        "REC_0001259",
+        "REC_0001618",
+        "REC_0001617",
+        "REC_0001426",
+        "REC_0001620",
+        "REC_0001619",
+        "REC_0001422",
+        "REC_0001261",
+        "REC_0001626",
+        "REC_0001428",
+        "REC_0001627",
+        "REC_0001622",
+        "REC_0001256",
+        "REC_0001427",
+        "REC_0001253",
+        "REC_0001262",
+        "REC_0001257",
+        "REC_0001623",
+        "REC_0001255",
+        "REC_0001429",
+        "REC_0001430",
+        "REC_0001260",
+        "REC_0001424",
+        "REC_0001616",
+        "REC_0001629",
+        "REC_0001258"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 132,
+    "latency": 0.00021338462829589844
+  },
+  {
+    "groups": [
+      [
+        "REC_0005472",
+        "REC_0005467",
+        "REC_0011676",
+        "REC_0005473",
+        "REC_0005474",
+        "REC_0005471",
+        "REC_0005470",
+        "REC_0005468",
+        "REC_0005466",
+        "REC_0005469",
+        "REC_0001272",
+        "REC_0001276",
+        "REC_0001279",
+        "REC_0001275",
+        "REC_0001273",
+        "REC_0001280",
+        "REC_0001278",
+        "REC_0001281",
+        "REC_0001277",
+        "REC_0001282",
+        "REC_0001271",
+        "REC_0001274"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 134,
+    "latency": 9.5367431640625e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0001659",
+        "REC_0001664",
+        "REC_0001663",
+        "REC_0001662",
+        "REC_0001660",
+        "REC_0001661",
+        "REC_0001658",
+        "REC_0001292",
+        "REC_0001296",
+        "REC_0001291",
+        "REC_0001298",
+        "REC_0001301",
+        "REC_0001295",
+        "REC_0001300",
+        "REC_0001293",
+        "REC_0001294",
+        "REC_0001299",
+        "REC_0001297"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 136,
+    "latency": 7.62939453125e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0001316",
+        "REC_0001322",
+        "REC_0002354",
+        "REC_0002361",
+        "REC_0002362",
+        "REC_0001321",
+        "REC_0002292",
+        "REC_0002355",
+        "REC_0001318",
+        "REC_0001320",
+        "REC_0001319",
+        "REC_0002285",
+        "REC_0002291",
+        "REC_0002284",
+        "REC_0002287",
+        "REC_0002289",
+        "REC_0001324",
+        "REC_0001314",
+        "REC_0002359",
+        "REC_0002364",
+        "REC_0001315",
+        "REC_0001323",
+        "REC_0001317",
+        "REC_0002358",
+        "REC_0002283",
+        "REC_0002288",
+        "REC_0002286",
+        "REC_0002360",
+        "REC_0002357",
+        "REC_0002356",
+        "REC_0002290"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 138,
+    "latency": 0.00018978118896484375
+  },
+  {
+    "groups": [
+      [
+        "REC_0001396",
+        "REC_0001399",
+        "REC_0002525",
+        "REC_0003008",
+        "REC_0002519",
+        "REC_0003004",
+        "REC_0002518",
+        "REC_0003005",
+        "REC_0002516",
+        "REC_0001401",
+        "REC_0001397",
+        "REC_0003006",
+        "REC_0002524",
+        "REC_0002514",
+        "REC_0003000",
+        "REC_0002520",
+        "REC_0003007",
+        "REC_0001404",
+        "REC_0003002",
+        "REC_0001402",
+        "REC_0002526",
+        "REC_0001405",
+        "REC_0002522",
+        "REC_0001400",
+        "REC_0003009",
+        "REC_0002523",
+        "REC_0003003",
+        "REC_0002517",
+        "REC_0001398",
+        "REC_0001403",
+        "REC_0002521",
+        "REC_0003001"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 146,
+    "latency": 0.00022792816162109375
+  },
+  {
+    "groups": [
+      [
+        "REC_0001439",
+        "REC_0001684",
+        "REC_0001688",
+        "REC_0001436",
+        "REC_0001432",
+        "REC_0001431",
+        "REC_0001687",
+        "REC_0001433",
+        "REC_0001434",
+        "REC_0001435",
+        "REC_0001682",
+        "REC_0001681",
+        "REC_0001683",
+        "REC_0001685",
+        "REC_0001680",
+        "REC_0001686",
+        "REC_0001438",
+        "REC_0001437",
+        "REC_0001689",
+        "REC_0001690",
+        "REC_0001691"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 149,
+    "latency": 9.894371032714844e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0001506",
+        "REC_0001509",
+        "REC_0001508",
+        "REC_0001501",
+        "REC_0001503",
+        "REC_0001512",
+        "REC_0001502",
+        "REC_0011721",
+        "REC_0001507",
+        "REC_0001510",
+        "REC_0001505",
+        "REC_0003518",
+        "REC_0003522",
+        "REC_0003517",
+        "REC_0003526",
+        "REC_0003523",
+        "REC_0003521",
+        "REC_0003525",
+        "REC_0003519",
+        "REC_0003520",
+        "REC_0003524"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 154,
+    "latency": 8.845329284667969e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0007608",
+        "REC_0007605",
+        "REC_0007611",
+        "REC_0007607",
+        "REC_0011699",
+        "REC_0007609",
+        "REC_0007613",
+        "REC_0007604",
+        "REC_0007610",
+        "REC_0007612",
+        "REC_0007606",
+        "REC_0001724",
+        "REC_0001725",
+        "REC_0001726",
+        "REC_0001729",
+        "REC_0001728",
+        "REC_0001727"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 173,
+    "latency": 6.365776062011719e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0002615",
+        "REC_0001757",
+        "REC_0002056",
+        "REC_0002619",
+        "REC_0002058",
+        "REC_0001836",
+        "REC_0002061",
+        "REC_0001828",
+        "REC_0001837",
+        "REC_0002613",
+        "REC_0001758",
+        "REC_0002616",
+        "REC_0002055",
+        "REC_0001833",
+        "REC_0002303",
+        "REC_0002063",
+        "REC_0001756",
+        "REC_0001827",
+        "REC_0002060",
+        "REC_0002301",
+        "REC_0002614",
+        "REC_0002611",
+        "REC_0001831",
+        "REC_0001760",
+        "REC_0002057",
+        "REC_0001762",
+        "REC_0001832",
+        "REC_0001755",
+        "REC_0001759",
+        "REC_0001761",
+        "REC_0002062",
+        "REC_0002612",
+        "REC_0002302",
+        "REC_0001838",
+        "REC_0002064",
+        "REC_0001830",
+        "REC_0001752",
+        "REC_0001834",
+        "REC_0002618",
+        "REC_0001754",
+        "REC_0002617",
+        "REC_0001763",
+        "REC_0001753",
+        "REC_0002059",
+        "REC_0001829",
+        "REC_0001835",
+        "REC_0002304",
+        "REC_0002300"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 176,
+    "latency": 0.0003509521484375
+  },
+  {
+    "groups": [
+      [
+        "REC_0002740",
+        "REC_0002746",
+        "REC_0002742",
+        "REC_0001812",
+        "REC_0001813",
+        "REC_0001807",
+        "REC_0001811",
+        "REC_0002743",
+        "REC_0002741",
+        "REC_0002744",
+        "REC_0001815",
+        "REC_0001808",
+        "REC_0001814",
+        "REC_0001809",
+        "REC_0001817",
+        "REC_0001810",
+        "REC_0002745",
+        "REC_0002739",
+        "REC_0001816"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 182,
+    "latency": 8.678436279296875e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0002294",
+        "REC_0001866",
+        "REC_0001862",
+        "REC_0001856",
+        "REC_0002293",
+        "REC_0002295",
+        "REC_0001864",
+        "REC_0001868",
+        "REC_0002296",
+        "REC_0001865",
+        "REC_0001857",
+        "REC_0001861",
+        "REC_0001863",
+        "REC_0001867",
+        "REC_0002299",
+        "REC_0002297",
+        "REC_0001859",
+        "REC_0001858",
+        "REC_0002298",
+        "REC_0001860"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 186,
+    "latency": 0.00010967254638671875
+  },
+  {
+    "groups": [
+      [
+        "REC_0002015",
+        "REC_0002016",
+        "REC_0002020",
+        "REC_0002013",
+        "REC_0002019",
+        "REC_0002017",
+        "REC_0002014",
+        "REC_0002021",
+        "REC_0011716",
+        "REC_0002018",
+        "REC_0005568",
+        "REC_0005574",
+        "REC_0005572",
+        "REC_0005570",
+        "REC_0005564",
+        "REC_0005566",
+        "REC_0005573",
+        "REC_0005563",
+        "REC_0005569",
+        "REC_0005571",
+        "REC_0005565",
+        "REC_0005567"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 203,
+    "latency": 9.274482727050781e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0002863",
+        "REC_0002864",
+        "REC_0002861",
+        "REC_0002432",
+        "REC_0002865",
+        "REC_0002866",
+        "REC_0002431",
+        "REC_0002434",
+        "REC_0002433",
+        "REC_0002428",
+        "REC_0002867",
+        "REC_0002862",
+        "REC_0002429",
+        "REC_0002435",
+        "REC_0002868",
+        "REC_0002430"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 243,
+    "latency": 5.91278076171875e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0002692",
+        "REC_0002685",
+        "REC_0011703",
+        "REC_0002689",
+        "REC_0002691",
+        "REC_0002686",
+        "REC_0002688",
+        "REC_0002687",
+        "REC_0002690"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 268,
+    "latency": 3.790855407714844e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0002697",
+        "REC_0002694",
+        "REC_0002695",
+        "REC_0002699",
+        "REC_0011698",
+        "REC_0002700",
+        "REC_0002696",
+        "REC_0002693",
+        "REC_0002698",
+        "REC_0006251",
+        "REC_0006254",
+        "REC_0006255",
+        "REC_0006253",
+        "REC_0006248",
+        "REC_0006249",
+        "REC_0006252",
+        "REC_0006250",
+        "REC_0006256"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 269,
+    "latency": 6.794929504394531e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0002935",
+        "REC_0002933",
+        "REC_0003015",
+        "REC_0003010",
+        "REC_0003013",
+        "REC_0003020",
+        "REC_0003014",
+        "REC_0002939",
+        "REC_0003012",
+        "REC_0002938",
+        "REC_0002940",
+        "REC_0003022",
+        "REC_0003021",
+        "REC_0003019",
+        "REC_0003016",
+        "REC_0003017",
+        "REC_0003018",
+        "REC_0002937",
+        "REC_0002936",
+        "REC_0002932",
+        "REC_0003011"
+      ],
+      [
+        "REC_0002934"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 291,
+    "latency": 0.00010633468627929688
+  },
+  {
+    "groups": [
+      [
+        "REC_0011685",
+        "REC_0008278",
+        "REC_0008279",
+        "REC_0002950",
+        "REC_0002945",
+        "REC_0008276",
+        "REC_0008275",
+        "REC_0002941",
+        "REC_0002943",
+        "REC_0002949",
+        "REC_0002951",
+        "REC_0002942",
+        "REC_0002944",
+        "REC_0011713",
+        "REC_0002947",
+        "REC_0002946",
+        "REC_0008277",
+        "REC_0002948"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 292,
+    "latency": 7.05718994140625e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0002976",
+        "REC_0002969",
+        "REC_0002970",
+        "REC_0002975",
+        "REC_0002972",
+        "REC_0002973",
+        "REC_0002968",
+        "REC_0011706",
+        "REC_0002974",
+        "REC_0002971",
+        "REC_0010440",
+        "REC_0010445",
+        "REC_0010437",
+        "REC_0010435",
+        "REC_0010444",
+        "REC_0010439",
+        "REC_0010438",
+        "REC_0010441",
+        "REC_0010443",
+        "REC_0010442",
+        "REC_0010434",
+        "REC_0010436"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 295,
+    "latency": 8.940696716308594e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0003071",
+        "REC_0003069",
+        "REC_0003067",
+        "REC_0003072",
+        "REC_0003070",
+        "REC_0011710",
+        "REC_0003068",
+        "REC_0003073",
+        "REC_0005035",
+        "REC_0005034",
+        "REC_0005036",
+        "REC_0005032",
+        "REC_0005037",
+        "REC_0005033"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 303,
+    "latency": 4.673004150390625e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0004233",
+        "REC_0004232",
+        "REC_0004229",
+        "REC_0004226",
+        "REC_0004231",
+        "REC_0011715",
+        "REC_0004236",
+        "REC_0004228",
+        "REC_0004235",
+        "REC_0004234",
+        "REC_0004230",
+        "REC_0004227",
+        "REC_0003376",
+        "REC_0003368",
+        "REC_0003379",
+        "REC_0003370",
+        "REC_0003369",
+        "REC_0003372",
+        "REC_0003367",
+        "REC_0003375",
+        "REC_0003377",
+        "REC_0003374",
+        "REC_0003378",
+        "REC_0003371",
+        "REC_0003373"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 335,
+    "latency": 0.00011086463928222656
+  },
+  {
+    "groups": [
+      [
+        "REC_0006604",
+        "REC_0006605",
+        "REC_0006607",
+        "REC_0006603",
+        "REC_0006601",
+        "REC_0006606",
+        "REC_0006600",
+        "REC_0006602",
+        "REC_0011712",
+        "REC_0003603",
+        "REC_0003599",
+        "REC_0003600",
+        "REC_0003607",
+        "REC_0003602",
+        "REC_0003601",
+        "REC_0003605",
+        "REC_0003606",
+        "REC_0003604"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 358,
+    "latency": 8.606910705566406e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0003713",
+        "REC_0003715",
+        "REC_0003710",
+        "REC_0003714",
+        "REC_0003711",
+        "REC_0003712",
+        "REC_0011683",
+        "REC_0011089",
+        "REC_0011084",
+        "REC_0011083",
+        "REC_0011088",
+        "REC_0011087",
+        "REC_0011082",
+        "REC_0011086",
+        "REC_0011085",
+        "REC_0011090"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 370,
+    "latency": 5.698204040527344e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0003922",
+        "REC_0011681",
+        "REC_0003918",
+        "REC_0003925",
+        "REC_0003921",
+        "REC_0003923",
+        "REC_0003920",
+        "REC_0003917",
+        "REC_0003916",
+        "REC_0003919",
+        "REC_0003926",
+        "REC_0003924"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 392,
+    "latency": 5.0067901611328125e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0008992",
+        "REC_0011686",
+        "REC_0008993",
+        "REC_0008998",
+        "REC_0008996",
+        "REC_0008997",
+        "REC_0008994",
+        "REC_0008995",
+        "REC_0004187",
+        "REC_0004186",
+        "REC_0004189",
+        "REC_0004185",
+        "REC_0004182",
+        "REC_0004188",
+        "REC_0004184",
+        "REC_0004183"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 418,
+    "latency": 5.698204040527344e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0006983",
+        "REC_0011697",
+        "REC_0006986",
+        "REC_0006978",
+        "REC_0006982",
+        "REC_0006985",
+        "REC_0006987",
+        "REC_0006979",
+        "REC_0006984",
+        "REC_0006980",
+        "REC_0006981",
+        "REC_0004303",
+        "REC_0004308",
+        "REC_0004302",
+        "REC_0004306",
+        "REC_0004304",
+        "REC_0004307",
+        "REC_0004309",
+        "REC_0004305"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 431,
+    "latency": 7.82012939453125e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0004352",
+        "REC_0004350",
+        "REC_0004351",
+        "REC_0004349",
+        "REC_0004354",
+        "REC_0004353",
+        "REC_0004356",
+        "REC_0011692",
+        "REC_0004355",
+        "REC_0010124",
+        "REC_0010121",
+        "REC_0010122",
+        "REC_0010119",
+        "REC_0010120",
+        "REC_0010114",
+        "REC_0010113",
+        "REC_0010115",
+        "REC_0010118",
+        "REC_0010116",
+        "REC_0010123",
+        "REC_0010117"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 436,
+    "latency": 8.678436279296875e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0009446",
+        "REC_0011678",
+        "REC_0009444",
+        "REC_0009449",
+        "REC_0009445",
+        "REC_0009447",
+        "REC_0009448",
+        "REC_0004630",
+        "REC_0004628",
+        "REC_0004633",
+        "REC_0004632",
+        "REC_0004634",
+        "REC_0004635",
+        "REC_0004631",
+        "REC_0004636",
+        "REC_0004629"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 466,
+    "latency": 5.888938903808594e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0004715",
+        "REC_0004709",
+        "REC_0011701",
+        "REC_0004710",
+        "REC_0004718",
+        "REC_0004712",
+        "REC_0004714",
+        "REC_0004711",
+        "REC_0004713",
+        "REC_0004717",
+        "REC_0004716",
+        "REC_0010499",
+        "REC_0010496",
+        "REC_0010497",
+        "REC_0010501",
+        "REC_0010505",
+        "REC_0010507",
+        "REC_0010503",
+        "REC_0010495",
+        "REC_0010498",
+        "REC_0010506",
+        "REC_0010504",
+        "REC_0010502",
+        "REC_0010500",
+        "REC_0010494"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 475,
+    "latency": 0.00011014938354492188
+  },
+  {
+    "groups": [
+      [
+        "REC_0010920",
+        "REC_0010910",
+        "REC_0010911",
+        "REC_0011674",
+        "REC_0010909",
+        "REC_0010906",
+        "REC_0010907",
+        "REC_0010915",
+        "REC_0010918",
+        "REC_0010916",
+        "REC_0010912",
+        "REC_0010914",
+        "REC_0011717",
+        "REC_0010908",
+        "REC_0010913",
+        "REC_0010919",
+        "REC_0010917",
+        "REC_0008079",
+        "REC_0008081",
+        "REC_0008082",
+        "REC_0008078",
+        "REC_0008075",
+        "REC_0008080",
+        "REC_0008076",
+        "REC_0008077",
+        "REC_0004970",
+        "REC_0004972",
+        "REC_0004966",
+        "REC_0004967",
+        "REC_0004968",
+        "REC_0004973",
+        "REC_0004969",
+        "REC_0004974",
+        "REC_0004971"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 501,
+    "latency": 0.00017333030700683594
+  },
+  {
+    "groups": [
+      [
+        "REC_0005068",
+        "REC_0005071",
+        "REC_0005069",
+        "REC_0005073",
+        "REC_0005072",
+        "REC_0011720",
+        "REC_0005070"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 510,
+    "latency": 2.5510787963867188e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0011695",
+        "REC_0008723",
+        "REC_0005635",
+        "REC_0008726",
+        "REC_0008722",
+        "REC_0005637",
+        "REC_0008727",
+        "REC_0005639",
+        "REC_0005638",
+        "REC_0008725",
+        "REC_0008728",
+        "REC_0005633",
+        "REC_0005631",
+        "REC_0005632",
+        "REC_0008724",
+        "REC_0005634"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 570,
+    "latency": 5.745887756347656e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0006069",
+        "REC_0006070",
+        "REC_0006066",
+        "REC_0011691",
+        "REC_0006063",
+        "REC_0006072",
+        "REC_0006064",
+        "REC_0006068",
+        "REC_0006071",
+        "REC_0006065",
+        "REC_0006067",
+        "REC_0006062",
+        "REC_0006073",
+        "REC_0006482",
+        "REC_0006483",
+        "REC_0006480",
+        "REC_0006478",
+        "REC_0006479",
+        "REC_0006474",
+        "REC_0006481",
+        "REC_0006477",
+        "REC_0006476",
+        "REC_0006475"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 611,
+    "latency": 0.00010204315185546875
+  },
+  {
+    "groups": [
+      [
+        "REC_0006437",
+        "REC_0006438",
+        "REC_0006435",
+        "REC_0006432",
+        "REC_0006440",
+        "REC_0006441",
+        "REC_0006433",
+        "REC_0006439",
+        "REC_0011714",
+        "REC_0006429",
+        "REC_0006430",
+        "REC_0006431",
+        "REC_0006434",
+        "REC_0006436"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 647,
+    "latency": 5.8650970458984375e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0007770",
+        "REC_0007779",
+        "REC_0007771",
+        "REC_0007772",
+        "REC_0007778",
+        "REC_0007774",
+        "REC_0007773",
+        "REC_0007777",
+        "REC_0007775",
+        "REC_0007776"
+      ],
+      [
+        "REC_0006620",
+        "REC_0006619",
+        "REC_0006627",
+        "REC_0006624",
+        "REC_0006621",
+        "REC_0006625",
+        "REC_0006626",
+        "REC_0006622",
+        "REC_0006623"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 665,
+    "latency": 7.414817810058594e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0010020",
+        "REC_0010021",
+        "REC_0011700",
+        "REC_0010025",
+        "REC_0010023",
+        "REC_0010024",
+        "REC_0010027",
+        "REC_0010028",
+        "REC_0010026",
+        "REC_0010022",
+        "REC_0006729",
+        "REC_0006733",
+        "REC_0006727",
+        "REC_0006731",
+        "REC_0006730",
+        "REC_0006732",
+        "REC_0006728",
+        "REC_0006726"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 676,
+    "latency": 6.699562072753906e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0007007",
+        "REC_0007008",
+        "REC_0007004",
+        "REC_0007006",
+        "REC_0007010",
+        "REC_0011708",
+        "REC_0007011",
+        "REC_0007009",
+        "REC_0007005",
+        "REC_0011234",
+        "REC_0011229",
+        "REC_0011233",
+        "REC_0011230",
+        "REC_0011237",
+        "REC_0011227",
+        "REC_0011235",
+        "REC_0011228",
+        "REC_0011236",
+        "REC_0011232",
+        "REC_0011231"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 703,
+    "latency": 7.62939453125e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0007280",
+        "REC_0007278",
+        "REC_0007274",
+        "REC_0007283",
+        "REC_0011693",
+        "REC_0007277",
+        "REC_0007284",
+        "REC_0007282",
+        "REC_0007281",
+        "REC_0007275",
+        "REC_0007276",
+        "REC_0007279"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 731,
+    "latency": 4.57763671875e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0007302",
+        "REC_0007304",
+        "REC_0007300",
+        "REC_0011690",
+        "REC_0007309",
+        "REC_0007310",
+        "REC_0007303",
+        "REC_0007306",
+        "REC_0007299",
+        "REC_0007308",
+        "REC_0007307",
+        "REC_0007305",
+        "REC_0007301"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 733,
+    "latency": 5.078315734863281e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0008585",
+        "REC_0008586",
+        "REC_0008591",
+        "REC_0008583",
+        "REC_0011705",
+        "REC_0008589",
+        "REC_0008588",
+        "REC_0008582",
+        "REC_0008584",
+        "REC_0008587",
+        "REC_0008590",
+        "REC_0007585",
+        "REC_0007579",
+        "REC_0007584",
+        "REC_0007582",
+        "REC_0007586",
+        "REC_0007580",
+        "REC_0007583",
+        "REC_0007581",
+        "REC_0007578"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 762,
+    "latency": 8.344650268554688e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0007964",
+        "REC_0007971",
+        "REC_0007963",
+        "REC_0007965",
+        "REC_0007966",
+        "REC_0007967",
+        "REC_0007970",
+        "REC_0007969",
+        "REC_0007972",
+        "REC_0011677",
+        "REC_0007968",
+        "REC_0010627",
+        "REC_0010628",
+        "REC_0010629",
+        "REC_0010626",
+        "REC_0010624",
+        "REC_0010625",
+        "REC_0010619",
+        "REC_0010623",
+        "REC_0010620",
+        "REC_0010622",
+        "REC_0010618",
+        "REC_0010621"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 801,
+    "latency": 9.608268737792969e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0010265",
+        "REC_0010261",
+        "REC_0010257",
+        "REC_0010255",
+        "REC_0010262",
+        "REC_0010260",
+        "REC_0010256",
+        "REC_0010263",
+        "REC_0011694",
+        "REC_0010264",
+        "REC_0010259",
+        "REC_0010258",
+        "REC_0008268",
+        "REC_0008271",
+        "REC_0008273",
+        "REC_0008267",
+        "REC_0008270",
+        "REC_0008269",
+        "REC_0008266",
+        "REC_0008272",
+        "REC_0008274"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 830,
+    "latency": 9.72747802734375e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0009238",
+        "REC_0009236",
+        "REC_0011682",
+        "REC_0009233",
+        "REC_0009234",
+        "REC_0009237",
+        "REC_0009239",
+        "REC_0009232",
+        "REC_0009240",
+        "REC_0009231",
+        "REC_0009235",
+        "REC_0008365",
+        "REC_0008359",
+        "REC_0008362",
+        "REC_0008363",
+        "REC_0008364",
+        "REC_0008361",
+        "REC_0008360",
+        "REC_0008358"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 839,
+    "latency": 7.295608520507812e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0010018",
+        "REC_0010007",
+        "REC_0010014",
+        "REC_0010019",
+        "REC_0010006",
+        "REC_0010008",
+        "REC_0010010",
+        "REC_0011684",
+        "REC_0010013",
+        "REC_0010012",
+        "REC_0010017",
+        "REC_0010009",
+        "REC_0010011",
+        "REC_0010016",
+        "REC_0010015",
+        "REC_0008443",
+        "REC_0008444",
+        "REC_0008439",
+        "REC_0008446",
+        "REC_0008442",
+        "REC_0008445",
+        "REC_0008441",
+        "REC_0008440"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 848,
+    "latency": 0.00010561943054199219
+  },
+  {
+    "groups": [
+      [
+        "REC_0008787",
+        "REC_0008786",
+        "REC_0011680",
+        "REC_0008785",
+        "REC_0008783",
+        "REC_0008784",
+        "REC_0008788",
+        "REC_0008782"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 881,
+    "latency": 2.6702880859375e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0009101",
+        "REC_0009104",
+        "REC_0009103",
+        "REC_0011722",
+        "REC_0009107",
+        "REC_0009106",
+        "REC_0009105",
+        "REC_0009109",
+        "REC_0009108",
+        "REC_0009099",
+        "REC_0009102",
+        "REC_0009100",
+        "REC_0008868",
+        "REC_0008872",
+        "REC_0008874",
+        "REC_0008867",
+        "REC_0008873",
+        "REC_0008875",
+        "REC_0008871",
+        "REC_0008876",
+        "REC_0008870",
+        "REC_0008869"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 890,
+    "latency": 8.845329284667969e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0008897",
+        "REC_0008899",
+        "REC_0011687",
+        "REC_0008898",
+        "REC_0008895",
+        "REC_0008896",
+        "REC_0008902",
+        "REC_0008901",
+        "REC_0008900",
+        "REC_0008903",
+        "REC_0010100",
+        "REC_0010096",
+        "REC_0010099",
+        "REC_0010101",
+        "REC_0010093",
+        "REC_0010094",
+        "REC_0010098",
+        "REC_0010095",
+        "REC_0010097",
+        "REC_0010102"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 893,
+    "latency": 8.344650268554688e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0011689",
+        "REC_0009763",
+        "REC_0009762",
+        "REC_0009761",
+        "REC_0009765",
+        "REC_0009768",
+        "REC_0009767",
+        "REC_0009766",
+        "REC_0010824",
+        "REC_0009764",
+        "REC_0009769",
+        "REC_0010823",
+        "REC_0010828",
+        "REC_0010825",
+        "REC_0010827",
+        "REC_0010826"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 980,
+    "latency": 5.507469177246094e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0010788",
+        "REC_0010791",
+        "REC_0010793",
+        "REC_0010794",
+        "REC_0010795",
+        "REC_0011723",
+        "REC_0010789",
+        "REC_0010792",
+        "REC_0010787",
+        "REC_0010790"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 1080,
+    "latency": 3.647804260253906e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0006263",
+        "REC_0006270",
+        "REC_0006269",
+        "REC_0006259",
+        "REC_0006261",
+        "REC_0006264",
+        "REC_0006267",
+        "REC_0006272",
+        "REC_0006271",
+        "REC_0006265",
+        "REC_0006266",
+        "REC_0006262",
+        "REC_0006258",
+        "REC_0006257",
+        "REC_0006260",
+        "REC_0006268"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 631,
+    "latency": 7.081031799316406e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0001586",
+        "REC_0001577",
+        "REC_0001582",
+        "REC_0001587",
+        "REC_0001585",
+        "REC_0001579",
+        "REC_0001578",
+        "REC_0001572",
+        "REC_0001576",
+        "REC_0001581",
+        "REC_0001575",
+        "REC_0001580",
+        "REC_0001574",
+        "REC_0001573",
+        "REC_0001584",
+        "REC_0001583"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 161,
+    "latency": 7.462501525878906e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0009647",
+        "REC_0009640",
+        "REC_0009645",
+        "REC_0009641",
+        "REC_0009644",
+        "REC_0009646",
+        "REC_0009637",
+        "REC_0009642",
+        "REC_0009651",
+        "REC_0009649",
+        "REC_0009643",
+        "REC_0009639",
+        "REC_0009648",
+        "REC_0009638",
+        "REC_0009650"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 967,
+    "latency": 6.29425048828125e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0007044",
+        "REC_0007045",
+        "REC_0007046",
+        "REC_0007037",
+        "REC_0007042",
+        "REC_0007035",
+        "REC_0007047",
+        "REC_0007043",
+        "REC_0007041",
+        "REC_0007039",
+        "REC_0007033",
+        "REC_0007040",
+        "REC_0007036",
+        "REC_0007034",
+        "REC_0007038"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 706,
+    "latency": 7.128715515136719e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0005696",
+        "REC_0005689",
+        "REC_0005690",
+        "REC_0005702",
+        "REC_0005700",
+        "REC_0005701",
+        "REC_0005695",
+        "REC_0005691",
+        "REC_0005693",
+        "REC_0005698",
+        "REC_0005699",
+        "REC_0005703",
+        "REC_0005694",
+        "REC_0005697",
+        "REC_0005692"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 576,
+    "latency": 7.581710815429688e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0002841",
+        "REC_0002830",
+        "REC_0002829",
+        "REC_0002831",
+        "REC_0002838",
+        "REC_0002832",
+        "REC_0002834",
+        "REC_0002833",
+        "REC_0002842",
+        "REC_0002839",
+        "REC_0002837",
+        "REC_0002835",
+        "REC_0002836",
+        "REC_0002828",
+        "REC_0002840"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 282,
+    "latency": 6.651878356933594e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0011525",
+        "REC_0011529",
+        "REC_0011526",
+        "REC_0011534",
+        "REC_0011531",
+        "REC_0011537",
+        "REC_0011524",
+        "REC_0011532",
+        "REC_0011533",
+        "REC_0011535",
+        "REC_0011530",
+        "REC_0011527",
+        "REC_0011528",
+        "REC_0011536"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 1156,
+    "latency": 7.367134094238281e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0002583",
+        "REC_0002569",
+        "REC_0002571",
+        "REC_0002575",
+        "REC_0002573",
+        "REC_0002577",
+        "REC_0002576",
+        "REC_0002581",
+        "REC_0002578",
+        "REC_0002574",
+        "REC_0002570",
+        "REC_0002572",
+        "REC_0002582",
+        "REC_0002579",
+        "REC_0002580"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 257,
+    "latency": 6.67572021484375e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0002099",
+        "REC_0002103",
+        "REC_0002107",
+        "REC_0002108",
+        "REC_0002097",
+        "REC_0002100",
+        "REC_0002109",
+        "REC_0002111",
+        "REC_0002102",
+        "REC_0002110",
+        "REC_0002104",
+        "REC_0002098",
+        "REC_0002106",
+        "REC_0002101",
+        "REC_0002105"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 210,
+    "latency": 6.29425048828125e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0000623",
+        "REC_0000624",
+        "REC_0000634",
+        "REC_0000635",
+        "REC_0000630",
+        "REC_0000631",
+        "REC_0000626",
+        "REC_0000636",
+        "REC_0000633",
+        "REC_0000628",
+        "REC_0000637",
+        "REC_0000629",
+        "REC_0000627",
+        "REC_0000625",
+        "REC_0000632"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 65,
+    "latency": 6.413459777832031e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0010984",
+        "REC_0010985",
+        "REC_0010976",
+        "REC_0010979",
+        "REC_0010975",
+        "REC_0010978",
+        "REC_0010983",
+        "REC_0010987",
+        "REC_0010986",
+        "REC_0010980",
+        "REC_0010982",
+        "REC_0010981",
+        "REC_0010977",
+        "REC_0010974"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 1098,
+    "latency": 5.8650970458984375e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0010711",
+        "REC_0010708",
+        "REC_0010713",
+        "REC_0010706",
+        "REC_0010709",
+        "REC_0010710",
+        "REC_0010712",
+        "REC_0010714",
+        "REC_0010705",
+        "REC_0010716",
+        "REC_0010715",
+        "REC_0010703",
+        "REC_0010707",
+        "REC_0010704"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 1071,
+    "latency": 5.7220458984375e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0009470",
+        "REC_0009472",
+        "REC_0009471",
+        "REC_0009463",
+        "REC_0009460",
+        "REC_0009465",
+        "REC_0009462",
+        "REC_0009468",
+        "REC_0009464",
+        "REC_0009473",
+        "REC_0009469",
+        "REC_0009466",
+        "REC_0009467",
+        "REC_0009461"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 950,
+    "latency": 6.008148193359375e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0008613",
+        "REC_0008617",
+        "REC_0008622",
+        "REC_0008620",
+        "REC_0008615",
+        "REC_0008623",
+        "REC_0008616",
+        "REC_0008610",
+        "REC_0008614",
+        "REC_0008621",
+        "REC_0008619",
+        "REC_0008611",
+        "REC_0008618",
+        "REC_0008612"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 865,
+    "latency": 6.222724914550781e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0007998",
+        "REC_0007996",
+        "REC_0007987",
+        "REC_0007989",
+        "REC_0007997",
+        "REC_0007994",
+        "REC_0007999",
+        "REC_0007986",
+        "REC_0007995",
+        "REC_0007991",
+        "REC_0007990",
+        "REC_0007993",
+        "REC_0007988",
+        "REC_0007992"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 803,
+    "latency": 6.0558319091796875e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0007733",
+        "REC_0007729",
+        "REC_0007732",
+        "REC_0007734",
+        "REC_0007736",
+        "REC_0007727",
+        "REC_0007740",
+        "REC_0007737",
+        "REC_0007738",
+        "REC_0007739",
+        "REC_0007730",
+        "REC_0007731",
+        "REC_0007728",
+        "REC_0007735"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 777,
+    "latency": 6.175041198730469e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0006527",
+        "REC_0006531",
+        "REC_0006534",
+        "REC_0006528",
+        "REC_0006524",
+        "REC_0006535",
+        "REC_0006522",
+        "REC_0006523",
+        "REC_0006526",
+        "REC_0006530",
+        "REC_0006529",
+        "REC_0006525",
+        "REC_0006532",
+        "REC_0006533"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 656,
+    "latency": 6.29425048828125e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0006284",
+        "REC_0006291",
+        "REC_0006286",
+        "REC_0006293",
+        "REC_0006295",
+        "REC_0006292",
+        "REC_0006294",
+        "REC_0006287",
+        "REC_0006297",
+        "REC_0006290",
+        "REC_0006288",
+        "REC_0006296",
+        "REC_0006285",
+        "REC_0006289"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 633,
+    "latency": 7.2479248046875e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0004996",
+        "REC_0004992",
+        "REC_0004993",
+        "REC_0004995",
+        "REC_0004998",
+        "REC_0004987",
+        "REC_0004999",
+        "REC_0004997",
+        "REC_0004994",
+        "REC_0004989",
+        "REC_0004990",
+        "REC_0004991",
+        "REC_0004988",
+        "REC_0004986"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 503,
+    "latency": 6.0558319091796875e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0003871",
+        "REC_0003873",
+        "REC_0003872",
+        "REC_0003877",
+        "REC_0003870",
+        "REC_0003866",
+        "REC_0003875",
+        "REC_0003864",
+        "REC_0003869",
+        "REC_0003868",
+        "REC_0003865",
+        "REC_0003876",
+        "REC_0003867",
+        "REC_0003874"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 387,
+    "latency": 6.890296936035156e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0002878",
+        "REC_0002877",
+        "REC_0002881",
+        "REC_0002889",
+        "REC_0002884",
+        "REC_0002888",
+        "REC_0002890",
+        "REC_0002883",
+        "REC_0002886",
+        "REC_0002885",
+        "REC_0002879",
+        "REC_0002887",
+        "REC_0002882",
+        "REC_0002880"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 286,
+    "latency": 5.888938903808594e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0002817",
+        "REC_0002805",
+        "REC_0002811",
+        "REC_0002816",
+        "REC_0002807",
+        "REC_0002813",
+        "REC_0002810",
+        "REC_0002806",
+        "REC_0002814",
+        "REC_0002815",
+        "REC_0002808",
+        "REC_0002804",
+        "REC_0002809",
+        "REC_0002812"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 280,
+    "latency": 5.91278076171875e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0002087",
+        "REC_0002084",
+        "REC_0002096",
+        "REC_0002095",
+        "REC_0002093",
+        "REC_0002088",
+        "REC_0002092",
+        "REC_0002090",
+        "REC_0002091",
+        "REC_0002089",
+        "REC_0002086",
+        "REC_0002085",
+        "REC_0002094",
+        "REC_0002083"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 209,
+    "latency": 6.0558319091796875e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0001523",
+        "REC_0001520",
+        "REC_0001517",
+        "REC_0001518",
+        "REC_0001515",
+        "REC_0001513",
+        "REC_0001522",
+        "REC_0001519",
+        "REC_0001526",
+        "REC_0001516",
+        "REC_0001514",
+        "REC_0001524",
+        "REC_0001525",
+        "REC_0001521"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 155,
+    "latency": 5.507469177246094e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0011662",
+        "REC_0011657",
+        "REC_0011658",
+        "REC_0011660",
+        "REC_0011659",
+        "REC_0011654",
+        "REC_0011656",
+        "REC_0011661",
+        "REC_0011655"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 1168,
+    "latency": 3.2901763916015625e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0000909",
+        "REC_0000911",
+        "REC_0000903",
+        "REC_0000913",
+        "REC_0000912",
+        "REC_0000910",
+        "REC_0000904",
+        "REC_0000900",
+        "REC_0000906",
+        "REC_0000901",
+        "REC_0000907",
+        "REC_0000908",
+        "REC_0000902",
+        "REC_0000905"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 95,
+    "latency": 6.008148193359375e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0000771",
+        "REC_0000776",
+        "REC_0000775",
+        "REC_0000780",
+        "REC_0000770",
+        "REC_0000778",
+        "REC_0000779",
+        "REC_0000777",
+        "REC_0000773",
+        "REC_0000768",
+        "REC_0000772",
+        "REC_0000769",
+        "REC_0000781",
+        "REC_0000774"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 81,
+    "latency": 6.079673767089844e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0000209",
+        "REC_0000208",
+        "REC_0000205",
+        "REC_0000207",
+        "REC_0000215",
+        "REC_0000216",
+        "REC_0000211",
+        "REC_0000210",
+        "REC_0000218",
+        "REC_0000214",
+        "REC_0000213",
+        "REC_0000212",
+        "REC_0000206",
+        "REC_0000217"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 22,
+    "latency": 5.984306335449219e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0000152",
+        "REC_0000147",
+        "REC_0000153",
+        "REC_0000146",
+        "REC_0000141",
+        "REC_0000149",
+        "REC_0000148",
+        "REC_0000150",
+        "REC_0000142",
+        "REC_0000145",
+        "REC_0000140",
+        "REC_0000144",
+        "REC_0000143",
+        "REC_0000151"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 15,
+    "latency": 5.9604644775390625e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0011424",
+        "REC_0011432",
+        "REC_0011423",
+        "REC_0011421",
+        "REC_0011425",
+        "REC_0011431",
+        "REC_0011430",
+        "REC_0011427",
+        "REC_0011426",
+        "REC_0011420",
+        "REC_0011422",
+        "REC_0011428",
+        "REC_0011429"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 1145,
+    "latency": 5.078315734863281e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0011102",
+        "REC_0011106",
+        "REC_0011101",
+        "REC_0011100",
+        "REC_0011103",
+        "REC_0011108",
+        "REC_0011099",
+        "REC_0011109",
+        "REC_0011110",
+        "REC_0011105",
+        "REC_0011107",
+        "REC_0011104",
+        "REC_0011098"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 1111,
+    "latency": 5.5789947509765625e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0010555",
+        "REC_0010556",
+        "REC_0010560",
+        "REC_0010565",
+        "REC_0010562",
+        "REC_0010561",
+        "REC_0010557",
+        "REC_0010553",
+        "REC_0010559",
+        "REC_0010554",
+        "REC_0010558",
+        "REC_0010564",
+        "REC_0010563"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 1056,
+    "latency": 6.222724914550781e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0010383",
+        "REC_0010384",
+        "REC_0010388",
+        "REC_0010386",
+        "REC_0010393",
+        "REC_0010387",
+        "REC_0010394",
+        "REC_0010382",
+        "REC_0010392",
+        "REC_0010385",
+        "REC_0010390",
+        "REC_0010391",
+        "REC_0010389"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 1039,
+    "latency": 5.125999450683594e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0011596",
+        "REC_0011601",
+        "REC_0011600",
+        "REC_0011606",
+        "REC_0011607",
+        "REC_0011604",
+        "REC_0011605",
+        "REC_0011603",
+        "REC_0011602",
+        "REC_0011597",
+        "REC_0011599",
+        "REC_0011598"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 1163,
+    "latency": 4.553794860839844e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0009934",
+        "REC_0009929",
+        "REC_0009935",
+        "REC_0009928",
+        "REC_0009937",
+        "REC_0009936",
+        "REC_0009932",
+        "REC_0009938",
+        "REC_0009927",
+        "REC_0009939",
+        "REC_0009933",
+        "REC_0009931",
+        "REC_0009930"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 997,
+    "latency": 6.556510925292969e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0009780",
+        "REC_0009779",
+        "REC_0009774",
+        "REC_0009770",
+        "REC_0009775",
+        "REC_0009772",
+        "REC_0009776",
+        "REC_0009778",
+        "REC_0009781",
+        "REC_0009782",
+        "REC_0009771",
+        "REC_0009777",
+        "REC_0009773"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 981,
+    "latency": 5.316734313964844e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0009748",
+        "REC_0009744",
+        "REC_0009743",
+        "REC_0009740",
+        "REC_0009751",
+        "REC_0009745",
+        "REC_0009747",
+        "REC_0009746",
+        "REC_0009752",
+        "REC_0009750",
+        "REC_0009742",
+        "REC_0009741",
+        "REC_0009749"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 978,
+    "latency": 5.1975250244140625e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0009713",
+        "REC_0009719",
+        "REC_0009720",
+        "REC_0009714",
+        "REC_0009715",
+        "REC_0009725",
+        "REC_0009724",
+        "REC_0009717",
+        "REC_0009718",
+        "REC_0009721",
+        "REC_0009716",
+        "REC_0009722",
+        "REC_0009723"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 975,
+    "latency": 5.364418029785156e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0009706",
+        "REC_0009709",
+        "REC_0009703",
+        "REC_0009711",
+        "REC_0009705",
+        "REC_0009708",
+        "REC_0009710",
+        "REC_0009712",
+        "REC_0009701",
+        "REC_0009700",
+        "REC_0009704",
+        "REC_0009707",
+        "REC_0009702"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 974,
+    "latency": 5.435943603515625e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0009521",
+        "REC_0009523",
+        "REC_0009532",
+        "REC_0009529",
+        "REC_0009528",
+        "REC_0009530",
+        "REC_0009526",
+        "REC_0009524",
+        "REC_0009522",
+        "REC_0009527",
+        "REC_0009520",
+        "REC_0009525",
+        "REC_0009531"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 955,
+    "latency": 5.1021575927734375e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0011636",
+        "REC_0011638",
+        "REC_0011641",
+        "REC_0011642",
+        "REC_0011639",
+        "REC_0011640",
+        "REC_0011637"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 1166,
+    "latency": 2.5510787963867188e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0009515",
+        "REC_0009507",
+        "REC_0009512",
+        "REC_0009518",
+        "REC_0009514",
+        "REC_0009511",
+        "REC_0009508",
+        "REC_0009513",
+        "REC_0009509",
+        "REC_0009516",
+        "REC_0009517",
+        "REC_0009519",
+        "REC_0009510"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 954,
+    "latency": 5.53131103515625e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0009187",
+        "REC_0009180",
+        "REC_0009182",
+        "REC_0009188",
+        "REC_0009189",
+        "REC_0009179",
+        "REC_0009178",
+        "REC_0009183",
+        "REC_0009186",
+        "REC_0009177",
+        "REC_0009181",
+        "REC_0009185",
+        "REC_0009184"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 921,
+    "latency": 5.698204040527344e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0008940",
+        "REC_0008952",
+        "REC_0008951",
+        "REC_0008944",
+        "REC_0008947",
+        "REC_0008943",
+        "REC_0008942",
+        "REC_0008945",
+        "REC_0008941",
+        "REC_0008946",
+        "REC_0008949",
+        "REC_0008948",
+        "REC_0008950"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 898,
+    "latency": 5.14984130859375e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0008849",
+        "REC_0008852",
+        "REC_0008853",
+        "REC_0008848",
+        "REC_0008850",
+        "REC_0008846",
+        "REC_0008847",
+        "REC_0008844",
+        "REC_0008855",
+        "REC_0008856",
+        "REC_0008851",
+        "REC_0008845",
+        "REC_0008854"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 888,
+    "latency": 5.0067901611328125e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0008648",
+        "REC_0008647",
+        "REC_0008649",
+        "REC_0008653",
+        "REC_0008645",
+        "REC_0008646",
+        "REC_0008651",
+        "REC_0008654",
+        "REC_0008650",
+        "REC_0008652",
+        "REC_0008655",
+        "REC_0008643",
+        "REC_0008644"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 868,
+    "latency": 5.14984130859375e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0008416",
+        "REC_0008424",
+        "REC_0008414",
+        "REC_0008415",
+        "REC_0008423",
+        "REC_0008420",
+        "REC_0008421",
+        "REC_0008419",
+        "REC_0008417",
+        "REC_0008413",
+        "REC_0008412",
+        "REC_0008422",
+        "REC_0008418"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 845,
+    "latency": 5.364418029785156e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0011579",
+        "REC_0011580",
+        "REC_0011585",
+        "REC_0011587",
+        "REC_0011582",
+        "REC_0011581",
+        "REC_0011576",
+        "REC_0011584",
+        "REC_0011578",
+        "REC_0011577",
+        "REC_0011586",
+        "REC_0011583"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 1161,
+    "latency": 5.53131103515625e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0008151",
+        "REC_0008143",
+        "REC_0008148",
+        "REC_0008140",
+        "REC_0008149",
+        "REC_0008146",
+        "REC_0008145",
+        "REC_0008139",
+        "REC_0008150",
+        "REC_0008141",
+        "REC_0008144",
+        "REC_0008142",
+        "REC_0008147"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 818,
+    "latency": 5.5789947509765625e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0007974",
+        "REC_0007973",
+        "REC_0007979",
+        "REC_0007981",
+        "REC_0007980",
+        "REC_0007982",
+        "REC_0007984",
+        "REC_0007983",
+        "REC_0007976",
+        "REC_0007975",
+        "REC_0007978",
+        "REC_0007985",
+        "REC_0007977"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 802,
+    "latency": 6.508827209472656e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0007898",
+        "REC_0007907",
+        "REC_0007906",
+        "REC_0007900",
+        "REC_0007905",
+        "REC_0007899",
+        "REC_0007903",
+        "REC_0007897",
+        "REC_0007902",
+        "REC_0007908",
+        "REC_0007896",
+        "REC_0007904",
+        "REC_0007901"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 795,
+    "latency": 7.152557373046875e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0007508",
+        "REC_0007512",
+        "REC_0007511",
+        "REC_0007514",
+        "REC_0007515",
+        "REC_0007510",
+        "REC_0007509",
+        "REC_0007513",
+        "REC_0007517",
+        "REC_0007507",
+        "REC_0007516",
+        "REC_0007518",
+        "REC_0007519"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 755,
+    "latency": 5.698204040527344e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0007380",
+        "REC_0007385",
+        "REC_0007375",
+        "REC_0007374",
+        "REC_0007384",
+        "REC_0007386",
+        "REC_0007376",
+        "REC_0007381",
+        "REC_0007382",
+        "REC_0007378",
+        "REC_0007383",
+        "REC_0007379",
+        "REC_0007377"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 740,
+    "latency": 5.412101745605469e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0007296",
+        "REC_0007289",
+        "REC_0007297",
+        "REC_0007291",
+        "REC_0007290",
+        "REC_0007295",
+        "REC_0007293",
+        "REC_0007287",
+        "REC_0007288",
+        "REC_0007292",
+        "REC_0007286",
+        "REC_0007294",
+        "REC_0007285"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 732,
+    "latency": 5.173683166503906e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0011593",
+        "REC_0011589",
+        "REC_0011588",
+        "REC_0011592",
+        "REC_0011594",
+        "REC_0011595",
+        "REC_0011590",
+        "REC_0011591"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 1162,
+    "latency": 2.8133392333984375e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0007084",
+        "REC_0007080",
+        "REC_0007081",
+        "REC_0007091",
+        "REC_0007089",
+        "REC_0007082",
+        "REC_0007079",
+        "REC_0007088",
+        "REC_0007083",
+        "REC_0007085",
+        "REC_0007087",
+        "REC_0007090",
+        "REC_0007086"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 710,
+    "latency": 5.316734313964844e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0006971",
+        "REC_0006974",
+        "REC_0006976",
+        "REC_0006973",
+        "REC_0006968",
+        "REC_0006977",
+        "REC_0006965",
+        "REC_0006975",
+        "REC_0006972",
+        "REC_0006966",
+        "REC_0006970",
+        "REC_0006969",
+        "REC_0006967"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 700,
+    "latency": 5.8650970458984375e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0006903",
+        "REC_0006900",
+        "REC_0006905",
+        "REC_0006897",
+        "REC_0006908",
+        "REC_0006902",
+        "REC_0006901",
+        "REC_0006906",
+        "REC_0006907",
+        "REC_0006904",
+        "REC_0006898",
+        "REC_0006899",
+        "REC_0006896"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 694,
+    "latency": 5.435943603515625e-05
+  },
+  {
+    "groups": [
+      [
+        "REC_0011388",
+        "REC_0011385",
+        "REC_0011384",
+        "REC_0011392",
+        "REC_0011391",
+        "REC_0011389",
+        "REC_0011390",
+        "REC_0011386",
+        "REC_0011387",
+        "REC_0011393"
+      ]
+    ],
+    "source": "rule_fallback",
+    "fallback_reason": null,
+    "parse_failures": 0,
+    "validation_failures": 0,
+    "retries": 0,
+    "component_index": 1141,
+    "latency": 4.00543212890625e-05
+  }
+]

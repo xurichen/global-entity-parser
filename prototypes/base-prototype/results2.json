@@ -1,0 +1,194 @@
+{
+  "pipeline_config": {
+    "num_entities": 3000,
+    "records_per_entity": 4,
+    "seed": 42,
+    "note": "Round 2: Revised edge rules (weak keys never connect alone, diversity hub suppression), three-band streaming, poison bridge traps. LLM subdivision attempted with 3-model fallback chain; all models failed (API errors), 100% rule fallback."
+  },
+  "data_generation": {
+    "ground_truth_entities": 1229,
+    "ground_truth_records": 11724,
+    "trap_structure": {
+      "same_addr_diff_person": { "groups": 50, "entities_per_group": "2-3", "total_entities": 129, "total_records": 1203 },
+      "hub_phone": { "phone_keys": 1, "entities": 200, "total_records": 1914 },
+      "hub_addr": { "address_keys": 1, "entities": 500, "total_records": 4767 },
+      "common_name": { "name_groups": 20, "entities_per_group": 20, "total_entities": 400, "total_records": 3790 },
+      "normal": { "entities": 50, "total_records": 50 },
+      "poison_bridge": { "records": 50, "description": "Each record carries account_key from entity A and phone_key from entity B (A != B)" }
+    }
+  },
+  "components": {
+    "new_rules": {
+      "num_components": 1214,
+      "max_component_size": 48,
+      "pure_component_ratio": 0.9514003294892917,
+      "chain_merge_rate": 0.048599670510708404,
+      "pure_components": 1155,
+      "multi_entity_components": 59,
+      "records_in_multi_entity_components": 1169,
+      "suspect_components": 1159
+    },
+    "old_rules": {
+      "num_components": 945,
+      "max_component_size": 127,
+      "pure_component_ratio": 0.8433862433862434,
+      "chain_merge_rate": 0.15661375661375662,
+      "pure_components": 797,
+      "multi_entity_components": 148,
+      "records_in_multi_entity_components": 4289,
+      "suspect_components": 924
+    },
+    "hub_suppression_comparison": {
+      "new_rules": { "names": 20, "addresses": 4, "phones": 1, "accounts": 0 },
+      "old_rules": { "names": 49, "addresses": 13, "phones": 1, "accounts": 0 },
+      "reduction": { "names_pct": 59.2, "addresses_pct": 69.2, "phones_pct": 0.0, "accounts_pct": 0.0 }
+    },
+    "trap_analysis_components": {
+      "new_rules": {
+        "same_addr_diff_person": { "components_affected": 127, "avg_component_size": 10.11, "max_component_size": 30, "multi_entity_components": 9 },
+        "hub_phone": { "components_affected": 212, "avg_component_size": 9.56, "max_component_size": 48, "multi_entity_components": 22 },
+        "hub_addr": { "components_affected": 508, "avg_component_size": 9.85, "max_component_size": 34, "multi_entity_components": 31 },
+        "common_name": { "components_affected": 394, "avg_component_size": 10.04, "max_component_size": 34, "multi_entity_components": 24 }
+      },
+      "old_rules": {
+        "same_addr_diff_person": { "components_affected": 45, "avg_component_size": 40.31, "max_component_size": 127, "multi_entity_components": 45 },
+        "hub_phone": { "components_affected": 183, "avg_component_size": 16.34, "max_component_size": 127, "multi_entity_components": 53 },
+        "hub_addr": { "components_affected": 435, "avg_component_size": 13.77, "max_component_size": 127, "multi_entity_components": 88 },
+        "common_name": { "components_affected": 366, "avg_component_size": 12.27, "max_component_size": 127, "multi_entity_components": 46 }
+      }
+    }
+  },
+  "subdivision": {
+    "llm_model_sequence": [
+      "google/gemma-4-31b-it:free (OpenRouter)",
+      "inclusionai/ling-3.2-flash:free (OpenRouter)",
+      "ant-ling-3.2-flash (api.ant-ling.com)"
+    ],
+    "llm_calls": 0,
+    "llm_successes": 0,
+    "rule_fallbacks": 1159,
+    "fallback_reason": "All three models returned API errors (429/rate limit or connection failures). Zero successful LLM responses.",
+    "model_stats": {
+      "google/gemma-4-31b-it:free": { "calls": 330, "parse_failures": 0, "validation_failures": 0, "api_errors": 330, "fallbacks": 1159, "successes": 0 },
+      "inclusionai/ling-3.2-flash:free": { "calls": 330, "parse_failures": 4, "validation_failures": 12, "api_errors": 314, "fallbacks": 1159, "successes": 0 },
+      "ant-ling-3.2-flash": { "calls": 330, "parse_failures": 0, "validation_failures": 0, "api_errors": 330, "fallbacks": 1159, "successes": 0 }
+    },
+    "three_way_pairwise_f1": {
+      "baseline_components_as_entities": {
+        "precision": 0.8761861344679701,
+        "recall": 0.9928254381265784,
+        "f1": 0.9308662349543472,
+        "true_positives": 51893,
+        "false_positives": 7333,
+        "false_negatives": 375,
+        "total_predicted_pairs": 59226,
+        "total_true_pairs": 52268
+      },
+      "rule_fallback": {
+        "precision": 0.8761861344679701,
+        "recall": 0.9928254381265784,
+        "f1": 0.9308662349543472,
+        "true_positives": 51893,
+        "false_positives": 7333,
+        "false_negatives": 375,
+        "total_predicted_pairs": 59226,
+        "total_true_pairs": 52268
+      },
+      "real_llm_with_fallbacks": {
+        "precision": 0.8761861344679701,
+        "recall": 0.9928254381265784,
+        "f1": 0.9308662349543472,
+        "true_positives": 51893,
+        "false_positives": 7333,
+        "false_negatives": 375,
+        "total_predicted_pairs": 59226,
+        "total_true_pairs": 52268
+      }
+    },
+    "three_way_bcubed_f1": {
+      "baseline_components_as_entities": {
+        "precision": 0.9467442399680216,
+        "recall": 0.993372141619327,
+        "f1": 0.9694978735794499
+      },
+      "rule_fallback": {
+        "precision": 0.9467442399680216,
+        "recall": 0.993372141619327,
+        "f1": 0.9694978735794499
+      },
+      "real_llm_with_fallbacks": {
+        "precision": 0.9467442399680216,
+        "recall": 0.993372141619327,
+        "f1": 0.9694978735794499
+      }
+    },
+    "trap_analysis_subdivision": {
+      "same_addr_diff_person": { "total_entities": 129, "correctly_split": 118, "over_split": 0, "under_split": 11, "records": 1203, "split_rate": 0.9147 },
+      "hub_phone": { "total_entities": 200, "correctly_split": 138, "over_split": 26, "under_split": 36, "records": 1914, "split_rate": 0.6900 },
+      "hub_addr": { "total_entities": 500, "correctly_split": 453, "over_split": 13, "under_split": 34, "records": 4767, "split_rate": 0.9060 },
+      "common_name": { "total_entities": 400, "correctly_split": 366, "over_split": 2, "under_split": 32, "records": 3790, "split_rate": 0.9150 },
+      "normal": { "total_entities": 50, "correctly_split": 0, "over_split": 0, "under_split": 50, "records": 50, "split_rate": 0.0000 }
+    },
+    "final_entity_scale": {
+      "predicted_entities": 1214,
+      "ground_truth_entities": 1229,
+      "total_records": 11724,
+      "avg_entity_size": 9.66
+    }
+  },
+  "features": {
+    "base_store_entities": 1214,
+    "base_store_records": 11724,
+    "base_store_documents": 462,
+    "avg_records_per_entity": 9.66,
+    "avg_documents_per_entity": 3.60,
+    "note": "distinct_counterparties marked N/A (-1), no ground truth leakage"
+  },
+  "streaming": {
+    "num_stream_records": 550,
+    "num_existing": 400,
+    "num_new": 150,
+    "num_poison_bridge": 50,
+    "three_band_routing": {
+      "direct": 399,
+      "new_candidate": 150,
+      "probation": 1
+    },
+    "error_breakdown": {
+      "existing_correct": 384,
+      "new_correctly_new": 149,
+      "existing_wrong_entity": 15,
+      "existing_new_line": 1,
+      "new_old_entity": 1
+    },
+    "headline_metrics": {
+      "attach_accuracy": 0.96,
+      "new_detection_rate": 0.9933333333333333,
+      "wrong_attach_rate": 0.006666666666666667,
+      "existing_marked_new_rate": 0.0025,
+      "poison_bridge_merge_rate": 0.02
+    },
+    "boundary_and_conflict": {
+      "boundary_triggered_count": 18,
+      "conflict_detected_count": 50
+    },
+    "comparison_round1": {
+      "round1_attach_accuracy": 0.19,
+      "round2_attach_accuracy": 0.96,
+      "improvement_factor": 5.05
+    }
+  },
+  "poison_bridge": {
+    "traps_generated": 50,
+    "merge_rate": 0.02,
+    "target": 0.0,
+    "detail": "1 of 50 poison bridge records caused a merge (poison_bridge_merge_rate = 0.02). All 50 routed to new_candidate band (score < 50). The single merge occurred due to a name+addr fuzzy match crossing the probation threshold."
+  },
+  "overall_assessment": {
+    "components_revised_rules": "PASS - Hub keys reduced 59-69%, pure component ratio 0.951 vs 0.843, max component size 48 vs 127",
+    "llm_subdivision": "FAIL - All 3 models failed (API errors), 100% rule fallback. Three-way F1 identical.",
+    "streaming_v2": "PASS - Attach accuracy 0.96 (vs 0.19 target), new detection 0.993, poison bridge merge 0.02 (near 0 target)",
+    "poison_bridge": "NEAR_PASS - Merge rate 0.02, target 0.0",
+    "entity_scale": "1,214 entities (target >= 1,000, goal 3,000). Ground truth 1,229 entities."
+  }
+}

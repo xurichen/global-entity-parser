@@ -1,0 +1,113 @@
+{
+  "model": "gemma-3-4b-it-Q4_K_M.gguf (local llama-cli, temp 0)",
+  "results": [
+    {
+      "component_index": 0,
+      "kind": "multi",
+      "size": 7,
+      "n_true_entities": 2,
+      "returncode": 0,
+      "raw_output": "Loading model... |\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b \b\n\n▄▄ ▄▄\n██ ██\n██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄\n██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██\n██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀\n                                    ██    ██\n                                    ▀▀    ▀▀\n\nbuild      : b12554-7fce5439f\nmodel      : /home/hatch/workspace/entity-parsing/models/gemma-3-4b-it-Q4_K_M.gguf\nftype      : Q4_K - Medium\nmodalities : text\n\navailable commands:\n  /exit or Ctrl+C     stop or exit\n  /regen              regenerate the last response\n  /clear              clear the chat history\n  /read <file>        add a text file\n  /glob <pattern>     add text files using globbing pattern\n\n\n\n> <start_of_turn>system\nYou split records into groups. Each group is one real person or company. Records with the same name and matching phone or account belong together. Records with different names are different people unless the phone AND account both match. Output ONLY valid JSON, no explanation, no markdown. Format: {\"groups\": [[\"REC_0000001\", \"REC_0000002\"], [\"REC_0000003\"]]}. Every record ID must appear exactly once.<end_of_turn>\n<start_of_turn>user\nSplit these records into groups, one grou ... (truncated)\n```json\n{\"groups\": [[\"REC_0005068\", \"REC_0005071\", \"REC_0005072\", \"REC_0005070\"]",
+      "parsed": {
+        "groups": [
+          [
+            "REC_0005068",
+            "REC_0005071",
+            "REC_0005072",
+            "REC_0005070"
+          ],
+          [
+            "REC_0005073",
+            "REC_0011720"
+          ],
+          [
+            "REC_0005069"
+          ]
+        ]
+      },
+      "conserved": true,
+      "n_pred_groups": 3,
+      "pairwise_f1": 0.5455
+    },
+    {
+      "component_index": 1,
+      "kind": "multi",
+      "size": 8,
+      "n_true_entities": 2,
+      "returncode": 0,
+      "raw_output": "Loading model... |\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b \b\n\n▄▄ ▄▄\n██ ██\n██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄\n██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██\n██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀\n                                    ██    ██\n                                    ▀▀    ▀▀\n\nbuild      : b12554-7fce5439f\nmodel      : /home/hatch/workspace/entity-parsing/models/gemma-3-4b-it-Q4_K_M.gguf\nftype      : Q4_K - Medium\nmodalities : text\n\navailable commands:\n  /exit or Ctrl+C     stop or exit\n  /regen              regenerate the last response\n  /clear              clear the chat history\n  /read <file>        add a text file\n  /glob <pattern>     add text files using globbing pattern\n\n\n\n> <start_of_turn>system\nYou split records into groups. Each group is one real person or company. Records with the same name and matching phone or account belong together. Records with different names are different people unless the phone AND account both match. Output ONLY valid JSON, no explanation, no markdown. Format: {\"groups\": [[\"REC_0000001\", \"REC_0000002\"], [\"REC_0000003\"]]}. Every record ID must appear exactly once.<end_of_turn>\n<start_of_turn>user\nSplit these records into groups, one grou ... (truncated)\n```json\n{\"groups\": [[\"REC_0008782\", \"REC_0008786\"], [\"REC_0011680\", \"REC_0008783\", \"REC_0008788\", \"REC_0008787\"], [\"REC_0008785\", \"REC_0008784\"]]}\n```\n\n[ Prompt: 22.0 t/s | Generation: 6.6 t/s ]\n\n> \n\nExiting...",
+      "parsed": {
+        "groups": [
+          [
+            "REC_0008782",
+            "REC_0008786"
+          ],
+          [
+            "REC_0011680",
+            "REC_0008783",
+            "REC_0008788",
+            "REC_0008787"
+          ],
+          [
+            "REC_0008785",
+            "REC_0008784"
+          ]
+        ]
+      },
+      "conserved": true,
+      "n_pred_groups": 3,
+      "pairwise_f1": 0.3448
+    },
+    {
+      "component_index": 2,
+      "kind": "multi",
+      "size": 9,
+      "n_true_entities": 2,
+      "returncode": 0,
+      "raw_output": "Loading model... |\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b \b\n\n▄▄ ▄▄\n██ ██\n██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄\n██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██\n██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀\n                                    ██    ██\n                                    ▀▀    ▀▀\n\nbuild      : b12554-7fce5439f\nmodel      : /home/hatch/workspace/entity-parsing/models/gemma-3-4b-it-Q4_K_M.gguf\nftype      : Q4_K - Medium\nmodalities : text\n\navailable commands:\n  /exit or Ctrl+C     stop or exit\n  /regen              regenerate the last response\n  /clear              clear the chat history\n  /read <file>        add a text file\n  /glob <pattern>     add text files using globbing pattern\n\n\n\n> <start_of_turn>system\nYou split records into groups. Each group is one real person or company. Records with the same name and matching phone or account belong together. Records with different names are different people unless the phone AND account both match. Output ONLY valid JSON, no explanation, no markdown. Format: {\"groups\": [[\"REC_0000001\", \"REC_0000002\"], [\"REC_0000003\"]]}. Every record ID must appear exactly once.<end_of_turn>\n<start_of_turn>user\nSplit these records into groups, one grou ... (truncated)\n```json\n{\"groups\": [[\"REC_0002685\", \"REC_0002692\", \"REC_0002686\", \"REC_0002688\", \"REC_0002690\", \"REC_0002687\", \"REC_0002691\"], [\"REC_0002689\", \"REC_0011703\"]]}\n```\n\n[ Prompt: 22.0 t/s | Generation: 6.4 t/s ]\n\n> \n\nExiting...",
+      "parsed": {
+        "groups": [
+          [
+            "REC_0002685",
+            "REC_0002692",
+            "REC_0002686",
+            "REC_0002688",
+            "REC_0002690",
+            "REC_0002687",
+            "REC_0002691"
+          ],
+          [
+            "REC_0002689",
+            "REC_0011703"
+          ]
+        ]
+      },
+      "conserved": true,
+      "n_pred_groups": 2,
+      "pairwise_f1": 0.84
+    },
+    {
+      "component_index": 3,
+      "kind": "single",
+      "size": 5,
+      "n_true_entities": 1,
+      "returncode": 0,
+      "raw_output": "Loading model... |\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b|\b/\b-\b\\\b \b\n\n▄▄ ▄▄\n██ ██\n██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄\n██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██\n██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀\n                                    ██    ██\n                                    ▀▀    ▀▀\n\nbuild      : b12554-7fce5439f\nmodel      : /home/hatch/workspace/entity-parsing/models/gemma-3-4b-it-Q4_K_M.gguf\nftype      : Q4_K - Medium\nmodalities : text\n\navailable commands:\n  /exit or Ctrl+C     stop or exit\n  /regen              regenerate the last response\n  /clear              clear the chat history\n  /read <file>        add a text file\n  /glob <pattern>     add text files using globbing pattern\n\n\n\n> <start_of_turn>system\nYou split records into groups. Each group is one real person or company. Records with the same name and matching phone or account belong together. Records with different names are different people unless the phone AND account both match. Output ONLY valid JSON, no explanation, no markdown. Format: {\"groups\": [[\"REC_0000001\", \"REC_0000002\"], [\"REC_0000003\"]]}. Every record ID must appear exactly once.<end_of_turn>\n<start_of_turn>user\nSplit these records into groups, one grou ... (truncated)\n```json\n{\"groups\": [[\"REC_0000576\", \"REC_0000577\", \"REC_0000580\", \"REC_0000578\", \"REC_0000579\"], []]}\n```\n\n[ Prompt: 22.1 t/s | Generation: 6.7 t/s ]\n\n> \n\nExiting...",
+      "parsed": {
+        "groups": [
+          [
+            "REC_0000576",
+            "REC_0000577",
+            "REC_0000580",
+            "REC_0000578",
+            "REC_0000579"
+          ],
+          []
+        ]
+      },
+      "conserved": true,
+      "n_pred_groups": 2,
+      "pairwise_f1": 1.0
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "pipeline_config": {
+    "num_entities": 130,
+    "records_per_entity": 10,
+    "hub_threshold": 20,
+    "stream_threshold": 5.0,
+    "seed": 42,
+    "skip_subdivide": false,
+    "note": "Trap parameters scaled down for feasible LLM calls; LLM subdivision skipped due to model reliability issues, used rule-based fallback"
+  },
+  "components": {
+    "with_hub_suppression": {
+      "num_components": 113,
+      "max_component_size": 47,
+      "pure_component_ratio": 0.8938053097345132,
+      "chain_merge_rate": 0.10619469026548672,
+      "pure_components": 101,
+      "multi_entity_components": 12,
+      "records_in_multi_entity_components": 293
+    },
+    "without_hub_suppression": {
+      "num_components": 21,
+      "max_component_size": 791,
+      "pure_component_ratio": 0.6190476190476191,
+      "chain_merge_rate": 0.38095238095238093,
+      "pure_components": 13,
+      "multi_entity_components": 8,
+      "records_in_multi_entity_components": 1101
+    },
+    "hub_keys_count": {
+      "names": 6,
+      "addresses": 4,
+      "phones": 1,
+      "accounts": 0
+    },
+    "suspect_components": 112
+  },
+  "subdivision": {
+    "llm_calls": 0,
+    "llm_failures": 0,
+    "rule_based_fallbacks": 81,
+    "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "baseline_pairwise": {
+      "precision": 0.6763438133874239,
+      "recall": 0.9979423868312757,
+      "f1": 0.806256611757594,
+      "true_positives": 5335,
+      "false_positives": 2553,
+      "false_negatives": 11,
+      "total_predicted_pairs": 7888,
+      "total_true_pairs": 5346
+    },
+    "subdivided_pairwise": {
+      "precision": 0.973717831721117,
+      "recall": 0.9979423868312757,
+      "f1": 0.9856812933025405,
+      "true_positives": 5335,
+      "false_positives": 144,
+      "false_negatives": 11,
+      "total_predicted_pairs": 5479,
+      "total_true_pairs": 5346
+    },
+    "baseline_bcubed": {
+      "precision": 0.8558367845795594,
+      "recall": 0.9985058408041294,
+      "f1": 0.921682990489307
+    },
+    "subdivided_bcubed": {
+      "precision": 0.9862356243774336,
+      "recall": 0.9985058408041294,
+      "f1": 0.9923328036680983
+    },
+    "trap_analysis": {
+      "same_addr_diff_person": {
+        "total_entities": 12,
+        "correctly_split": 12,
+        "over_split": 0,
+        "under_split": 0,
+        "records": 112
+      },
+      "hub_phone": {
+        "total_entities": 30,
+        "correctly_split": 28,
+        "over_split": 1,
+        "under_split": 1,
+        "records": 289
+      },
+      "hub_addr": {
+        "total_entities": 50,
+        "correctly_split": 47,
+        "over_split": 0,
+        "under_split": 3,
+        "records": 472
+      },
+      "common_name": {
+        "total_entities": 24,
+        "correctly_split": 24,
+        "over_split": 0,
+        "under_split": 0,
+        "records": 217
+      },
+      "normal": {
+        "total_entities": 14,
+        "correctly_split": 14,
+        "over_split": 0,
+        "under_split": 0,
+        "records": 137
+      }
+    }
+  },
+  "features": {
+    "entity_count": 129,
+    "total_records": 1227,
+    "total_documents": 462
+  },
+  "stream": {
+    "attach_accuracy": 0.19,
+    "new_detection_rate": 1.0,
+    "wrong_attach_rate": 0.0,
+    "existing_marked_new_rate": 0.0,
+    "num_stream_records": 500,
+    "threshold": 5.0
+  }
+}
