@@ -161,7 +161,15 @@ class GeoGazetteer(
     "IN" -> """^\d{6}$""".r,
     "AU" -> """^\d{4}$""".r,
     "FR" -> """^\d{5}$""".r,
-    "RU" -> """^\d{6}$""".r
+    "RU" -> """^\d{6}$""".r,
+    // Small territories (British Overseas Territories / Crown Dependencies) - UK-style postcodes
+    "VG" -> """^VG\d{4}$""".r,
+    "KY" -> """^KY\d-\d{4}$""".r,
+    "JE" -> """^JE\d{1,2}\s?\d[A-Z]{2}$""".r,
+    "GG" -> """^GY\d{1,2}\s?\d[A-Z]{2}$""".r,
+    "IM" -> """^IM\d{1,2}\s?\d[A-Z]{2}$""".r,
+    "GI" -> """^GX\d{2}\s?\d[A-Z]{2}$""".r,
+    "BM" -> """^[A-Z]{2}\s?\d[A-Z]{2}$""".r
   )
 
   def lookupAdmin1(country: String, raw: String): Option[Admin1Record] = {
@@ -445,7 +453,23 @@ object GeoGazetteer {
     Admin1Record("GB", "ENG", "England", Set("England", "Greater London")),
     // Singapore / Hong Kong
     Admin1Record("SG", "SG", "Singapore", Set("Singapore")),
-    Admin1Record("HK", "HK", "Hong Kong", Set("香港", "Hong Kong SAR"))
+    Admin1Record("HK", "HK", "Hong Kong", Set("香港", "Hong Kong SAR")),
+    // Small territories (British Overseas Territories / Crown Dependencies)
+    Admin1Record("VG", "VG", "British Virgin Islands", Set("BVI", "Tortola", "Virgin Gorda", "Anegada", "Jost Van Dyke")),
+    Admin1Record("KY", "KY", "Cayman Islands", Set("Grand Cayman", "Cayman Brac", "Little Cayman")),
+    Admin1Record("JE", "JE", "Jersey", Set("St Helier", "St Brelade", "St Clement", "St Lawrence", "St Martin", "St Mary", "St Ouen", "St Peter", "St Saviour", "Trinity", "Grouville")),
+    Admin1Record("GG", "GG", "Guernsey", Set("St Peter Port", "St Sampson", "Vale", "Castel", "Forest", "St Andrew", "St Martin", "St Pierre du Bois", "St Saviour", "Torteval")),
+    Admin1Record("IM", "IM", "Isle of Man", Set("Douglas", "Ramsey", "Peel", "Castletown", "Port Erin", "Port St Mary", "Onchan", "Braddan", "Michael", "Ballaugh", "Jurby", "Andreas", "Bride", "Lezayre", "Lonan", "Maughold", "Rushen", "Arbory", "Maloew", "Santon")),
+    Admin1Record("GI", "GI", "Gibraltar", Set("Gibraltar", "East Side", "North District", "Reclamation Areas", "Sandpits Area", "South District", "Town Area", "Upper Town", "Westside")),
+    Admin1Record("BM", "BM", "Bermuda", Set("Hamilton", "St George", "Devonshire", "Paget", "Pembroke", "Sandys", "Smith's", "Southampton", "Warwick", "St George's")),
+    Admin1Record("BM", "HA", "Hamilton Parish", Set("Hamilton Parish")),
+    Admin1Record("BM", "PG", "Paget Parish", Set("Paget Parish")),
+    Admin1Record("BM", "PB", "Pembroke Parish", Set("Pembroke Parish")),
+    Admin1Record("BM", "SA", "Sandys Parish", Set("Sandys Parish")),
+    Admin1Record("BM", "SM", "Smith's Parish", Set("Smith's Parish")),
+    Admin1Record("BM", "SO", "Southampton Parish", Set("Southampton Parish")),
+    Admin1Record("BM", "WA", "Warwick Parish", Set("Warwick Parish")),
+    Admin1Record("BM", "SG", "St George's Parish", Set("St George's Parish"))
   )
 
   private val embeddedCities: List[CityRecord] = List(
@@ -535,7 +559,63 @@ object GeoGazetteer {
     CityRecord("GB", "ENG", "London", Set("London")),
     // SG / HK
     CityRecord("SG", "SG", "Singapore", Set("Singapore")),
-    CityRecord("HK", "HK", "Hong Kong", Set("香港", "Central"))
+    CityRecord("HK", "HK", "Hong Kong", Set("香港", "Central")),
+    // Small territories (British Overseas Territories / Crown Dependencies)
+    CityRecord("VG", "VG", "Road Town", Set("Tortola", "Road Town")),
+    CityRecord("VG", "VG", "Spanish Town", Set("Virgin Gorda", "Spanish Town")),
+    CityRecord("VG", "VG", "The Settlement", Set("Anegada", "The Settlement")),
+    CityRecord("VG", "VG", "Great Harbour", Set("Jost Van Dyke", "Great Harbour")),
+    CityRecord("KY", "KY", "George Town", Set("Grand Cayman", "George Town")),
+    CityRecord("KY", "KY", "West Bay", Set("West Bay")),
+    CityRecord("KY", "KY", "Bodden Town", Set("Bodden Town")),
+    CityRecord("KY", "KY", "East End", Set("East End")),
+    CityRecord("KY", "KY", "North Side", Set("North Side")),
+    CityRecord("JE", "JE", "St Helier", Set("St Helier", "Saint Helier")),
+    CityRecord("JE", "JE", "St Brelade", Set("St Brelade", "Saint Brelade")),
+    CityRecord("JE", "JE", "St Clement", Set("St Clement", "Saint Clement")),
+    CityRecord("JE", "JE", "St Lawrence", Set("St Lawrence", "Saint Lawrence")),
+    CityRecord("JE", "JE", "St Martin", Set("St Martin", "Saint Martin")),
+    CityRecord("JE", "JE", "St Mary", Set("St Mary", "Saint Mary")),
+    CityRecord("JE", "JE", "St Ouen", Set("St Ouen", "Saint Ouen")),
+    CityRecord("JE", "JE", "St Peter", Set("St Peter", "Saint Peter")),
+    CityRecord("JE", "JE", "St Saviour", Set("St Saviour", "Saint Saviour")),
+    CityRecord("JE", "JE", "Trinity", Set("Trinity")),
+    CityRecord("JE", "JE", "Grouville", Set("Grouville")),
+    CityRecord("GG", "GG", "St Peter Port", Set("St Peter Port", "Saint Peter Port", "Town")),
+    CityRecord("GG", "GG", "St Sampson", Set("St Sampson", "Saint Sampson")),
+    CityRecord("GG", "GG", "Vale", Set("Vale")),
+    CityRecord("GG", "GG", "Castel", Set("Castel")),
+    CityRecord("GG", "GG", "Forest", Set("Forest")),
+    CityRecord("GG", "GG", "St Andrew", Set("St Andrew", "Saint Andrew")),
+    CityRecord("GG", "GG", "St Martin", Set("St Martin", "Saint Martin")),
+    CityRecord("GG", "GG", "St Pierre du Bois", Set("St Pierre du Bois", "Saint Pierre du Bois")),
+    CityRecord("GG", "GG", "St Saviour", Set("St Saviour", "Saint Saviour")),
+    CityRecord("GG", "GG", "Torteval", Set("Torteval")),
+    CityRecord("IM", "IM", "Douglas", Set("Douglas")),
+    CityRecord("IM", "IM", "Ramsey", Set("Ramsey")),
+    CityRecord("IM", "IM", "Peel", Set("Peel")),
+    CityRecord("IM", "IM", "Castletown", Set("Castletown")),
+    CityRecord("IM", "IM", "Port Erin", Set("Port Erin")),
+    CityRecord("IM", "IM", "Port St Mary", Set("Port St Mary")),
+    CityRecord("IM", "IM", "Onchan", Set("Onchan")),
+    CityRecord("IM", "IM", "Braddan", Set("Braddan")),
+    CityRecord("IM", "IM", "Michael", Set("Michael")),
+    CityRecord("IM", "IM", "Ballaugh", Set("Ballaugh")),
+    CityRecord("IM", "IM", "Jurby", Set("Jurby")),
+    CityRecord("IM", "IM", "Andreas", Set("Andreas")),
+    CityRecord("IM", "IM", "Bride", Set("Bride")),
+    CityRecord("IM", "IM", "Lezayre", Set("Lezayre")),
+    CityRecord("IM", "IM", "Lonan", Set("Lonan")),
+    CityRecord("IM", "IM", "Maughold", Set("Maughold")),
+    CityRecord("IM", "IM", "Rushen", Set("Rushen")),
+    CityRecord("IM", "IM", "Arbory", Set("Arbory")),
+    CityRecord("IM", "IM", "Maloew", Set("Maloew")),
+    CityRecord("IM", "IM", "Santon", Set("Santon")),
+    CityRecord("GI", "GI", "Gibraltar", Set("Gibraltar")),
+    CityRecord("BM", "BM", "Hamilton", Set("Hamilton")),
+    CityRecord("BM", "BM", "St George", Set("St George", "St. George", "Saint George")),
+    CityRecord("BM", "BM", "Flatts Village", Set("Flatts", "Flatts Village")),
+    CityRecord("BM", "BM", "Somerset Village", Set("Somerset", "Somerset Village"))
   )
 
   /**

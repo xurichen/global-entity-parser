@@ -1,0 +1,59 @@
+================================================================================
+COUNTRY DETECTION EVALUATION - AFTER ROUND 2
+================================================================================
+Test cases: 387
+Gazetteer: 33254 cities, 3890 admin1s
+
+--- BASELINE: Stage 1 (Deterministic Signals + Gazetteer) ---
+  cat:Address              :  59 / 59  = 100.0%
+  cat:Classification       :  49 / 50  = 98.0%
+  id_my                    :  35 / 37  = 94.6%
+  cat:BankAccount          :  60 / 71  = 84.5%
+  ar_sa_ae_qa_kw_eg        :  28 / 35  = 80.0%
+  other                    : 103 / 142 = 72.5%
+  overall                  : 274 / 387 = 70.8%
+  zh_cn_hk_mo_tw_sg        :  43 / 61  = 70.5%
+  en_us_gb_au_ca_sg        :  42 / 68  = 61.8%
+  pt_br                    :  14 / 23  = 60.9%
+  cat:CompanyName          :  76 / 135 = 56.3%
+  es_mx_ar                 :   9 / 21  = 42.9%
+  cat:PersonName           :  30 / 72  = 41.7%
+
+--- WITH ADJUDICATION: Stage 1 + Stage 2 (Simulated Gemma) ---
+  cat:Address              :  59 / 59  = 100.0%  (baseline: 100.0%  +0.0%)
+  cat:Classification       :  49 / 50  = 98.0%  (baseline: 98.0%  +0.0%)
+  id_my                    :  35 / 37  = 94.6%  (baseline: 94.6%  +0.0%)
+  cat:BankAccount          :  60 / 71  = 84.5%  (baseline: 84.5%  +0.0%)
+  ar_sa_ae_qa_kw_eg        :  28 / 35  = 80.0%  (baseline: 80.0%  +0.0%)
+  other                    : 103 / 142 = 72.5%  (baseline: 72.5%  +0.0%)
+  overall                  : 274 / 387 = 70.8%  (baseline: 70.8%  +0.0%)
+  zh_cn_hk_mo_tw_sg        :  43 / 61  = 70.5%  (baseline: 70.5%  +0.0%)
+  en_us_gb_au_ca_sg        :  42 / 68  = 61.8%  (baseline: 61.8%  +0.0%)
+  pt_br                    :  14 / 23  = 60.9%  (baseline: 60.9%  +0.0%)
+  cat:CompanyName          :  76 / 135 = 56.3%  (baseline: 56.3%  +0.0%)
+  es_mx_ar                 :   9 / 21  = 42.9%  (baseline: 42.9%  +0.0%)
+  cat:PersonName           :  30 / 72  = 41.7%  (baseline: 41.7%  +0.0%)
+
+--- AMBIGUITY GROUP COMPARISON ---
+Group                     Baseline     +Adjudication  Delta    Count
+----------------------------------------------------------------------
+id_my                      94.6%       94.6%           +0.0%  37
+es_mx_ar                   42.9%       42.9%           +0.0%  21
+en_us_gb_au_ca_sg          61.8%       61.8%           +0.0%  68
+pt_br                      60.9%       60.9%           +0.0%  23
+ar_sa_ae_qa_kw_eg          80.0%       80.0%           +0.0%  35
+zh_cn_hk_mo_tw_sg          70.5%       70.5%           +0.0%  61
+other                      72.5%       72.5%           +0.0%  142
+----------------------------------------------------------------------
+OVERALL                    70.8%       70.8%           +0.0%  387
+
+--- PER-CATEGORY BREAKDOWN (With Adjudication) ---
+  Address        :  59 / 59  = 100.0%  (baseline: 100.0%)
+  PersonName     :  30 / 72  = 41.7%  (baseline: 41.7%)
+  BankAccount    :  60 / 71  = 84.5%  (baseline: 84.5%)
+  CompanyName    :  76 / 135 = 56.3%  (baseline: 56.3%)
+  Classification :  49 / 50  = 98.0%  (baseline: 98.0%)
+
+================================================================================
+EVALUATION COMPLETE
+================================================================================

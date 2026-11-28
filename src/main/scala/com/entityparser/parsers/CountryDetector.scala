@@ -89,17 +89,49 @@ object CountryDetector {
   private val AfAnchor    = """(?i)(afghanistan|\bAF\b|\bKABUL\b)""".r
   private val IsAnchor    = """(?i)(iceland|\bIS\b|\bREYKJAVIK\b)""".r
   private val IeAnchor    = """(?i)(ireland|\bIE\b|\bDUBLIN\b)""".r
+  // Small territories
+  private val VgAnchor    = """(?i)(british virgin islands|virgin islands|tortola|virgin gorda|anegada|jost van dyke)""".r
+  private val KyAnchor    = """(?i)(cayman islands|grand cayman|cayman brac|little cayman)""".r
+  private val JeAnchor    = """(?i)(jersey|st helier|st brelade|st clement|st lawrence|st martin|st mary|st ouen|st peter|st saviour|trinity|grouville)""".r
+  private val GgAnchor    = """(?i)(guernsey|st peter port|st sampson|vale|castel|forest|st andrew|st martin|st pierre du bois|st saviour|torteval)""".r
+  private val ImAnchor    = """(?i)(isle of man|douglas|ramsey|peel|castletown|port erin|port st mary|onchan|braddan|michael|ballaugh|jurby|andreas|bride|lezayre|lonan|maughold|rushen|arbory|maloew|santon)""".r
+  private val GiAnchor    = """(?i)(gibraltar)""".r
+  private val BmAnchor    = """(?i)(bermuda|hamilton|st george|devonshire|paget|pembroke|sandys|smith's|southampton|warwick|flatts|somerset)""".r
 
   // --- Tier-2 in-language-group discriminator patterns (weight 3.5, max 1 per country) ---
   private val SimpleDiscriminatorPatterns: List[(String, scala.util.matching.Regex)] = List(
-    ("MX", """(?iu)\b(?:colonia|delegaci[oó]n)\b""".r),
-    ("AR", """(?iu)\bcaba\b""".r),
-    ("CL", """(?iu)\bcomuna\b""".r),
-    ("GB", """(?iu)\bpostcode\b""".r),
-    ("US", """(?iu)\bzip\s+code\b""".r),
-    ("BR", """(?iu)\b(?:bairro|cep)\b""".r),
-    ("PT", """(?iu)\bc[oó]digo\s+postal\b""".r),
-    ("SA", """(?iu)\bksa\b""".r)
+    ("MX", """(?iu)\b(?:colonia|delegaci[oó]n|s\.a\.b\.|sab de cv)\b""".r),
+    ("AR", """(?iu)\b(caba|s\.r\.l\.|sociedad de responsabilidad limitada)\b""".r),
+    ("CL", """(?iu)\b(comuna|spa\b)\b""".r),
+    ("GB", """(?iu)\b(postcode|plc\b|llp\b)\b""".r),
+    ("US", """(?iu)\b(zip\s+code|inc\.|corp\.|llc\b|lp\b)\b""".r),
+    ("BR", """(?iu)\b(bairro|cep|ltda\.|s\.a\.\s*\b)\b""".r),
+    ("PT", """(?iu)\b(c[oó]digo\s+postal|lda\.|sgps|\bde\b|\bda\b|\bdo\b|\bdos\b|\bdas\b)\b""".r),
+    ("SA", """(?iu)\b(ksa|jsc\b)\b""".r),
+    ("AE", """(?iu)\b(pjsc|prjsc|llc\b)\b""".r),
+    ("MX", """(?iu)\bs\.a\.b\.?\s*de\s*c\.v\.\b""".r),
+    ("CO", """(?iu)\b(s\.a\.s\.|sociedad por acciones simplificada)\b""".r),
+    ("PE", """(?iu)\b(s\.a\.c\.|sociedad anonima cerrada)\b""".r),
+    ("VE", """(?iu)\b(c\.a\.|compania anonima)\b""".r),
+    ("RO", """(?iu)\b(s\.r\.l\.|societate cu raspundere limitata)\b""".r),
+    ("KW", """(?iu)\b(ksc|wll)\b""".r),
+    ("QA", """(?iu)\b(wll|qpsc)\b""".r),
+    ("OM", """(?iu)\b(saog|saoc|llc)\b""".r),
+    ("BH", """(?iu)\b(bsc|wll)\b""".r),
+    ("JO", """(?iu)\b(psc|llc)\b""".r),
+    ("LB", """(?iu)\b(sal|sarl)\b""".r),
+    ("DZ", """(?iu)\b(sarl|spa|eurl)\b""".r),
+    ("TN", """(?iu)\b(sarl|sa)\b""".r),
+    ("MA", """(?iu)\b(sarl|sa)\b""".r),
+    ("EG", """(?iu)\bs\.a\.e\.\b""".r),
+    // Small territories discriminators
+    ("IM", """(?iu)\b(limited|ltd\.)\b""".r),
+    ("JE", """(?iu)\b(limited|ltd\.)\b""".r),
+    ("GG", """(?iu)\b(limited|ltd\.)\b""".r),
+    ("VG", """(?iu)\b(limited|ltd\.)\b""".r),
+    ("KY", """(?iu)\b(limited|ltd\.)\b""".r),
+    ("GI", """(?iu)\b(limited|ltd\.)\b""".r),
+    ("BM", """(?iu)\b(limited|ltd\.)\b""".r)
   )
   private val AuSuburbPattern        = """(?iu)\bsuburb\b""".r
   private val AuStateAbbrevPattern   = """(?iu)\b(?:nsw|vic|qld|sa|wa|tas|nt|act)\b""".r
@@ -145,7 +177,7 @@ object CountryDetector {
     "NL" -> List(("B\\.V\\.", "suffix"), ("N\\.V\\.", "suffix")),
     "BE" -> List(("NV/SA", "suffix"), ("BV/SRL", "suffix")),
     "BR" -> List(("SA", "suffix"), ("Ltda\\.", "suffix")),
-    "MX" -> List(("S\\.A\\.\\s*de\\s*C\\.V\\.", "suffix"), ("S\\.de\\s*R\\.L\\.\\s*de\\s*C\\.V\\.", "suffix")),
+    "MX" -> List(("S\\.A\\.\\s*de\\s*C\\.V\\.", "suffix"), ("S\\.de\\s*R\\.L\\.\\s*de\\s*C\\.V\\.", "suffix"), ("S\\.A\\.B\\.\\s*de\\s*C\\.V\\.", "suffix")),
     "AR" -> List(("SA", "suffix"), ("S\\.R\\.L\\.", "suffix")),
     "AU" -> List(("Pty Ltd", "suffix"), ("Ltd", "suffix")),
     "NZ" -> List(("Limited", "suffix"), ("Ltd", "suffix")),
@@ -161,7 +193,15 @@ object CountryDetector {
     "NG" -> List(("Plc", "suffix"), ("Ltd", "suffix")),
     "KE" -> List(("Plc", "suffix"), ("Ltd", "suffix")),
     "TH" -> List(("Public Company Limited", "suffix"), ("PLC", "suffix"), ("Co\\.\\s*Ltd\\.", "suffix")),
-    "CA" -> List(("Inc\\.", "suffix"), ("Ltd\\.", "suffix"), ("Corp\\.", "suffix"), ("ULC", "suffix"))
+    "CA" -> List(("Inc\\.", "suffix"), ("Ltd\\.", "suffix"), ("Corp\\.", "suffix"), ("ULC", "suffix")),
+    // Small territories (British Overseas Territories / Crown Dependencies)
+    "IM" -> List(("Limited", "suffix"), ("Ltd\\.", "suffix")),
+    "JE" -> List(("Limited", "suffix"), ("Ltd\\.", "suffix")),
+    "GG" -> List(("Limited", "suffix"), ("Ltd\\.", "suffix")),
+    "VG" -> List(("Limited", "suffix"), ("Ltd\\.", "suffix")),
+    "KY" -> List(("Limited", "suffix"), ("Ltd\\.", "suffix")),
+    "GI" -> List(("Limited", "suffix"), ("Ltd\\.", "suffix")),
+    "BM" -> List(("Limited", "suffix"), ("Ltd\\.", "suffix"))
   )
 
   // --- Surname patterns (high-frequency, culture-specific) ---
@@ -170,9 +210,9 @@ object CountryDetector {
     "KR" -> List(("김", "korean"), ("이", "korean"), ("박", "korean"), ("최", "korean"), ("정", "korean"), ("강", "korean"), ("조", "korean"), ("윤", "korean"), ("장", "korean"), ("임", "korean")),
     "JP" -> List(("佐藤", "japanese"), ("鈴木", "japanese"), ("高橋", "japanese"), ("田中", "japanese"), ("伊藤", "japanese"), ("渡辺", "japanese"), ("山本", "japanese"), ("中村", "japanese"), ("小林", "japanese"), ("加藤", "japanese")),
     "VN" -> List(("Nguyễn", "vietnamese"), ("Trần", "vietnamese"), ("Lê", "vietnamese"), ("Phạm", "vietnamese"), ("Hoàng", "vietnamese"), ("Huỳnh", "vietnamese"), ("Phan", "vietnamese"), ("Vũ", "vietnamese"), ("Võ", "vietnamese"), ("Đặng", "vietnamese"), ("Bùi", "vietnamese"), ("Đỗ", "vietnamese")),
-    "ES" -> List(("García", "spanish"), ("Rodríguez", "spanish"), ("González", "spanish"), ("Fernández", "spanish"), ("López", "spanish"), ("Martínez", "spanish"), ("Sánchez", "spanish"), ("Pérez", "spanish"), ("Gómez", "spanish"), ("Martín", "spanish")),
-    "AR" -> List(("García", "spanish"), ("Rodríguez", "spanish"), ("González", "spanish"), ("Fernández", "spanish"), ("López", "spanish")),
-    "MX" -> List(("García", "spanish"), ("Rodríguez", "spanish"), ("González", "spanish"), ("Fernández", "spanish"), ("López", "spanish")),
+    "ES" -> List(("García", "spanish"), ("Rodríguez", "spanish"), ("González", "spanish"), ("Fernández", "spanish"), ("López", "spanish"), ("Martínez", "spanish"), ("Sánchez", "spanish"), ("Pérez", "spanish"), ("Gómez", "spanish"), ("Martín", "spanish"), ("Jiménez", "spanish"), ("Ruiz", "spanish"), ("Hernández", "spanish"), ("Díaz", "spanish"), ("Moreno", "spanish")),
+    "AR" -> List(("García", "spanish"), ("Rodríguez", "spanish"), ("González", "spanish"), ("Fernández", "spanish"), ("López", "spanish"), ("Martínez", "spanish"), ("Gómez", "spanish"), ("Gonzalez", "spanish"), ("Perez", "spanish"), ("Fernandez", "spanish")),
+    "MX" -> List(("García", "spanish"), ("Rodríguez", "spanish"), ("González", "spanish"), ("Fernández", "spanish"), ("López", "spanish"), ("Martínez", "spanish"), ("Gonzalez", "spanish"), ("Hernández", "spanish"), ("Perez", "spanish"), ("Sanchez", "spanish")),
     "PT" -> List(("Silva", "portuguese"), ("Santos", "portuguese"), ("Ferreira", "portuguese"), ("Pereira", "portuguese"), ("Oliveira", "portuguese")),
     "BR" -> List(("Silva", "portuguese"), ("Santos", "portuguese"), ("Ferreira", "portuguese"), ("Pereira", "portuguese"), ("Oliveira", "portuguese")),
     "RU" -> List(("Ivanov", "russian"), ("Smirnov", "russian"), ("Kuznetsov", "russian"), ("Popov", "russian"), ("Sokolov", "russian")),
@@ -182,7 +222,13 @@ object CountryDetector {
     "MY" -> List(("Tan", "chinese_diaspora"), ("Lee", "chinese_diaspora"), ("Lim", "chinese_diaspora"), ("Ng", "chinese_diaspora"), ("Wong", "chinese_diaspora")),
     "SG" -> List(("Tan", "chinese_diaspora"), ("Lee", "chinese_diaspora"), ("Lim", "chinese_diaspora"), ("Ng", "chinese_diaspora"), ("Wong", "chinese_diaspora"), ("Ong", "chinese_diaspora")),
     "HK" -> List(("Chan", "chinese_diaspora"), ("Lee", "chinese_diaspora"), ("Wong", "chinese_diaspora"), ("Lam", "chinese_diaspora"), ("Cheung", "chinese_diaspora")),
-    "TW" -> List(("Chen", "chinese_diaspora"), ("Lin", "chinese_diaspora"), ("Huang", "chinese_diaspora"), ("Chang", "chinese_diaspora"), ("Wu", "chinese_diaspora"))
+    "TW" -> List(("Chen", "chinese_diaspora"), ("Lin", "chinese_diaspora"), ("Huang", "chinese_diaspora"), ("Chang", "chinese_diaspora"), ("Wu", "chinese_diaspora")),
+    "IN" -> List(("Patel", "indian"), ("Singh", "indian"), ("Sharma", "indian"), ("Kumar", "indian"), ("Gupta", "indian"), ("Reddy", "indian"), ("Yadav", "indian"), ("Jain", "indian"), ("Agarwal", "indian"), ("Verma", "indian"), ("Shah", "indian"), ("Mehta", "indian"), ("Rao", "indian"), ("Nair", "indian"), ("Menon", "indian"), ("Iyer", "indian"), ("Venkataraman", "indian"), ("Subramanian", "indian"), ("Gandhi", "indian"), ("Modi", "indian")),
+    "US" -> List(("Smith", "anglo"), ("Johnson", "anglo"), ("Williams", "anglo"), ("Brown", "anglo"), ("Jones", "anglo"), ("Miller", "anglo"), ("Davis", "anglo"), ("Garcia", "anglo"), ("Rodriguez", "anglo"), ("Wilson", "anglo"), ("Martinez", "anglo"), ("Anderson", "anglo"), ("Taylor", "anglo"), ("Thomas", "anglo"), ("Hernandez", "anglo"), ("Moore", "anglo"), ("Martin", "anglo"), ("Jackson", "anglo"), ("Thompson", "anglo"), ("White", "anglo")),
+    "GB" -> List(("Smith", "anglo"), ("Jones", "anglo"), ("Taylor", "anglo"), ("Brown", "anglo"), ("Williams", "anglo"), ("Wilson", "anglo"), ("Johnson", "anglo"), ("Davies", "anglo"), ("Robinson", "anglo"), ("Wright", "anglo"), ("Thompson", "anglo"), ("Evans", "anglo"), ("Walker", "anglo"), ("White", "anglo"), ("Roberts", "anglo"), ("Green", "anglo"), ("Hall", "anglo"), ("Wood", "anglo"), ("Jackson", "anglo"), ("Clarke", "anglo")),
+    "AU" -> List(("Smith", "anglo"), ("Jones", "anglo"), ("Williams", "anglo"), ("Brown", "anglo"), ("Wilson", "anglo"), ("Taylor", "anglo"), ("Johnson", "anglo"), ("White", "anglo"), ("Martin", "anglo"), ("Anderson", "anglo"), ("Thompson", "anglo"), ("Nguyen", "anglo"), ("Thomas", "anglo"), ("Walker", "anglo"), ("Harris", "anglo"), ("Ryan", "anglo"), ("Kelly", "anglo")),
+    "CA" -> List(("Smith", "anglo"), ("Brown", "anglo"), ("Tremblay", "anglo"), ("Martin", "anglo"), ("Roy", "anglo"), ("Gagnon", "anglo"), ("Lee", "anglo"), ("Wilson", "anglo"), ("Johnson", "anglo"), ("MacDonald", "anglo"), ("Taylor", "anglo"), ("Anderson", "anglo"), ("Scott", "anglo"), ("Thompson", "anglo"), ("White", "anglo")),
+    "NZ" -> List(("Smith", "anglo"), ("Williams", "anglo"), ("Brown", "anglo"), ("Taylor", "anglo"), ("Wilson", "anglo"), ("Jones", "anglo"), ("Johnson", "anglo"), ("Anderson", "anglo"), ("Martin", "anglo"), ("Thompson", "anglo"))
   )
 
   // --- Phone country code map ---
@@ -431,7 +477,33 @@ object CountryDetector {
     "NZ" -> List("new zealand"),
     "SD" -> List("sudan"),
     "SS" -> List("south sudan"),
-    "BJ" -> List("benin", "bénin")
+    "BJ" -> List("benin", "bénin"),
+    // Small territories (British Overseas Territories / Crown Dependencies)
+    "VG" -> List("british virgin islands", "virgin islands", "bvi"),
+    "KY" -> List("cayman islands", "grand cayman"),
+    "JE" -> List("jersey", "channel islands"),
+    "GG" -> List("guernsey", "channel islands"),
+    "IM" -> List("isle of man"),
+    "GI" -> List("gibraltar"),
+    "BM" -> List("bermuda", "bermudas"),
+    "FO" -> List("faroe islands", "faeroe islands"),
+    "GL" -> List("greenland"),
+    "AW" -> List("aruba"),
+    "CW" -> List("curaçao", "curacao"),
+    "SX" -> List("sint maarten", "st maarten"),
+    "BQ" -> List("caribbean netherlands", "bonaire", "saba", "st eustatius"),
+    "AI" -> List("anguilla"),
+    "MS" -> List("montserrat"),
+    "FK" -> List("falkland islands", "malvinas"),
+    "GS" -> List("south georgia", "south sandwich islands"),
+    "SH" -> List("st helena", "saint helena", "ascension island", "tristan da cunha"),
+    "PM" -> List("st pierre and miquelon", "saint pierre and miquelon"),
+    "TC" -> List("turks and caicos", "turks and caicos islands"),
+    "VC" -> List("st vincent and the grenadines", "saint vincent and the grenadines"),
+    "KN" -> List("st kitts and nevis", "saint kitts and nevis"),
+    "LC" -> List("st lucia", "saint lucia"),
+    "MF" -> List("st martin", "saint martin"),
+    "BL" -> List("st barthelemy", "saint barthelemy")
   )
 
   def extractCandidates(text: String, gazetteer: GeoGazetteer, explicitHint: Option[String] = None): CountryCandidates = {
@@ -784,7 +856,15 @@ object CountryDetector {
       ("NP", "NP", if (NpAnchor.findFirstIn(lower).isDefined) 0.5 else 0.0),
       ("AF", "AF", if (AfAnchor.findFirstIn(lower).isDefined) 0.5 else 0.0),
       ("IS", "IS", if (IsAnchor.findFirstIn(lower).isDefined) 0.5 else 0.0),
-      ("IE", "IE", if (IeAnchor.findFirstIn(lower).isDefined) 0.5 else 0.0)
+      ("IE", "IE", if (IeAnchor.findFirstIn(lower).isDefined) 0.5 else 0.0),
+      // Small territories
+      ("VG", "VG", if (VgAnchor.findFirstIn(lower).isDefined) 0.5 else 0.0),
+      ("KY", "KY", if (KyAnchor.findFirstIn(lower).isDefined) 0.5 else 0.0),
+      ("JE", "JE", if (JeAnchor.findFirstIn(lower).isDefined) 0.5 else 0.0),
+      ("GG", "GG", if (GgAnchor.findFirstIn(lower).isDefined) 0.5 else 0.0),
+      ("IM", "IM", if (ImAnchor.findFirstIn(lower).isDefined) 0.5 else 0.0),
+      ("GI", "GI", if (GiAnchor.findFirstIn(lower).isDefined) 0.5 else 0.0),
+      ("BM", "BM", if (BmAnchor.findFirstIn(lower).isDefined) 0.5 else 0.0)
     )
     geoAnchors.foreach { case (cc, _, weight) =>
       if (weight > 0) addEvidence(cc, CountryEvidence.GeoAnchor(cc, s"geo_anchor_$cc"))
@@ -917,7 +997,15 @@ object CountryDetector {
     "BR" -> """\b\d{5}-?\d{3}\b""".r,
     "MX" -> """\b\d{5}\b""".r,
     "AR" -> """\b[A-Z]\d{4}[A-Z]{3}\b""".r,
-    "CL" -> """\b\d{7}\b""".r
+    "CL" -> """\b\d{7}\b""".r,
+    // Small territories (British Overseas Territories / Crown Dependencies) - UK-style postcodes
+    "VG" -> """\bVG\d{4}\b""".r,
+    "KY" -> """\bKY\d-\d{4}\b""".r,
+    "JE" -> """\bJE\d{1,2}\s?\d[A-Z]{2}\b""".r,
+    "GG" -> """\bGY\d{1,2}\s?\d[A-Z]{2}\b""".r,
+    "IM" -> """\bIM\d{1,2}\s?\d[A-Z]{2}\b""".r,
+    "GI" -> """\bGX\d{2}\s?\d[A-Z]{2}\b""".r,
+    "BM" -> """\b[A-Z]{2}\s?\d[A-Z]{2}\b""".r
   )
 
   private val SegmentSplitRegex = """[,;/\n|()（）【】]+""".r

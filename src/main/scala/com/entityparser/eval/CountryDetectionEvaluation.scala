@@ -476,7 +476,7 @@ object CountryDetectionEvaluation extends App {
   println("--- BASELINE: Stage 1 (Deterministic Signals + Gazetteer) ---")
   val baselineResults = runEvaluation(useAdjudication = false)
   baselineResults.toList.sortBy(-_._2._3).foreach { case (group, (correct, total, acc)) =>
-    println(f"  $group%-25s: $correct%3d / $total%-3d = $acc%.1f%%")
+    println(f"  $group%-25s: $correct%3d / $total%-3d = ${acc*100}%.1f%%")
   }
   println()
 
@@ -487,7 +487,7 @@ object CountryDetectionEvaluation extends App {
     val baselineAcc = baselineResults.get(group).map(_._3).getOrElse(0.0)
     val diff = acc - baselineAcc
     val sign = if (diff >= 0) "+" else ""
-    println(f"  $group%-25s: $correct%3d / $total%-3d = $acc%.1f%%  (baseline: $baselineAcc%.1f%%  ${sign}$diff%.1f%%)")
+    println(f"  $group%-25s: $correct%3d / $total%-3d = ${acc*100}%.1f%%  (baseline: ${baselineAcc*100}%.1f%%  ${sign}${diff*100}%.1f%%)")
   }
   println()
 
@@ -500,13 +500,13 @@ object CountryDetectionEvaluation extends App {
     val b = baselineResults.getOrElse(g, (0, 0, 0.0))
     val a = adjudicatedResults.getOrElse(g, (0, 0, 0.0))
     if (b._2 > 0 || a._2 > 0) {
-      println(f"$g%-25s ${b._3*100}%5.1f%%      ${a._3*100}%5.1f%%          ${a._3 - b._3}%+5.1f%%  ${a._2}")
+      println(f"$g%-25s ${b._3*100}%5.1f%%      ${a._3*100}%5.1f%%          ${(a._3 - b._3)*100}%+5.1f%%  ${a._2}")
     }
   }
   println("-" * 70)
   val bAll = baselineResults("overall")
   val aAll = adjudicatedResults("overall")
-  println(f"${"OVERALL"}%-25s ${bAll._3*100}%5.1f%%      ${aAll._3*100}%5.1f%%          ${aAll._3 - bAll._3}%+5.1f%%  ${aAll._2}")
+  println(f"${"OVERALL"}%-25s ${bAll._3*100}%5.1f%%      ${aAll._3*100}%5.1f%%          ${(aAll._3 - bAll._3)*100}%+5.1f%%  ${aAll._2}")
   println()
 
   // Per-category breakdown
@@ -515,7 +515,7 @@ object CountryDetectionEvaluation extends App {
     val key = s"cat:$cat"
     adjudicatedResults.get(key).foreach { case (c, t, acc) =>
       val b = baselineResults.get(key).map(_._3).getOrElse(0.0)
-      println(f"  $cat%-15s: $c%3d / $t%-3d = $acc%.1f%%  (baseline: ${b*100}%.1f%%)")
+      println(f"  $cat%-15s: $c%3d / $t%-3d = ${acc*100}%.1f%%  (baseline: ${b*100}%.1f%%)")
     }
   }
 
