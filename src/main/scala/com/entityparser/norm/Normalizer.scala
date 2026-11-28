@@ -16,6 +16,24 @@ object EntityNormalizer {
     MultiSpace.replaceAllIn(nfkc.trim, " ")
   }
 
+  /**
+   * Repair UTF-8 text that was mistakenly decoded as Latin-1 (mojibake), e.g. "MÃ¼nchen" -> "München".
+   * Fires only when the string is pure Latin-1 and its bytes re-decode as valid UTF-8;
+   * otherwise the input is returned unchanged.
+   */
+  def repairMojibake(s: String): String = {
+    // NFKC splits the three vulgar fractions (¼½¾) into "1⁄4" etc.; recompose them first so the
+    // Latin-1 byte mapping of a mojibake lead+continuation pair can be restored.
+    val recomposed = s.replace("1\u20444", "\u00BC").replace("1\u20442", "\u00BD").replace("3\u20444", "\u00BE")
+    val hasLeadByte = recomposed.exists(c => c >= '\u00C2' && c <= '\u00DF')
+    if (!hasLeadByte) return s
+    if (recomposed.exists(c => c > '\u00FF')) return s // not pure Latin-1, cannot be UTF-8-as-Latin-1 mojibake
+    try {
+      val repaired = new String(recomposed.getBytes("ISO-8859-1"), "UTF-8")
+      if (repaired != recomposed && !repaired.contains('\uFFFD')) repaired else s
+    } catch { case _: Exception => s }
+  }
+
   /** Fold Latin diacritics (e.g. "München" -> "muenchen" or "munchen", "São" -> "sao") and lowercase. */
   def foldLatin(s: String, germanUmlautExpand: Boolean = false): String = {
     val base = unicodeNormalize(s)

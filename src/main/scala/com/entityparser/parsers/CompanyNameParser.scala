@@ -53,6 +53,9 @@ final class CompanyNameParser(
     LegalFormRule("ID", """(?i)^(?:Perseroan Terbatas|PT)\s+""", "PT", LegalFormPosition.Prefix),
     LegalFormRule("ID", """(?i)^(?:Commanditaire Vennootschap|C\.?V\.?)\s+""", "CV", LegalFormPosition.Prefix),
     LegalFormRule("ID", """(?i)^U\.?D\.?\s+""", "UD", LegalFormPosition.Prefix),
+    // Indonesia additional: Koperasi (cooperative) and Yayasan (foundation) - both prefixes
+    LegalFormRule("ID", """(?i)^Koperasi\s+""", "KOPERASI", LegalFormPosition.Prefix),
+    LegalFormRule("ID", """(?i)^Yayasan\s+""", "YAYASAN", LegalFormPosition.Prefix),
 
     // Vietnam (Prefix!)
     LegalFormRule("VN", """(?i)^Công ty TNHH(?:\s+MTV)?\s+""", "TNHH", LegalFormPosition.Prefix),
@@ -216,6 +219,34 @@ final class CompanyNameParser(
     // Malaysia additional - already covered
 
     // Indonesia additional - already covered
+
+    // Nordic countries (Suffix)
+    LegalFormRule("FI", """(?i),?\s+Oyj$""", "OYJ", LegalFormPosition.Suffix),
+    LegalFormRule("FI", """(?i),?\s+Oyj\s+Oyj$""", "OYJ", LegalFormPosition.Suffix),
+    LegalFormRule("SE", """(?i),?\s+AB$""", "AB", LegalFormPosition.Suffix),
+    LegalFormRule("SE", """(?i),?\s+A\.?B\.?$""", "AB", LegalFormPosition.Suffix),
+    LegalFormRule("DK", """(?i),?\s+A/S$""", "AS", LegalFormPosition.Suffix),
+    LegalFormRule("DK", """(?i),?\s+A\.?/S\.?$""", "AS", LegalFormPosition.Suffix),
+    LegalFormRule("NO", """(?i),?\s+ASA$""", "ASA", LegalFormPosition.Suffix),
+    LegalFormRule("NO", """(?i),?\s+A\.?S\.?A\.?$""", "ASA", LegalFormPosition.Suffix),
+    // Norway also uses AS (Aksjeselskap) for private limited
+    LegalFormRule("NO", """(?i),?\s+AS$""", "AS", LegalFormPosition.Suffix),
+
+    // Kuwait (Suffix)
+    LegalFormRule("KW", """(?i),?\s+KSCP$""", "KSCP", LegalFormPosition.Suffix),
+    LegalFormRule("KW", """(?i),?\s+K\.?S\.?C\.?P\.?$""", "KSCP", LegalFormPosition.Suffix),
+    // Kuwait also uses KSC (Kuwaiti Shareholding Company Closed)
+    LegalFormRule("KW", """(?i),?\s+KSC$""", "KSC", LegalFormPosition.Suffix),
+    LegalFormRule("KW", """(?i),?\s+K\.?S\.?C\.?$""", "KSC", LegalFormPosition.Suffix),
+    LegalFormRule("KW", """(?i),?\s+WLL$""", "WLL", LegalFormPosition.Suffix),
+
+    // Saudi Arabia (Suffix) - JSC (Joint Stock Company)
+    // Note: Vietnamese CTCP also maps JSC suffix, so this needs country context
+    LegalFormRule("SA", """(?i),?\s+JSC$""", "JSC", LegalFormPosition.Suffix),
+    LegalFormRule("SA", """(?i),?\s+J\.?S\.?C\.?$""", "JSC", LegalFormPosition.Suffix),
+    // Saudi also uses LLC and other forms
+    LegalFormRule("SA", """(?i),?\s+LLC$""", "LLC", LegalFormPosition.Suffix),
+    LegalFormRule("SA", """(?i),?\s+L\.?L\.?C\.?$""", "LLC", LegalFormPosition.Suffix),
 
     // Vietnam (Suffix) - JSC/Corporation map to CTCP (Công ty Cổ Phần)
     LegalFormRule("VN", """(?i),?\s+JSC$""", "CTCP", LegalFormPosition.Suffix),

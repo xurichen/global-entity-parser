@@ -26,7 +26,7 @@ object CountryDetector {
   private val UsStateZip  = """\b(AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY)\s+\d{5}(-\d{4})?\b""".r
   private val UkPostcode  = """\b[A-Z]{1,2}\d[A-Z\d]?\s+\d[A-Z]{2}\b""".r
   private val DeStreet    = """(?i)(straße|strasse|str\.|platz|allee|gmbh|e\.k\.|\bag\b|\bkg\b|\bmünchen\b|\bberlin\b|\bhamburg\b|\bköln\b)""".r
-  private val IdAnchor    = """(?i)(\bpt\.?\s+|\bcv\.?\s+|\bud\.?\s+|\btbk\b|\bjakarta\b|\bbandung\b|\bjl\.\s*|\bjalan\s+)""".r
+  private val IdAnchor    = """(?i)(\bpt\.?\s+|\bcv\.?\s+|\bud\.?\s+|\bkoperasi\s+|\byayasan\s+|\btbk\b|\bjakarta\b|\bbandung\b|\bjl\.\s*|\bjalan\s+)""".r
   private val VnAnchor    = """(?i)(công ty|tnhh|cổ phần|việt nam|hà nội|hồ chí minh)""".r
   private val JpAnchor    = """(株式会社|有限会社|合同会社|東京都|大阪府|渋谷区|〒\d{3}-\d{4})""".r
   private val CnAnchor    = """(有限公司|有限责任公司|股份有限公司|个体工商户|省|市|区|县|路|街|号)""".r
@@ -42,7 +42,12 @@ object CountryDetector {
   private val QaAnchor    = """(?i)(qatar|\bQA\b|\bDOHA\b)""".r
   private val KwAnchor    = """(?i)(kuwait|\bKW\b|\bKUWAIT\b)""".r
   private val EgAnchor    = """(?i)(egypt|\bEG\b|\bCAIRO\b)""".r
-  private val MaAnchor    = """(?i)(morocco|\bMA\b|\bCASABLANCA\b|\bRABAT\b)""".r
+  private val MaAnchor    = """(?i)(morocco|maroc|\bMA\b|\bCASABLANCA\b|\bRABAT\b)""".r
+  private val TnAnchor    = """(?i)(tunisia|tunisie|\bTN\b|\bTUNIS\b)""".r
+  private val OmAnchor    = """(?i)(oman|\bOM\b|\bMUSCAT\b)""".r
+  private val BhAnchor    = """(?i)(bahrain|\bBH\b|\bMANAMA\b)""".r
+  private val PkAnchor    = """(?i)(pakistan|\bPK\b|\bKARACHI\b|\bLAHORE\b|\bISLAMABAD\b)""".r
+  private val BdAnchor    = """(?i)(bangladesh|\bBD\b|\bDHAKA\b)""".r
   private val NgAnchor    = """(?i)(nigeria|\bNG\b|\bLAGOS\b|\bABUJA\b)""".r
   private val KeAnchor    = """(?i)(kenya|\bKE\b|\bNAIROBI\b)""".r
   private val ZaAnchor    = """(?i)(south africa|\bZA\b|\bJOHANNESBURG\b|\bCAPE\s+TOWN\b)""".r
@@ -63,10 +68,10 @@ object CountryDetector {
   private val BeAnchor    = """(?i)(belgium|\bBE\b|\bBRUSSELS\b|\bANTWERP\b)""".r
   private val ChAnchor    = """(?i)(switzerland|\bCH\b|\bZURICH\b|\bGENEVA\b)""".r
   private val AtAnchor    = """(?i)(austria|\bAT\b|\bVIENNA\b|\bWIEN\b)""".r
-  private val SeAnchor    = """(?i)(sweden|\bSE\b|\bSTOCKHOLM\b)""".r
-  private val NoAnchor    = """(?i)(norway|\bNO\b|\bOSLO\b)""".r
-  private val DkAnchor    = """(?i)(denmark|\bDK\b|\bCOPENHAGEN\b)""".r
-  private val FiAnchor    = """(?i)(finland|\bFI\b|\bHELSINKI\b)""".r
+  private val SeAnchor    = """(?i)(sweden|\bSE\b|\bSTOCKHOLM\b|\bAB\b)""".r
+  private val NoAnchor    = """(?i)(norway|\bNO\b|\bOSLO\b|\bASA\b)""".r
+  private val DkAnchor    = """(?i)(denmark|\bDK\b|\bCOPENHAGEN\b|\bA/S\b)""".r
+  private val FiAnchor    = """(?i)(finland|\bFI\b|\bHELSINKI\b|\bOYJ\b)""".r
   private val PlAnchor    = """(?i)(poland|\bPL\b|\bWARSAW\b)""".r
   private val CzAnchor    = """(?i)(czech|\bCZ\b|\bPRAGUE\b)""".r
   private val HuAnchor    = """(?i)(hungary|\bHU\b|\bBUDAPEST\b)""".r
@@ -78,8 +83,6 @@ object CountryDetector {
   private val KzAnchor    = """(?i)(kazakhstan|\bKZ\b|\bALMATY\b|\bASTANA\b)""".r
   private val IlAnchor    = """(?i)(israel|\bIL\b|\bTEL\s+AVIV\b|\bJERUSALEM\b)""".r
   private val IrAnchor    = """(?i)(iran|\bIR\b|\bTEHRAN\b)""".r
-  private val PkAnchor    = """(?i)(pakistan|\bPK\b|\bKARACHI\b|\bLAHORE\b|\bISLAMABAD\b)""".r
-  private val BdAnchor    = """(?i)(bangladesh|\bBD\b|\bDHAKA\b)""".r
   private val LkAnchor    = """(?i)(sri lanka|\bLK\b|\bCOLOMBO\b)""".r
   private val MmAnchor    = """(?i)(myanmar|\bMM\b|\bYANGON\b)""".r
   private val KhAnchor    = """(?i)(cambodia|\bKH\b|\bPHNOM\s+PENH\b)""".r
@@ -99,7 +102,10 @@ object CountryDetector {
   private val BmAnchor    = """(?i)(bermuda|hamilton|st george|devonshire|paget|pembroke|sandys|smith's|southampton|warwick|flatts|somerset)""".r
 
   // --- Tier-2 in-language-group discriminator patterns (weight 3.5, max 1 per country) ---
-  private val SimpleDiscriminatorPatterns: List[(String, scala.util.matching.Regex)] = List(
+  // Company/Address discriminators: always run
+  // --- Tier-2 in-language-group discriminator patterns (weight 3.5, max 1 per country) ---
+  // Company/Address discriminators: always run
+  private val CompanyDiscriminatorPatterns: List[(String, scala.util.matching.Regex)] = List(
     ("MX", """(?iu)\b(?:colonia|delegaci[oó]n|s\.a\.b\.|sab de cv)\b""".r),
     ("AR", """(?iu)\b(caba|s\.r\.l\.|sociedad de responsabilidad limitada)\b""".r),
     ("CL", """(?iu)\b(comuna|spa\b)\b""".r),
@@ -109,6 +115,11 @@ object CountryDetector {
     ("PT", """(?iu)\b(c[oó]digo\s+postal|lda\.|sgps|\bde\b|\bda\b|\bdo\b|\bdos\b|\bdas\b)\b""".r),
     ("SA", """(?iu)\b(ksa|jsc\b)\b""".r),
     ("AE", """(?iu)\b(pjsc|prjsc|llc\b)\b""".r),
+    ("KW", """(?iu)\b(kscp|ksc|wll)\b""".r),
+    ("FI", """(?iu)\b(oyj)\b""".r),
+    ("SE", """(?iu)\b(ab\b)\b""".r),
+    ("DK", """(?iu)\b(a/s)\b""".r),
+    ("NO", """(?iu)\b(asa|as\b)\b""".r),
     ("MX", """(?iu)\bs\.a\.b\.?\s*de\s*c\.v\.\b""".r),
     ("CO", """(?iu)\b(s\.a\.s\.|sociedad por acciones simplificada)\b""".r),
     ("PE", """(?iu)\b(s\.a\.c\.|sociedad anonima cerrada)\b""".r),
@@ -124,14 +135,293 @@ object CountryDetector {
     ("TN", """(?iu)\b(sarl|sa)\b""".r),
     ("MA", """(?iu)\b(sarl|sa)\b""".r),
     ("EG", """(?iu)\bs\.a\.e\.\b""".r),
-    // Small territories discriminators
-    ("IM", """(?iu)\b(limited|ltd\.)\b""".r),
-    ("JE", """(?iu)\b(limited|ltd\.)\b""".r),
-    ("GG", """(?iu)\b(limited|ltd\.)\b""".r),
-    ("VG", """(?iu)\b(limited|ltd\.)\b""".r),
-    ("KY", """(?iu)\b(limited|ltd\.)\b""".r),
-    ("GI", """(?iu)\b(limited|ltd\.)\b""".r),
-    ("BM", """(?iu)\b(limited|ltd\.)\b""".r)
+
+    // ===== ROUND 11: CompanyName legal-form disambiguation using GENERIC signals only =====
+
+    // SA disambiguation: ES/FR/PT/BR/AR/MA/CH all use SA
+    // ES: "S.A." with Spanish generic sector words
+    ("ES", """(?iu)\bS\.A\.\s+(?:banco|seguros|construcciones|industrias|comercial|servicios|tecnologia|alimentos|energia|telecomunicaciones|textil|automocion|farmaceutica|quimica|metalurgica|minera|petrolera|electrica|ferroviaria|aerea|maritima|logistica|inmobiliaria|financiera|inversion|holding|grupo|corporacion)\b""".r),
+    // FR: "SA" with French generic sector words
+    ("FR", """(?iu)\bSA\s+(?:banque|assurance|construction|industrie|commerce|services|technologie|alimentation|energie|telecom|textile|automobile|pharmaceutique|chimie|metallurgie|mines|petrole|electricite|ferroviaire|aerien|maritime|logistique|immobilier|finance|investissement|holding|groupe|societe)\b""".r),
+    // PT: "SA" with Portuguese generic sector words
+    ("PT", """(?iu)\bSA\s+(?:banco|seguros|construcao|industria|comercio|servicos|tecnologia|alimentos|energia|telecom|textil|automovel|farmaceutica|quimica|metalurgica|mineracao|petroleo|eletrica|ferroviaria|aerea|maritima|logistica|imobiliaria|financeira|investimento|holding|grupo|corporacao)\b""".r),
+    // BR: "SA" with Brazilian generic sector words
+    ("BR", """(?iu)\bSA\s+(?:banco|seguros|construcao|industria|comercio|servicos|tecnologia|alimentos|energia|telecom|textil|automovel|farmaceutica|quimica|metalurgica|mineracao|petroleo|eletrica|ferroviaria|aerea|maritima|logistica|imobiliaria|financeira|investimento|holding|grupo|corporacao)\b""".r),
+    // AR: "SA" with Spanish/Argentine generic sector words
+    ("AR", """(?iu)\bSA\s+(?:banco|seguros|construcciones|industrias|comercial|servicios|tecnologia|alimentos|energia|telecomunicaciones|textil|automotriz|farmaceutica|quimica|metalurgica|minera|petrolera|electrica|ferroviaria|aerea|maritima|logistica|inmobiliaria|financiera|inversion|holding|grupo|corporacion)\b""".r),
+    // MA: "SA" with French/Arabic generic sector words
+    ("MA", """(?iu)\bSA\s+(?:banque|assurance|construction|industrie|commerce|services|technologie|alimentation|energie|telecom|textile|automobile|pharmaceutique|chimie|metallurgie|mines|petrole|electricite|ferroviaire|aerien|maritime|logistique|immobilier|finance|investissement|holding|groupe|societe)\b""".r),
+    // CH: "SA" with German/French generic sector words
+    ("CH", """(?iu)\bSA\s+(?:bank|versicherung|bau|industrie|handel|dienstleistungen|technologie|nahrung|energie|telekom|textil|automobil|pharma|chemie|metallurgie|bergbau|oel|elektrizitaet|bahn|luftfahrt|schifffahrt|logistik|immobilien|finanzen|investition|holding|gruppe|korporation|banque|assurance|construction|industrie|commerce|services|technologie|alimentation|energie|telecom|textile|automobile|pharmaceutique|chimie|metallurgie|mines|petrole|electricite|ferroviaire|aerien|maritime|logistique|immobilier|finance|investissement|holding|groupe|societe)\b""".r),
+
+    // SE disambiguation: DE (Societas Europaea) vs FR (Société Européenne) vs SE (Sweden)
+    // DE: SE often with German legal forms AG/GmbH or German generic words
+    ("DE", """(?iu)\bSE\s+(?:AG|GmbH|KG|OHG|UG|e\.K\.|bank|versicherung|bau|industrie|handel|dienstleistungen|technologie|nahrung|energie|telekom|textil|automobil|pharma|chemie|metallurgie|bergbau|oel|elektrizitaet|bahn|luftfahrt|schifffahrt|logistik|immobilien|finanzen|investition|holding|gruppe|korporation)\b""".r),
+    // FR: SE with French legal forms SA/SAS/SARL or French generic words
+    ("FR", """(?iu)\bSE\s+(?:SA|SAS|SARL|EURL|banque|assurance|construction|industrie|commerce|services|technologie|alimentation|energie|telecom|textile|automobile|pharmaceutique|chimie|metallurgie|mines|petrole|electricite|ferroviaire|aerien|maritime|logistique|immobilier|finance|investissement|holding|groupe|societe)\b""".r),
+
+    // Limited disambiguation: HK/GB/NZ/IN/ZA/SG/GG/IM/JE/VG/KY/GI/BM
+    // HK: "Limited" with Chinese name or Hong Kong place anchor
+    ("HK", """(?iu)\bLimited\b.*(?:Hong Kong|香港|Kowloon|九龙|New Territories|新界|Central|中环|Wan Chai|湾仔)""".r),
+    ("HK", """(?iu)(?:[\u4e00-\u9fa5]{2,})\s+Limited\b""".r), // Chinese chars + Limited
+    // GB: "Limited" with UK place anchor or plc/llp context
+    ("GB", """(?iu)\bLimited\b.*(?:London|Manchester|Birmingham|Glasgow|Liverpool|Edinburgh|Cardiff|Belfast|UK|United Kingdom)""".r),
+    // IN: "Limited" with "Private Limited" or "Pvt Ltd" or Indian place anchor
+    ("IN", """(?iu)\b(?:Private\s+Limited|Pvt\.\s*Ltd\.)\b""".r),
+    ("IN", """(?iu)\bLimited\b.*(?:Mumbai|Delhi|Bangalore|Chennai|Hyderabad|Kolkata|Pune|Ahmedabad|India)""".r),
+    // ZA: "(Pty) Ltd" pattern
+    ("ZA", """(?iu)\b\(Pty\)\s*Ltd\b""".r),
+    ("ZA", """(?iu)\bLimited\b.*(?:Johannesburg|Cape Town|Durban|Pretoria|South Africa)""".r),
+    // SG: "Pte Ltd" or "Pte. Ltd." is primary, but "Limited" with SG place
+    ("SG", """(?iu)\bLimited\b.*(?:Singapore|新加坡|Raffles|Marina Bay|Jurong|Tampines|Woodlands)""".r),
+    // Small territories: specific place anchors
+    ("GG", """(?iu)\bLimited\b.*(?:Guernsey|St Peter Port|St Sampson|Vale|Castel|Forest|St Andrew|St Martin|St Pierre du Bois|St Saviour|Torteval)""".r),
+    ("IM", """(?iu)\bLimited\b.*(?:Isle of Man|Douglas|Ramsey|Peel|Castletown|Port Erin|Port St Mary|Onchan|Braddan|Michael|Ballaugh|Jurby|Andreas|Bride|Lezayre|Lonan|Maughold|Rushen|Arbory|Maloew|Santon)""".r),
+    ("JE", """(?iu)\bLimited\b.*(?:Jersey|St Helier|St Brelade|St Clement|St Lawrence|St Martin|St Mary|St Ouen|St Peter|St Saviour|Trinity|Grouville)""".r),
+    ("VG", """(?iu)\bLimited\b.*(?:British Virgin Islands|Tortola|Virgin Gorda|Anegada|Jost Van Dyke)""".r),
+    ("KY", """(?iu)\bLimited\b.*(?:Cayman Islands|Grand Cayman|Cayman Brac|Little Cayman)""".r),
+    ("GI", """(?iu)\bLimited\b.*(?:Gibraltar)""".r),
+    ("BM", """(?iu)\bLimited\b.*(?:Bermuda|Hamilton|St George|Devonshire|Paget|Pembroke|Sandys|Smith's|Southampton|Warwick|Flatts|Somerset)""".r),
+
+    // S.A. disambiguation: ES/FR/PT/BR/AR/CO/CL/UY/MA/EG
+    // ES: "S.A." with Spanish generic sector words
+    ("ES", """(?iu)\bS\.A\.\s+(?:banco|seguros|construcciones|industrias|comercial|servicios|tecnologia|alimentos|energia|telecomunicaciones|textil|automocion|farmaceutica|quimica|metalurgica|minera|petrolera|electrica|ferroviaria|aerea|maritima|logistica|inmobiliaria|financiera|inversion|holding|grupo|corporacion)\b""".r),
+    // FR: "S.A." or "SA" with French generic sector words
+    ("FR", """(?iu)\bS\.A\.\s+(?:banque|assurance|construction|industrie|commerce|services|technologie|alimentation|energie|telecom|textile|automobile|pharmaceutique|chimie|metallurgie|mines|petrole|electricite|ferroviaire|aerien|maritime|logistique|immobilier|finance|investissement|holding|groupe|societe)\b""".r),
+    // PT: "SA" or "S.A." with Portuguese generic sector words
+    ("PT", """(?iu)\bS\.?A\.?\s+(?:banco|seguros|construcao|industria|comercio|servicos|tecnologia|alimentos|energia|telecom|textil|automovel|farmaceutica|quimica|metalurgica|mineracao|petroleo|eletrica|ferroviaria|aerea|maritima|logistica|imobiliaria|financeira|investimento|holding|grupo|corporacao)\b""".r),
+    // BR: "SA" or "S.A." with Brazilian generic sector words
+    ("BR", """(?iu)\bS\.?A\.?\s+(?:banco|seguros|construcao|industria|comercio|servicos|tecnologia|alimentos|energia|telecom|textil|automovel|farmaceutica|quimica|metalurgica|mineracao|petroleo|eletrica|ferroviaria|aerea|maritima|logistica|imobiliaria|financeira|investimento|holding|grupo|corporacao)\b""".r),
+    // AR: "SA" or "S.A." with Argentine generic sector words
+    ("AR", """(?iu)\bS\.?A\.?\s+(?:banco|seguros|construcciones|industrias|comercial|servicios|tecnologia|alimentos|energia|telecomunicaciones|textil|automotriz|farmaceutica|quimica|metalurgica|minera|petrolera|electrica|ferroviaria|aerea|maritima|logistica|inmobiliaria|financiera|inversion|holding|grupo|corporacion)\b""".r),
+    // CO: "S.A." with Colombian generic sector words
+    ("CO", """(?iu)\bS\.A\.\s+(?:banco|seguros|construcciones|industrias|comercial|servicios|tecnologia|alimentos|energia|telecomunicaciones|textil|automotriz|farmaceutica|quimica|metalurgica|minera|petrolera|electrica|ferroviaria|aerea|maritima|logistica|inmobiliaria|financiera|inversion|holding|grupo|corporacion)\b""".r),
+    // CL: "S.A." with Chilean generic sector words
+    ("CL", """(?iu)\bS\.A\.\s+(?:banco|seguros|construcciones|industrias|comercial|servicios|tecnologia|alimentos|energia|telecomunicaciones|textil|automotriz|farmaceutica|quimica|metalurgica|minera|petrolera|electrica|ferroviaria|aerea|maritima|logistica|inmobiliaria|financiera|inversion|holding|grupo|corporacion)\b""".r),
+    // UY: "S.A." with Uruguayan generic sector words
+    ("UY", """(?iu)\bS\.A\.\s+(?:banco|seguros|construcciones|industrias|comercial|servicios|tecnologia|alimentos|energia|telecomunicaciones|textil|automotriz|farmaceutica|quimica|metalurgica|minera|petrolera|electrica|ferroviaria|aerea|maritima|logistica|inmobiliaria|financiera|inversion|holding|grupo|corporacion)\b""".r),
+    // MA: "SA" with French/Arabic generic sector words
+    ("MA", """(?iu)\bSA\s+(?:banque|assurance|construction|industrie|commerce|services|technologie|alimentation|energie|telecom|textile|automobile|pharmaceutique|chimie|metallurgie|mines|petrole|electricite|ferroviaire|aerien|maritime|logistique|immobilier|finance|investissement|holding|groupe|societe)\b""".r),
+    // EG: "S.A.E." with Egyptian context
+    ("EG", """(?iu)\bS\.A\.E\.\s+(?:bank|insurance|construction|industry|commerce|services|technology|food|energy|telecom|textile|automotive|pharma|chemical|metallurgy|mining|oil|electricity|railway|aviation|maritime|logistics|real estate|finance|investment|holding|group|corporation)\b""".r),
+
+    // NV disambiguation: NL (NV/BV) vs BE (NV/SA)
+    // NL: "NV" or "N.V." with Dutch generic words or BV context
+    ("NL", """(?iu)\bN\.?V\.?\b.*(?:bank|verzekering|bouw|industrie|handel|dienstverlening|technologie|voedsel|energie|telecom|textiel|automobiel|farmacie|chemie|metallurgie|mijnbouw|olie|elektriciteit|spoorweg|luchtvaart|scheepvaart|logistiek|vastgoed|financien|belegging|holding|groep|corporatie)\b""".r),
+    ("NL", """(?iu)\bB\.V\.\b""".r), // BV is distinctly Dutch
+    // BE: "NV/SA" or "NV" with Belgian context (French/Dutch bilingual)
+    ("BE", """(?iu)\bNV/SA\b""".r),
+    ("BE", """(?iu)\bN\.?V\.?\b.*(?:banque|assurance|construction|industrie|commerce|services|technologie|alimentation|energie|telecom|textile|automobile|pharmaceutique|chimie|metallurgie|mines|petrole|electricite|ferroviaire|aerien|maritime|logistique|immobilier|finance|investissement|holding|groupe|societe)\b""".r),
+
+    // PJSC disambiguation: AE (PJSC/PrJSC) vs RU (PJSC/ПАО)
+    // AE: "PJSC" or "PrJSC" with UAE place anchors
+    ("AE", """(?iu)\bPJSC\b.*(?:Dubai|Abu Dhabi|Sharjah|Ajman|Umm Al Quwain|Ras Al Khaimah|Fujairah|UAE|United Arab Emirates)""".r),
+    ("AE", """(?iu)\bPrJSC\b""".r), // PrJSC is distinctly UAE
+    // RU: "PJSC" or "ПАО" with Russian place anchors
+    ("RU", """(?iu)\bPJSC\b.*(?:Moscow|Moskva|Saint Petersburg|Novosibirsk|Yekaterinburg|Kazan|Nizhny Novgorod|Chelyabinsk|Samara|Omsk|Rostov|Ufa|Krasnoyarsk|Perm|Voronezh|Volgograd|Russia|Россия)""".r),
+    ("RU", """(?iu)\bПАО\b""".r), // ПАО is distinctly Russian
+
+    // SRL disambiguation: AR (S.R.L.) vs UY (S.R.L.) vs IT (S.r.l.) vs RO (S.R.L.)
+    // AR: "S.R.L." with Argentine generic words
+    ("AR", """(?iu)\bS\.R\.L\.\s+(?:banco|seguros|construcciones|industrias|comercial|servicios|tecnologia|alimentos|energia|telecomunicaciones|textil|automotriz|farmaceutica|quimica|metalurgica|minera|petrolera|electrica|ferroviaria|aerea|maritima|logistica|inmobiliaria|financiera|inversion|holding|grupo|corporacion)\b""".r),
+    // UY: "S.R.L." with Uruguayan generic words
+    ("UY", """(?iu)\bS\.R\.L\.\s+(?:banco|seguros|construcciones|industrias|comercial|servicios|tecnologia|alimentos|energia|telecomunicaciones|textil|automotriz|farmaceutica|quimica|metalurgica|minera|petrolera|electrica|ferroviaria|aerea|maritima|logistica|inmobiliaria|financiera|inversion|holding|grupo|corporacion)\b""".r),
+    // IT: "S.r.l." or "Srl" with Italian generic words
+    ("IT", """(?iu)\bS\.r\.l\.\s+(?:banca|assicurazioni|costruzioni|industria|commercio|servizi|tecnologia|alimenti|energia|telecom|tessile|automobile|farmaceutica|chimica|metallurgia|miniere|petrolio|elettricita|ferrovia|aerea|marittima|logistica|immobiliare|finanza|investimento|holding|gruppo|corporazione)\b""".r),
+    ("IT", """(?iu)\bSrl\b.*(?:Milano|Roma|Torino|Napoli|Bologna|Firenze|Venezia|Genova|Verona|Padova|Trieste|Italy|Italia)\b""".r),
+    // RO: "S.R.L." with Romanian generic words
+    ("RO", """(?iu)\bS\.R\.L\.\s+(?:banca|asigurari|constructii|industrie|comert|servicii|tehnologie|alimente|energie|telecom|textil|auto|farmaceutica|chimie|metalurgie|miniere|petrol|electricitate|feroviar|aerian|maritim|logistica|imobiliar|finante|investitii|holding|grup|corporatie)\b""".r),
+
+    // Inc/Corp disambiguation: US (Inc./Corp./LLC) vs ZA (Inc./Ltd) vs AE (LLC)
+    // US: "Inc." or "Corp." with US place anchors or state abbreviations
+    ("US", """(?iu)\bInc\.\b.*(?:New York|Los Angeles|Chicago|Houston|Phoenix|Philadelphia|San Antonio|San Diego|Dallas|San Jose|Austin|Jacksonville|Fort Worth|Columbus|Charlotte|San Francisco|Indianapolis|Seattle|Denver|Washington|Boston|El Paso|Nashville|Detroit|Oklahoma City|Portland|Las Vegas|Memphis|Louisville|Baltimore|Milwaukee|Albuquerque|Tucson|Fresno|Sacramento|Kansas City|Mesa|Atlanta|Omaha|Colorado Springs|Raleigh|Miami|Virginia Beach|Oakland|Minneapolis|Tulsa|Arlington|Tampa|New Orleans|Wichita|Cleveland|Bakersfield|Aurora|Anaheim|Honolulu|Santa Ana|Corpus Christi|Riverside|Lexington|Stockton|St Paul|St Louis|Cincinnati|Pittsburgh|Anchorage|Greensboro|Plano|Lincoln|Orlando|Irvine|Newark|Durham|Chula Vista|Toledo|Fort Wayne|St Petersburg|Laredo|Jersey City|Chandler|Madison|Lubbock|Scottsdale|Reno|Buffalo|Gilbert|Glendale|North Las Vegas|Winston-Salem|Chesapeake|Norfolk|Garland|Irving|Hialeah|Fremont|Richmond|Boise|Spokane|San Bernardino|Birmingham|Modesto|Des Moines|CA|NY|TX|FL|IL|PA|OH|GA|NC|MI|NJ|VA|WA|MA|IN|AZ|TN|MO|MD|WI|CO|MN|AL|LA|KY|OR|OK|CT|UT|IA|NV|AR|MS|KS|NM|NE|ID|WV|HI|NH|ME|RI|MT|DE|SD|ND|AK|VT|WY)""".r),
+    ("US", """(?iu)\bCorp\.\b.*(?:New York|Los Angeles|Chicago|Houston|Phoenix|Philadelphia|San Antonio|San Diego|Dallas|San Jose|Austin|Jacksonville|Fort Worth|Columbus|Charlotte|San Francisco|Indianapolis|Seattle|Denver|Washington|Boston|El Paso|Nashville|Detroit|Oklahoma City|Portland|Las Vegas|Memphis|Louisville|Baltimore|Milwaukee|Albuquerque|Tucson|Fresno|Sacramento|Kansas City|Mesa|Atlanta|Omaha|Colorado Springs|Raleigh|Miami|Virginia Beach|Oakland|Minneapolis|Tulsa|Arlington|Tampa|New Orleans|Wichita|Cleveland|Bakersfield|Aurora|Anaheim|Honolulu|Santa Ana|Corpus Christi|Riverside|Lexington|Stockton|St Paul|St Louis|Cincinnati|Pittsburgh|Anchorage|Greensboro|Plano|Lincoln|Orlando|Irvine|Newark|Durham|Chula Vista|Toledo|Fort Wayne|St Petersburg|Laredo|Jersey City|Chandler|Madison|Lubbock|Scottsdale|Reno|Buffalo|Gilbert|Glendale|North Las Vegas|Winston-Salem|Chesapeake|Norfolk|Garland|Irving|Hialeah|Fremont|Richmond|Boise|Spokane|San Bernardino|Birmingham|Modesto|Des Moines|CA|NY|TX|FL|IL|PA|OH|GA|NC|MI|NJ|VA|WA|MA|IN|AZ|TN|MO|MD|WI|CO|MN|AL|LA|KY|OR|OK|CT|UT|IA|NV|AR|MS|KS|NM|NE|ID|WV|HI|NH|ME|RI|MT|DE|SD|ND|AK|VT|WY)""".r),
+    // US: "LLC" with US place anchors
+    ("US", """(?iu)\bLLC\b.*(?:New York|Los Angeles|Chicago|Houston|Phoenix|Philadelphia|San Antonio|San Diego|Dallas|San Jose|Austin|Jacksonville|Fort Worth|Columbus|Charlotte|San Francisco|Indianapolis|Seattle|Denver|Washington|Boston|El Paso|Nashville|Detroit|Oklahoma City|Portland|Las Vegas|Memphis|Louisville|Baltimore|Milwaukee|Albuquerque|Tucson|Fresno|Sacramento|Kansas City|Mesa|Atlanta|Omaha|Colorado Springs|Raleigh|Miami|Virginia Beach|Oakland|Minneapolis|Tulsa|Arlington|Tampa|New Orleans|Wichita|Cleveland|Bakersfield|Aurora|Anaheim|Honolulu|Santa Ana|Corpus Christi|Riverside|Lexington|Stockton|St Paul|St Louis|Cincinnati|Pittsburgh|Anchorage|Greensboro|Plano|Lincoln|Orlando|Irvine|Newark|Durham|Chula Vista|Toledo|Fort Wayne|St Petersburg|Laredo|Jersey City|Chandler|Madison|Lubbock|Scottsdale|Reno|Buffalo|Gilbert|Glendale|North Las Vegas|Winston-Salem|Chesapeake|Norfolk|Garland|Irving|Hialeah|Fremont|Richmond|Boise|Spokane|San Bernardino|Birmingham|Modesto|Des Moines|CA|NY|TX|FL|IL|PA|OH|GA|NC|MI|NJ|VA|WA|MA|IN|AZ|TN|MO|MD|WI|CO|MN|AL|LA|KY|OR|OK|CT|UT|IA|NV|AR|MS|KS|NM|NE|ID|WV|HI|NH|ME|RI|MT|DE|SD|ND|AK|VT|WY)""".r),
+
+    // AG disambiguation: CH (AG) vs DE (AG)
+    // CH: "AG" with Swiss place anchors or German+French generic words
+    ("CH", """(?iu)\bAG\b.*(?:Zurich|Zuerich|Geneva|Genf|Basel|Bern|Lausanne|Winterthur|Lucerne|Luzern|St Gallen|Switzerland|Schweiz|Suisse|Svizzera)""".r),
+    ("CH", """(?iu)\bAG\b.*(?:bank|versicherung|bau|industrie|handel|dienstleistungen|technologie|nahrung|energie|telekom|textil|automobil|pharma|chemie|metallurgie|bergbau|oel|elektrizitaet|bahn|luftfahrt|schifffahrt|logistik|immobilien|finanzen|investition|holding|gruppe|korporation|banque|assurance|construction|industrie|commerce|services|technologie|alimentation|energie|telecom|textile|automobile|pharmaceutique|chimie|metallurgie|mines|petrole|electricite|ferroviaire|aerien|maritime|logistique|immobilier|finance|investissement|holding|groupe|societe)""".r),
+    // DE: "AG" with German place anchors or German generic words (no French)
+    ("DE", """(?iu)\bAG\b.*(?:Berlin|Munich|Muenchen|Hamburg|Cologne|Koeln|Frankfurt|Stuttgart|Duesseldorf|Dortmund|Essen|Leipzig|Bremen|Dresden|Hannover|Nuremberg|Nuernberg|Duisburg|Bochum|Wuppertal|Bielefeld|Bonn|Muenster|Karlsruhe|Mannheim|Augsburg|Wiesbaden|Gelsenkirchen|Moenchengladbach|Braunschweig|Chemnitz|Kiel|Aachen|Halle|Magdeburg|Freiburg|Krefeld|Luebeck|Oberhausen|Erfurt|Mainz|Rostock|Kassel|Hagen|Hamm|Saarbrucken|Potsdam|Germany|Deutschland)""".r),
+
+    // PLC disambiguation: GB (PLC) vs NG (PLC) vs KE (PLC) vs IM (PLC)
+    // GB: "PLC" with UK place anchors
+    ("GB", """(?iu)\bPLC\b.*(?:London|Manchester|Birmingham|Glasgow|Liverpool|Edinburgh|Cardiff|Belfast|UK|United Kingdom)""".r),
+    // NG: "PLC" with Nigerian place anchors
+    ("NG", """(?iu)\bPLC\b.*(?:Lagos|Abuja|Kano|Ibadan|Port Harcourt|Benin City|Kaduna|Nigeria)""".r),
+    // KE: "PLC" with Kenyan place anchors
+    ("KE", """(?iu)\bPLC\b.*(?:Nairobi|Mombasa|Kisumu|Nakuru|Eldoret|Kenya)""".r),
+    // IM: "PLC" with Isle of Man place anchors
+    ("IM", """(?iu)\bPLC\b.*(?:Isle of Man|Douglas|Ramsey|Peel|Castletown|Port Erin|Port St Mary|Onchan|Braddan|Michael|Ballaugh|Jurby|Andreas|Bride|Lezayre|Lonan|Maughold|Rushen|Arbory|Maloew|Santon)""".r),
+
+    // KK/GK disambiguation: JP (KK/GK)
+    // JP: "KK" (Kabushiki Kaisha) or "GK" (Godo Kaisha) with Japanese place anchors
+    ("JP", """(?iu)\bKK\b.*(?:Tokyo|Osaka|Nagoya|Sapporo|Fukuoka|Kobe|Kyoto|Yokohama|Kawasaki|Saitama|Hiroshima|Sendai|Chiba|Kitakyushu|Sakai|Niigata|Hamamatsu|Okayama|Sagamihara|Kumamoto|Kagoshima|Japan|日本|東京都|大阪府|名古屋市)""".r),
+    ("JP", """(?iu)\bGK\b.*(?:Tokyo|Osaka|Nagoya|Sapporo|Fukuoka|Kobe|Kyoto|Yokohama|Kawasaki|Saitama|Hiroshima|Sendai|Chiba|Kitakyushu|Sakai|Niigata|Hamamatsu|Okayama|Sagamihara|Kumamoto|Kagoshima|Japan|日本|東京都|大阪府|名古屋市)""".r),
+
+    // Tbk disambiguation: ID (Tbk)
+    // ID: "Tbk" with Indonesian place anchors
+    ("ID", """(?iu)\bTbk\b.*(?:Jakarta|Surabaya|Bandung|Medan|Semarang|Makassar|Palembang|Tangerang|Depok|Bekasi|Bandar Lampung|Padang|Malang|Denpasar|Yogyakarta|Indonesia)""".r),
+
+    // SAB de CV disambiguation: MX (SAB de CV / S.A.B. de C.V.)
+    // MX: "SAB de CV" or "S.A.B. de C.V." with Mexican place anchors
+    ("MX", """(?iu)\bS\.?A\.?B\.?\s*de\s*C\.?V\.?\b.*(?:Mexico City|Ciudad de Mexico|Guadalajara|Monterrey|Puebla|Toluca|Tijuana|Leon|Juarez|Torreon|Queretaro|San Luis Potosi|Merida|Mexicali|Aguascalientes|Hermosillo|Saltillo|Culiacan|Morelia|Chihuahua|Veracruz|Cancun|Acapulco|Mexico|Mexico)""".r),
+
+    // Oyj disambiguation: FI (Oyj)
+    // FI: "Oyj" with Finnish place anchors
+    ("FI", """(?iu)\bOyj\b.*(?:Helsinki|Espoo|Tampere|Vantaa|Turku|Oulu|Jyvaskyla|Lahti|Kuopio|Kouvola|Pori|Joensuu|Lappeenranta|Finland|Suomi)""".r),
+
+    // Pte Ltd disambiguation: SG (Pte. Ltd. / Pte Ltd)
+    // SG: "Pte Ltd" or "Pte. Ltd." with Singapore place anchors
+    ("SG", """(?iu)\bPte\.?\s*Ltd\.?\b.*(?:Singapore|新加坡|Raffles|Marina Bay|Jurong|Tampines|Woodlands|Bukit Timah|Orchard|Tanjong Pagar|Changi|Paya Lebar|Bedok|Clementi|Bukit Batok|Ang Mo Kio|Bishan|Toa Payoh|Novena|Kallang|Geylang|Marine Parade|Queenstown|Bukit Merah|Central|North|North East|East|West)""".r),
+
+    // Small territories discriminators - REMOVED overly broad "Limited"/"Ltd." patterns
+    // These were matching ALL companies with "Limited" regardless of actual territory
+    // Company vocabulary discriminators below handle territory-specific companies
+  )
+
+  // Person-Name discriminators: ONLY run when input looks like a person name (isNameLike)
+  private val PersonNameDiscriminatorPatterns: List[(String, scala.util.matching.Regex)] = List(
+    // ===== PERSON-NAME DISCRIMINATORS =====
+    // ES: "y" conjunction between surnames (traditional Spanish naming), specific particles
+    ("ES", """(?iu)\b(y\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)\b""".r),
+    ("ES", """(?iu)\b(de\s+la\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)\b""".r), // "de la X" surname
+    // MX: "del" particle (more Mexican), "de la" with Mexican-skewed surnames
+    ("MX", """(?iu)\b(del\s+(?:hern[áa]ndez|garc[ií]a|l[oó]pez|mart[ií]nez|gonz[áa]lez|p[eé]rez|rodr[ií]guez|s[aá]nchez|ram[ií]rez|torres|flores|g[oó]mez|d[ií]az|v[áa]zquez|moreno|ruiz|jim[eé]nez|mendoza|guti[eé]rrez|ortiz|castro|vargas|reyes|herrera|medina|aguilar|soto|morales|vasquez|castaneda|delgado|pena|olivera|padilla|munoz|contreras|rojas|mejia|esparza|arroyo|navarro|salgado|gallardo|avalos|acosta|campos|cisneros|huerta|meza|rocha|velazquez|escalante|salazar|carrillo|valdez|leal|bustos|villarreal|roldan|pineda))\b""".r),
+    // AR: Surname-first order (formal) with Spanish surnames, double surname at end with Spanish surnames
+    ("AR", """^(?:garc[ií]a|rodr[ií]guez|gonz[áa]lez|fern[áa]ndez|l[oó]pez|mart[ií]nez|g[oó]mez|gonzalez|perez|fernandez|s[aá]nchez|ram[ií]rez|torres|flores|d[ií]az|v[áa]zquez|moreno|ruiz|jim[eé]nez|mendoza|guti[eé]rrez|ortiz|castro|vargas|reyes|herrera|medina|aguilar|soto|morales|vasquez|castaneda|delgado|pena|olivera|padilla|munoz|contreras|rojas|mejia|esparza|arroyo|navarro|salgado|gallardo|avalos|acosta|campos|cisneros|huerta|meza|rocha|velazquez|escalante|salazar|carrillo|valdez|leal|bustos|villarreal|roldan|pineda)\s+(?:garc[ií]a|rodr[ií]guez|gonz[áa]lez|fern[áa]ndez|l[oó]pez|mart[ií]nez|g[oó]mez|gonzalez|perez|fernandez|s[aá]nchez|ram[ií]rez|torres|flores|d[ií]az|v[áa]zquez|moreno|ruiz|jim[eé]nez|mendoza|guti[eé]rrez|ortiz|castro|vargas|reyes|herrera|medina|aguilar|soto|morales|vasquez|castaneda|delgado|pena|olivera|padilla|munoz|contreras|rojas|mejia|esparza|arroyo|navarro|salgado|gallardo|avalos|acosta|campos|cisneros|huerta|meza|rocha|velazquez|escalante|salazar|carrillo|valdez|leal|bustos|villarreal|roldan|pineda)\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+\s*$""".r), // Surname Surname Given (Spanish surnames)
+    ("AR", """\b(?:garc[ií]a|rodr[ií]guez|gonz[áa]lez|fern[áa]ndez|l[oó]pez|mart[ií]nez|g[oó]mez|gonzalez|perez|fernandez|s[aá]nchez|ram[ií]rez|torres|flores|d[ií]az|v[áa]zquez|moreno|ruiz|jim[eé]nez|mendoza|guti[eé]rrez|ortiz|castro|vargas|reyes|herrera|medina|aguilar|soto|morales|vasquez|castaneda|delgado|pena|olivera|padilla|munoz|contreras|rojas|mejia|esparza|arroyo|navarro|salgado|gallardo|avalos|acosta|campos|cisneros|huerta|meza|rocha|velazquez|escalante|salazar|carrillo|valdez|leal|bustos|villarreal|roldan|pineda)\s+(?:garc[ií]a|rodr[ií]guez|gonz[áa]lez|fern[áa]ndez|l[oó]pez|mart[ií]tez|g[oó]mez|gonzalez|perez|fernandez|s[aá]nchez|ram[ií]rez|torres|flores|d[ií]az|v[áa]zquez|moreno|ruiz|jim[eé]nez|mendoza|guti[eé]rrez|ortiz|castro|vargas|reyes|herrera|medina|aguilar|soto|morales|vasquez|castaneda|delgado|pena|olivera|padilla|munoz|contreras|rojas|mejia|esparza|arroyo|navarro|salgado|gallardo|avalos|acosta|campos|cisneros|huerta|meza|rocha|velazquez|escalante|salazar|carrillo|valdez|leal|bustos|villarreal|roldan|pineda)\s*$""".r), // Double Spanish surname at end
+    // AR: Surname-first with comma (García Pérez, Juan Carlos)
+    ("AR", """^(?:garc[ií]a|rodr[ií]guez|gonz[áa]lez|fern[áa]ndez|l[oó]pez|mart[ií]tez|g[oó]mez|gonzalez|perez|fernandez|s[aá]nchez|ram[ií]rez|torres|flores|d[ií]az|v[áa]zquez|moreno|ruiz|jim[eé]nez|mendoza|guti[eé]rrez|ortiz|castro|vargas|reyes|herrera|medina|aguilar|soto|morales|vasquez|castaneda|delgado|pena|olivera|padilla|munoz|contreras|rojas|mejia|esparza|arroyo|navarro|salgado|gallardo|avalos|acosta|campos|cisneros|huerta|meza|rocha|velazquez|escalante|salazar|carrillo|valdez|leal|bustos|villarreal|roldan|pineda)\s+(?:garc[ií]a|rodr[ií]guez|gonz[áa]lez|fern[áa]ndez|l[oó]pez|mart[ií]tez|g[oó]mez|gonzalez|perez|fernandez|s[aá]nchez|ram[ií]rez|torres|flores|d[ií]az|v[áa]zquez|moreno|ruiz|jim[eé]nez|mendoza|guti[eé]rrez|ortiz|castro|vargas|reyes|herrera|medina|aguilar|soto|morales|vasquez|castaneda|delgado|pena|olivera|padilla|munoz|contreras|rojas|mejia|esparza|arroyo|navarro|salgado|gallardo|avalos|acosta|campos|cisneros|huerta|meza|rocha|velazquez|escalante|salazar|carrillo|valdez|leal|bustos|villarreal|roldan|pineda)\s*,\s*[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+\b""".r),
+    // PT/BR: Portuguese vs Brazilian spelling/particles - SOUSA vs SOUZA is key discriminator
+    ("PT", """(?iu)\b(sousa)\b""".r),
+    ("PT", """(?iu)\b(da|de|do|dos|das)\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç]+\s+(da|de|do|dos|das)\b""".r), // Multiple particles
+    ("BR", """(?iu)\b(souza)\b""".r),
+    ("BR", """(?iu)\b(da\s+silva|dos\s+santos|da\s+santos|dos\s+silva)\b""".r), // BR-specific particle+surname combos
+    // SA/AE/KW/QA/BH/OM: Arabic name patterns - SPECIFIC family names as discriminators
+    ("SA", """(?iu)\b(al-saud|al-faisal|al-mansoor|bin\s+abdulaziz|ibn\s+saud)\b""".r),
+    ("AE", """(?iu)\b(al-maktoum|al-nahyan|al-qasimi|al-fujairah|al-sharjah|bin\s+zayed|bin\s+rashid)\b""".r),
+    ("KW", """(?iu)\b(al-sabah|al-khalifa|bin\s+sabah)\b""".r),
+    ("QA", """(?iu)\b(al-thani|bin\s+thani)\b""".r),
+    ("BH", """(?iu)\b(al-khalifa|bin\s+khlaifa)\b""".r),
+    ("OM", """(?iu)\b(al-said|al-busaidi|bin\s+said)\b""".r),
+    // Generic Arabic "bin/ibn/al-" for Gulf countries (lower weight via surname hits)
+    // CN/HK/TW/SG: Romanization system discriminators
+    // CN/HK/TW/SG: Romanization system discriminators
+    // CN: Pinyin hyphenated given names (Xiao-Ming, Wei-Ming, Jia-Hao, etc.) with common CN surnames
+    ("CN", """(?iu)\b(wang|li|zhang|liu|chen|yang|huang|zhao|wu|zhou|xu|sun|hu|zhu|gao|lin|he|guo|ma|liang|song|zheng|xie|han|feng|deng|cao|peng|xue|ye|yu|pan|du|dai|xia|jiang|tian|fang|shi|yao|zeng|xiao|cheng|lu|wei)\s+(?:xiao|wei|jia|hao|ming|li|cheng|yu|hao|jun|hao|yong|lei|tao|feng|peng|chao|hui|bin|qiang|jun|yong|ming|qing|an|hui)\s*-\s*(?:ming|wei|jia|hao|xiao|li|cheng|yu|jun|yong|lei|tao|feng|peng|chao|hui|bin|qiang|qing|an)\b""".r),
+    // TW: Wade-Giles hyphenated (Chia-Ling, Mei-Ling, Wei-Ming, Hsiao, Hsu, Tsai, Chou, etc.)
+    ("TW", """(?iu)\b(chen|lin|huang|chang|wu|wang|liu|yang|tsai|hsu|hsieh|lu|cheng|kuo|liao|tu|chou|su|hsiao|kang|fan|peng|tseng|chiang|tung|yeh|shih|chiu|chao|huo)\s+(?:chia|mei|wei|hsiao|hsu|tsai|chou|kuo|liao|tu|shih|chiang|tung|yeh|ching|hua|lan|ling|ping|shu|yun|an|chun|fang|hsiu|huai|hui|i|jen|jing|ju|jun|kao|kuan|kuo|li|lien|lin|ling|lu|mei|ming|ning|ping|shan|shu|shui|su|tai|ting|tsai|tsu|wan|wei|wen|wu|ya|yuan|yue|yun)\s*-\s*(?:ling|ming|hua|lan|ching|hua|an|chun|fang|hsiu|hui|i|jen|jing|ju|jun|kao|kuan|li|lien|lin|lu|mei|ming|ning|ping|shan|shu|shui|su|tai|ting|tsai|tsu|wan|wei|wen|wu|ya|yuan|yue|yun)\b""".r),
+    // HK: Cantonese romanization (distinctive surnames + given name elements)
+    ("HK", """(?iu)\b(chan|lee|wong|lam|cheung|leung|chow|ng|lau|ho|yip|tsang|fong|mak|tang|wan|ko|kwan|shum|yuen|lo|luk|chiu|ku|sin|yim)\s+(?:tai|siu|kwok|ka|man|chi|wing|yuk|kam|ching|hong|wai|yin|fai|kin|yiu|ming|chun|pui|shun|wah|yuk|man|kin|fai|ching|hong|wai|yin|pui|shun|yiu|chun|ming|tai|kwok)\b""".r),
+    ("HK", """\b([A-Z]{2,}\s+[A-Z]{2,}\s+[A-Z]{2,})\b""".r), // ALL-CAPS HK 3-part names (CHAN TAI MAN)
+    // SG: Hokkien "Ah X" pattern + Chinese diaspora surnames (pinyin given) + Malay names
+    ("SG", """(?iu)\b(ah\s+[A-Z][a-z]+)\b""".r), // "Ah Kow", "Ah Teck"
+    ("SG", """(?iu)\b(tan|lee|lim|ng|wong|ong|teh|goh|yap|khoo|chua|liew|cheah|yeoh|toh|ang|chin|lau|loh|foo|seah|kwek|ho|low|sim|soh|tham|wee)\s+[A-Z][a-z]+\b""".r),
+    ("SG", """(?iu)\b(mohamed|ahmad|abdullah|ismail|hassan|hussein|rahman|rashid|yusof|zainal|bakar|mat|din)\s+(?:bin|binti)\s+[A-Z][a-z]+\b""".r), // SG Malay names with bin/binti
+    // ===== NEW PERSON-NAME DISCRIMINATORS (Round 10) =====
+    // VN: Vietnamese diacritics (distinctive from CN/TW romanization) - specific Vietnamese diacritic combinations
+    ("VN", """(?iu)[ạảãàáâậầấẩẫăắằẳẵặẹẻẽềếểễệỉịọỏõòóôộồốổỗơớờởỡợụủũùúưứừửữựỳỵỷỹýđ]{2,}""".r),
+    ("VN", """(?iu)(?:nguy[êe]n|tr[âa]n|l[êe]|ph[âa]m|ho[àa]ng|hu[ỷy]nh|phan|v[ũu]|v[õo]|[đd]ặng|b[ùu]i|[đd]ỗ)\b""".r),
+    // KR: Korean given name hyphenation pattern (two-syllable given names: Kim Yuna, Park Ji-sung)
+    ("KR", """(?iu)\b(kim|lee|park|choi|jung|kang|cho|yoon|jang|lim|im|han|oh|seo|shin|kwon|hwang|ahn|song|jeon|hong|moon|baek|nam|yoo|ryu)\s+[A-Z][a-z]+-[A-Z][a-z]+\b""".r),
+    // JP: Japanese romaji surname endings (distinctive from Chinese)
+    ("JP", """(?iu)\b[A-Z][a-z]*(?:moto|yama|oka|da|ta|kawa|gawa|hara|bara|shima|jima|numa|sawa|zawa|bayashi|hayashi|no|kawa|iwa|saki|zaki|tani|yama|oka|mura|moto|hama|tani|sato|kato|ito|goto|endo|ando|kudo|saito|sato|shimo|kami|naka|higashi|nishi|kita|minami|ue|shita|mae|ushiro|naka|soto|uchi|omote|ura|hon|moto|sue|hatsu|naka|ato|saki|zaki)\b""".r),
+    // BN: Brunei "Awang" title / "bin" + Brunei-specific names
+    ("BN", """(?iu)\b(aw(?:a)?ng\s+[A-Z][a-z]+)\b""".r),
+    ("BN", """(?iu)\b(mohamed|ahmad|abdullah|ismail|hassan|hussein|rahman|rashid|yusof|zainal|bakar|mat|din)\s+bin\s+[A-Z][a-z]+\b""".r),
+    // NL: Dutch particles "van der", "van den", "van", "ter", "ten", "'t", "van het" (avoid "von" for DE, "de" for FR/PT/ES)
+    ("NL", """(?iu)\b(van\s+der|van\s+den|van\s+(?:[aeiou][a-z]+)|ter\s+|ten\s+|'t\s+|van\s+het\s+)[A-Z][a-z]+\b""".r),
+    // IE: Irish "O'" prefix and "Mc/Mac" prefixes
+    ("IE", """(?iu)\b(o'[A-Z][a-z]+)\b""".r),
+    ("IE", """(?iu)\b(mc|mac)\s*[A-Z][a-z]+\b""".r),
+    // PH: Philippine "de la Cruz" and other Spanish-origin compound surnames
+    ("PH", """(?iu)\b(de\s+la\s+cruz|de\s+los\s+santos|del\s+rosario|dela\s+cruz|dela\s+rosa|delos\s+santos|del\s+rosario)\b""".r),
+    // MO: Portuguese given name + Chinese surname (hybrid pattern)
+    ("MO", """(?iu)\b(jos[eé]|ant[oó]nio|manu[eé]l|francisco|maria|jo[aã]o)\s+[A-Z][a-z]+\s+(chan|lee|wong|lam|cheung|leung|chow|ng|lau|ho|yip|tsang|fong|mak|tang|wan|ko|kwan|shum|yuen|lo|luk|chiu|ku|sin|yim|ng|wong|ong|teh|goh|yap|khoo|chua|liew|cheah|yeoh|toh|ang|chin|lau|loh|foo|seah|kwek|ho|low|sim|soh|tham|wee|tan|lim)\b""".r),
+    // MY: Malay "bin/binti" with MY-specific high-frequency surnames
+    ("MY", """(?iu)\b(mohamed|ahmad|abdullah|ismail|hassan|hussein|rahman|rashid|yusof|zainal|bakar|mat|din|siti|nur|sri|putri|putera|tengku|raja|datuk|dato|tan|lee|lim|ng|wong|ong|teh|goh|yap|khoo|chua|liew|cheah|yeoh|toh|ang|chin|lau|loh|foo|seah|kwek|ho|low|sim|soh|tham|wee)\s+(?:bin|binti)\s+[A-Z][a-z]+\b""".r),
+    // IN: Indian naming patterns - patronymics, compound given names
+    ("IN", """(?iu)\b(patel|singh|sharma|kumar|gupta|reddy|yadav|jain|agarwal|verma|shah|mehta|rao|nair|menon|iyer|venkataraman|subramanian|gandhi|modi|bose|chatterjee|mukherjee|banerjee|ghosh|das|dutta|sarkar|roy|chakraborty|sengupta|basu|pal|mandal|biswas|kar|dhar|sinha|jha|mishra|tiwari|dubey|pandey|shukla|trivedi|upadhyay|vyas|joshi|pathak|tripathi|chaturvedi|shastri|acharya|desai|parikh|vora|sanghvi|dalal)\b""".r),
+    // CN: Additional Pinyin given name patterns (Wei, Ming, Jia, Hao, etc. with common CN surnames)
+    ("CN", """(?iu)\b(wang|li|zhang|liu|chen|yang|huang|zhao|wu|zhou|xu|sun|hu|zhu|gao|lin|he|guo|ma|liang|song|zheng|xie|han|feng|deng|cao|peng|xue|ye|yu|pan|du|dai|xia|jiang|tian|fang|shi|yao|zeng|xiao|cheng|lu|wei)\s+(?:wei|ming|jia|hao|xiao|li|cheng|yu|jun|yong|lei|tao|feng|peng|chao|hui|bin|qiang|qing|an|shu|kai|jie|hao|yang|hao)\b""".r),
+    // TW: Additional Wade-Giles given name patterns with TW-skewed surnames
+    ("TW", """(?iu)\b(chen|lin|huang|chang|wu|wang|liu|yang|tsai|hsu|hsieh|lu|cheng|kuo|liao|tu|chou|su|hsiao|kang|fan|peng|tseng|chiang|tung|yeh|shih|chiu|chao|huo)\s+(?:chia|mei|wei|hsiao|hsu|tsai|chou|kuo|liao|tu|shih|chiang|tung|yeh|ching|hua|lan|ling|ping|shu|yun|an|chun|fang|hsiu|huai|hui|i|jen|jing|ju|jun|kao|kuan|kuo|li|lien|lin|ling|lu|mei|ming|ning|ping|shan|shu|shui|su|tai|ting|tsai|tsu|wan|wei|wen|wu|ya|yuan|yue|yun)\b""".r),
+    // HK: Additional Cantonese given name elements with HK surnames
+    ("HK", """(?iu)\b(chan|lee|wong|lam|cheung|leung|chow|ng|lau|ho|yip|tsang|fong|mak|tang|wan|ko|kwan|shum|yuen|lo|luk|chiu|ku|sin|yim)\s+(?:tai|siu|kwok|ka|man|chi|wing|yuk|kam|ching|hong|wai|yin|fai|kin|yiu|ming|chun|pui|shun|wah|yuk|man|kin|fai|ching|hong|wai|yin|pui|shun|yiu|chun|ming|tai|kwok|siu|ka|chi|wing|yuk|kam)\b""".r),
+    // SG: Additional Hokkien/Teochew patterns + "Ah X" extended
+    ("SG", """(?iu)\b(ah\s+(?:kow|teck|beng|heng|seng|chye|hock|kiat|guan|siong|teck|beng|heng|seng|chye|hock|kiat|guan|siong))\b""".r),
+    ("SG", """(?iu)\b(tan|lee|lim|ng|wong|ong|teh|goh|yap|khoo|chua|liew|cheah|yeoh|toh|ang|chin|lau|loh|foo|seah|kwek|ho|low|sim|soh|tham|wee)\s+(?:ah\s+[A-Z][a-z]+|[A-Z][a-z]+-[A-Z][a-z]+)\b""".r),
+    // PT: Additional Portuguese multi-particle patterns
+    ("PT", """(?iu)\b(da|de|do|dos|das)\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç]+\s+(da|de|do|dos|das)\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç]+\b""".r),
+    ("PT", """(?iu)\b(sousa|pereira|oliveira|ferreira|rodrigues|martins|fernandes|gonçalves|goncalves|marques|lima|ribeiro|alves|rocha|nunes|mendes|coelho|correia|almeida|pinto|costa|silva|santos)\b""".r),
+    ("PT", """(?iu)\b(da\s+costa|dos\s+santos|da\s+santos|dos\s+silva|da\s+oliveira|dos\s+oliveira|da\s+sousa|dos\s+sousa|da\s+ferreira|dos\s+ferreira|de\s+sousa|de\s+costa)\b""".r),
+    // BR: Additional Brazilian patterns
+    ("BR", """(?iu)\b(souza|almeida|lima|ribeiro|alves|rocha|nunes|mendes|carvalho|pinto|cavalcanti|campos|vieira|monteiro|correia|teixeira|moreira|azevedo|gonçalves|goncalves|fernandes|rodrigues|martins|pereira|oliveira|ferreira|costa|silva|santos)\b""".r),
+    ("BR", """(?iu)\b(da\s+silva|dos\s+santos|da\s+santos|dos\s+silva|da\s+oliveira|dos\s+oliveira|da\s+souza|dos\s+souza|da\s+costa|dos\s+costa|da\s+sousa|dos\s+sousa|da\s+ferreira|dos\s+ferreira|de\s+souza|de\s+costa)\b""".r),
+    // ES: Additional Spanish patterns (double surname with "y", "de la" particles)
+    ("ES", """(?iu)\b([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)\s+y\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+\b""".r), // Surname y Surname Given
+    ("ES", """(?iu)\b(de\s+la\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+\b""".r), // de la Surname Given
+    // MX: Additional Mexican patterns (double given names, "del" particle)
+    ("MX", """(?iu)\b(jos[eé]\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+|mar[ií]a\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+|juan\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+|carlos\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+|luis\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+|miguel\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+|jos[eé]\s+luis|jos[eé]\s+carlos|mar[ií]a\s+jos[eé]|mar[ií]a\s+luisa|juan\s+carlos)\b""".r),
+    // AR: Additional Argentine patterns (surname-first formal, Italian-origin surnames)
+    ("AR", """(?iu)\b(bergoglio|peron|menem|kirchner|messi|maradona|borges|cortazar|sabato|bioy|casares|guiraldes|hernandez|gonzalez|rodriguez|lopez|martinez|perez|garcia|sanchez|ramirez|torres|flores|diaz|vazquez|moreno|ruiz|jimenez|mendoza|gutierrez|ortiz|castro|vargas|reyes|herrera|medina|aguilar|soto|morales|vasquez|castaneda|delgado|pena|olivera|padilla|munoz|contreras|rojas|mejia|esparza|arroyo|navarro|salgado|gallardo|avalos|acosta|campos|cisneros|huerta|meza|rocha|velazquez|escalante|salazar|carrillo|valdez|leal|bustos|villarreal|roldan|pineda)\s+(?:[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+\s+){1,2}[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+\b""".r),
+    // SA/AE/KW/QA/BH/OM: Generic "bin/ibn" + country-skewed given names (not royal families)
+    ("SA", """(?iu)\b(bin\s+(?:abdullah|ahmed|mohammed|khalid|faisal|abdulaziz|sultan|turki|nawaf|bandar|salman|abdulrahman|abdulaziz|fahd|khaled|saud|nawaf|turki|bandar|sultan|mohammad|abdul|rahman|hassan|hussain|ali|omar|yusuf|ibrahim|ismail|saad|mishal|abdullah|ahmed|mohammed|khalid|faisal))\b""".r),
+    ("AE", """(?iu)\b(bin\s+(?:zayed|rashid|maktoum|nahyan|qasimi|fujairah|sharjah|hamdan|hazza|tahnoun|mansour|saif|mohammed|khalid|ahmed|abdullah|hamad|sultan|nahyan|rashid|zayed|maktoum|hamdan|hazza|tahnoun|mansour))\b""".r),
+    ("KW", """(?iu)\b(bin\s+(?:sabah|khalifa|jaber|ahmad|nawaf|mishal|salem|mohammed|ahmed|abdullah|khalid|fahad|saud|nasser|faisal|jaber|ahmad|sabah|khalifa|mishal|salem|nawaf))\b""".r),
+    ("QA", """(?iu)\b(bin\s+(?:thani|hamad|tamim|abdullah|khalifa|jassim|ahmed|mohammed|khalid|fahad|saud|nasser|faisal|hamad|tamim|jassim|thani|khalifa))\b""".r),
+    ("BH", """(?iu)\b(bin\s+(?:khalifa|isa|salman|hamad|ahmed|mohammed|khalid|abdullah|fahad|saud|nasser|faisal|isa|salman|hamad|khalifa))\b""".r),
+    ("OM", """(?iu)\b(bin\s+(?:said|busaidi|taymur|fahd|thuwaini|qaboos|haitham|said|busaidi|taymur|fahd|thuwaini|qaboos|haitham))\b""".r),
+    // FR: French "de" / "du" / "le" particles with French surnames (but not PT/ES "de")
+    ("FR", """(?iu)\b(de\s+(?:gaulle|sartre|beauv|vauc|maistre|tourette|rougemont|chateaubriand|sta[ëe]l|balzac|flaubert|zola|proust|camus|sartre|beauv|de|du)\w*|du\s+|le\s+(?:clerc|pen|f[èe]vre|roux|blanc|noir|grand|petit|roy|duc|comte|marquis|baron|prince|duc|roi))\b""".r),
+    // DE: German "von" / "zu" particles
+    ("DE", """(?iu)\b(von\s+|zu\s+)[A-Z][a-z]+\b""".r),
+    // US: Double given names (Mary-Kate, John-Paul, etc.) - more common in US
+    ("US", """(?iu)\b[A-Z][a-z]+-[A-Z][a-z]+\s+[A-Z][a-z]+\b""".r),
+    // CA: French-Canadian hyphenated names
+    ("CA", """(?iu)\b[A-Z][a-z]+-[A-Z][a-z]+\s+[A-Z][a-z]+\b""".r),
+    // AU: Double given names less common, but Anglo surnames
+    // NZ: Maori names with "Te", "Ngati", etc.
+    ("NZ", """(?iu)\b(te\s+|ngati\s+|ngai\s+|hapu\s+|iwi\s+)[A-Z][a-z]+\b""".r),
+    // TR: Turkish "oğlu" / "zade" suffixes
+    ("TR", """(?iu)\b[A-Z][a-z]+(?:o[gğ]lu|zade)\b""".r),
+    // RU: Russian patronymic -ovich/-ovna, -evich/-evna
+    ("RU", """(?iu)\b[A-Z][a-z]+(?:ovich|ovna|evich|evna|ich|na)\b""".r),
+    // IS: Icelandic -son/-dóttir patronymics (require typical Icelandic given name + son/dóttir)
+    ("IS", """(?iu)\b(?:j[oó]n|gunnar|sigur|[óo]laf|einar|magn[úu]s|bj[öo]rn|[áa]rni|hall|thor|h[öo]r|stein|krist|gu[dð]|h[ée]lga|anna|sigr[íi]d|[úu]rsula|mar[ií]a|guðr[úu]n|r[áa]k|k[áa]t|[öo]rlyg|[áa]s[íi])\w*(?:son|d[oó]ttir|dottir)\b""".r),
+    // ===== IMPROVED DISCRIMINATORS (Round 10 refinements) =====
+    // NL: "van" + capitalized surname (van Beethoven, van der Berg, van den Berg, etc.)
+    ("NL", """(?iu)\b(van\s+(?:der|den)\s+[A-Z][a-z]+|van\s+[A-Z][a-z]+|ter\s+[A-Z][a-z]+|ten\s+[A-Z][a-z]+|'t\s+[A-Z][a-z]+|van\s+het\s+[A-Z][a-z]+)\b""".r),
+    // VN: Vietnamese diacritics across words (at least 2 diacritic marks in the name)
+    ("VN", """(?iu)(?=.*[ạảãàáâậầấẩẫăắằẳẵặẹẻẽềếểễệỉịọỏõòóôộồốổỗơớờởỡợụủũùúưứừửữựỳỵỷỹýđ].*[ạảãàáâậầấẩẫăắằẳẵặẹẻẽềếểễệỉịọỏõòóôộồốổỗơớờởỡợụủũùúưứừửữựỳỵỷỹýđ])""".r),
+    // KR: Add "Ban" surname (Ban Ki-moon)
+    ("KR", """(?iu)\b(ban|bae|byun|baek|bang|baek|bu|bok)\s+[A-Z][a-z]+-[A-Z][a-z]+\b""".r),
+    // FR: "de Gaulle" and similar famous French names - ensure they beat PT "de"
+    ("FR", """(?iu)\bde\s+(gaulle|sartre|beauv|vauc|maistre|tourette|rougemont|chateaubriand|sta[ëe]l|balzac|flaubert|zola|proust|camus|dumas|hugo|verne|maupassant|flaubert|proust|camus|sartre|beauv|de|du)\w*\b""".r),
+    // ES: Additional Mexican double given names (José Luis, Juan Carlos, etc.)
+    ("MX", """(?iu)\b(jos[eé]\s+luis|jos[eé]\s+carlos|mar[ií]a\s+jos[eé]|mar[ií]a\s+luisa|juan\s+carlos|jos[eé]\s+antonio|juan\s+antonio|francisco\s+javier|miguel\s+[aá]ngel)\b""".r),
+    // AR: Italian-origin surnames common in Argentina
+    ("AR", """(?iu)\b(bergoglio|peron|menem|kirchner|messi|maradona|borges|cortazar|sabato|bioy|casares|guiraldes|ferrari|romano|russo|conti|costa|dias|silva|oliveira|santos|pereira|almeida|lima|ribeiro|carvalho|pinto|cavalcanti|campos|vieira|monteiro|correia|teixeira|moreira|azevedo|fernandes|rodrigues|martins)\b""".r),
+    // CN: Additional common given name elements (single char given names are common)
+    ("CN", """(?iu)\b(wang|li|zhang|liu|chen|yang|huang|zhao|wu|zhou|xu|sun|hu|zhu|gao|lin|he|guo|ma|liang|song|zheng|xie|han|feng|deng|cao|peng|xue|ye|yu|pan|du|dai|xia|jiang|tian|fang|shi|yao|zeng|xiao|cheng|lu|wei)\s+(?:wei|ming|jia|hao|xiao|li|cheng|yu|jun|yong|lei|tao|feng|peng|chao|hui|bin|qiang|qing|an|shu|kai|jie|yang|hao|qiang|min|ping|jing|ting|li|na|juan|ying|hong|yan|lan|mei|lan|fang|qin|xia|yan|hua|yue|yuan|yun)\b""".r),
+    // HK: English given name + Cantonese surname (e.g., "John Chan", "Mary Lee")
+    ("HK", """(?iu)\b(john|mary|david|peter|paul|michael|james|william|robert|thomas|charles|richard|joseph|andrew|steven|kevin|brian|george|edward|ronald|anthony|mark|donald|kenneth|jason|jeffrey|ryan|gary|timothy|jose|larry|jeff|frank|scott|eric|stephen|raymond|gregory|benjamin|samuel|patrick|alexander|jack|dennis|jerry|tyler|aaron|henry|douglas|jose|adam|zachary|nathan|kyle|justin|christian|sean|austin|brandon|matthew|joshua|dylan|nathan|ethan|jacob|noah|liam|mason|lucas|oliver|elijah|logan|caleb|aiden|owen|lucas|jayden|elijah|grayson|levi|isaac|gabriel|julian|mateo|david|john|peter|paul|mark|andrew|james|michael)\s+(chan|lee|wong|lam|cheung|leung|chow|ng|lau|ho|yip|tsang|fong|mak|tang|wan|ko|kwan|shum|yuen|lo|luk|chiu|ku|sin|yim)\b""".r),
+    // SG: English given name + Chinese surname (e.g., "John Tan", "Mary Lim")
+    ("SG", """(?iu)\b(john|mary|david|peter|paul|michael|james|william|robert|thomas|charles|richard|joseph|andrew|steven|kevin|brian|george|edward|ronald|anthony|mark|donald|kenneth|jason|jeffrey|ryan|gary|timothy|jose|larry|jeff|frank|scott|eric|stephen|raymond|gregory|benjamin|samuel|patrick|alexander|jack|dennis|jerry|tyler|aaron|henry|douglas|jose|adam|zachary|nathan|kyle|justin|christian|sean|austin|brandon|matthew|joshua|dylan|nathan|ethan|jacob|noah|liam|mason|lucas|oliver|elijah|logan|caleb|aiden|owen|lucas|jayden|elijah|grayson|levi|isaac|gabriel|julian|mateo)\s+(tan|lee|lim|ng|wong|ong|teh|goh|yap|khoo|chua|liew|cheah|yeoh|toh|ang|chin|lau|loh|foo|seah|kwek|ho|low|sim|soh|tham|wee)\b""".r),
+    // PT: "de" + surname where surname is in PT-specific high-frequency list
+    ("PT", """(?iu)\bde\s+(sousa|pereira|oliveira|ferreira|rodrigues|martins|fernandes|gonçalves|goncalves|marques|lima|ribeiro|alves|rocha|nunes|mendes|coelho|correia|almeida|pinto)\b""".r),
+    // BR: "da/dos" + surname where surname is in BR-specific high-frequency list
+    ("BR", """(?iu)\b(da|dos)\s+(souza|almeida|lima|ribeiro|alves|rocha|nunes|mendes|carvalho|pinto|cavalcanti|campos|vieira|monteiro|correia|teixeira|moreira|azevedo|gonçalves|goncalves|fernandes|rodrigues|martins)\b""".r),
+    // SA/AE/KW/QA/BH/OM: Generic "bin/ibn" patterns with country-skewed given names (weight via surname)
+    ("SA", """(?iu)\bbin\s+(abdullah|ahmed|mohammed|khalid|faisal|abdulaziz|sultan|turki|nawaf|bandar|salman|abdulrahman|fahd|khaled|saud|mohammad|hassan|hussain|ali|omar|yusuf|ibrahim|ismail|saad|mishal)\b""".r),
+    ("AE", """(?iu)\bbin\s+(zayed|rashid|maktoum|nahyan|qasimi|fujairah|sharjah|hamdan|hazza|tahnoun|mansour|saif|khalid|abdullah|hamad|sultan)\b""".r),
+    ("KW", """(?iu)\bbin\s+(sabah|khalifa|jaber|ahmad|nawaf|mishal|salem|khalid|fahad|saud|nasser|faisal)\b""".r),
+    ("QA", """(?iu)\bbin\s+(thani|hamad|tamim|abdullah|khalifa|jassim|khalid|fahad|saud|nasser|faisal)\b""".r),
+    ("BH", """(?iu)\bbin\s+(khalifa|isa|salman|hamad|khalid|abdullah|fahad|saud|nasser|faisal)\b""".r),
+    ("OM", """(?iu)\bbin\s+(said|busaidi|taymur|fahd|thuwaini|qaboos|haitham|khalid|abdullah|fahad|saud|nasser|faisal)\b""".r)
   )
   private val AuSuburbPattern        = """(?iu)\bsuburb\b""".r
   private val AuStateAbbrevPattern   = """(?iu)\b(?:nsw|vic|qld|sa|wa|tas|nt|act)\b""".r
@@ -158,7 +448,7 @@ object CountryDetector {
 
   // --- Legal form patterns (subset for country signals) ---
   private val LegalFormPatterns: Map[String, List[(String, String)]] = Map(
-    "ID" -> List(("PT\\s+", "prefix"), ("\\bTbk\b", "suffix"), ("\\bPersero\b", "suffix"), ("\\bCV\b", "prefix")),
+    "ID" -> List(("PT\\s+", "prefix"), ("\\bTbk\b", "suffix"), ("\\bPersero\b", "suffix"), ("\\bCV\b", "prefix"), ("\\bKoperasi\\s+", "prefix"), ("\\bYayasan\\s+", "prefix")),
     "DE" -> List(("\\bGmbH\b", "suffix"), ("\\bAG\b", "suffix"), ("\\bKG\b", "suffix"), ("\\bOHG\b", "suffix"), ("\\bSE\b", "suffix"), ("\\bUG\b", "suffix"), ("\\be\\.K\\.", "suffix")),
     "JP" -> List(("株式会社", "either"), ("有限会社", "either"), ("合同会社", "either")),
     "KR" -> List(("주식회사", "either"), ("유한회사", "either")),
@@ -183,6 +473,11 @@ object CountryDetector {
     "NZ" -> List(("Limited", "suffix"), ("Ltd", "suffix")),
     "AE" -> List(("LLC", "suffix"), ("PJSC", "suffix"), ("PrJSC", "suffix")),
     "SA" -> List(("LLC", "suffix"), ("JSC", "suffix")),
+    "KW" -> List(("KSCP", "suffix"), ("KSC", "suffix"), ("WLL", "suffix")),
+    "FI" -> List(("OYJ", "suffix")),
+    "SE" -> List(("AB", "suffix")),
+    "DK" -> List(("A/S", "suffix")),
+    "NO" -> List(("ASA", "suffix"), ("AS", "suffix")),
     "TR" -> List(("A\\.S\\.", "suffix"), ("Ltd\\.\\s*Sti\\.", "suffix")),
     "RU" -> List(("ООО", "prefix"), ("АО", "suffix"), ("ПАО", "suffix")),
     "IN" -> List(("Private Limited", "suffix"), ("Pvt\\.\\s*Ltd\\.", "suffix"), ("Limited", "suffix"), ("LLP", "suffix")),
@@ -213,22 +508,33 @@ object CountryDetector {
     "ES" -> List(("García", "spanish"), ("Rodríguez", "spanish"), ("González", "spanish"), ("Fernández", "spanish"), ("López", "spanish"), ("Martínez", "spanish"), ("Sánchez", "spanish"), ("Pérez", "spanish"), ("Gómez", "spanish"), ("Martín", "spanish"), ("Jiménez", "spanish"), ("Ruiz", "spanish"), ("Hernández", "spanish"), ("Díaz", "spanish"), ("Moreno", "spanish")),
     "AR" -> List(("García", "spanish"), ("Rodríguez", "spanish"), ("González", "spanish"), ("Fernández", "spanish"), ("López", "spanish"), ("Martínez", "spanish"), ("Gómez", "spanish"), ("Gonzalez", "spanish"), ("Perez", "spanish"), ("Fernandez", "spanish")),
     "MX" -> List(("García", "spanish"), ("Rodríguez", "spanish"), ("González", "spanish"), ("Fernández", "spanish"), ("López", "spanish"), ("Martínez", "spanish"), ("Gonzalez", "spanish"), ("Hernández", "spanish"), ("Perez", "spanish"), ("Sanchez", "spanish")),
-    "PT" -> List(("Silva", "portuguese"), ("Santos", "portuguese"), ("Ferreira", "portuguese"), ("Pereira", "portuguese"), ("Oliveira", "portuguese")),
-    "BR" -> List(("Silva", "portuguese"), ("Santos", "portuguese"), ("Ferreira", "portuguese"), ("Pereira", "portuguese"), ("Oliveira", "portuguese")),
-    "RU" -> List(("Ivanov", "russian"), ("Smirnov", "russian"), ("Kuznetsov", "russian"), ("Popov", "russian"), ("Sokolov", "russian")),
-    "SA" -> List(("Al-Saud", "arabic"), ("Al-Mansoor", "arabic"), ("Al-Rashid", "arabic")),
-    "AE" -> List(("Al-Maktoum", "arabic"), ("Al-Nahyan", "arabic")),
-    "ID" -> List(("Wijaya", "indonesian"), ("Santoso", "indonesian"), ("Hidayat", "indonesian")),
-    "MY" -> List(("Tan", "chinese_diaspora"), ("Lee", "chinese_diaspora"), ("Lim", "chinese_diaspora"), ("Ng", "chinese_diaspora"), ("Wong", "chinese_diaspora")),
-    "SG" -> List(("Tan", "chinese_diaspora"), ("Lee", "chinese_diaspora"), ("Lim", "chinese_diaspora"), ("Ng", "chinese_diaspora"), ("Wong", "chinese_diaspora"), ("Ong", "chinese_diaspora")),
-    "HK" -> List(("Chan", "chinese_diaspora"), ("Lee", "chinese_diaspora"), ("Wong", "chinese_diaspora"), ("Lam", "chinese_diaspora"), ("Cheung", "chinese_diaspora")),
-    "TW" -> List(("Chen", "chinese_diaspora"), ("Lin", "chinese_diaspora"), ("Huang", "chinese_diaspora"), ("Chang", "chinese_diaspora"), ("Wu", "chinese_diaspora")),
-    "IN" -> List(("Patel", "indian"), ("Singh", "indian"), ("Sharma", "indian"), ("Kumar", "indian"), ("Gupta", "indian"), ("Reddy", "indian"), ("Yadav", "indian"), ("Jain", "indian"), ("Agarwal", "indian"), ("Verma", "indian"), ("Shah", "indian"), ("Mehta", "indian"), ("Rao", "indian"), ("Nair", "indian"), ("Menon", "indian"), ("Iyer", "indian"), ("Venkataraman", "indian"), ("Subramanian", "indian"), ("Gandhi", "indian"), ("Modi", "indian")),
+    "PT" -> List(("Silva", "portuguese"), ("Santos", "portuguese"), ("Ferreira", "portuguese"), ("Pereira", "portuguese"), ("Oliveira", "portuguese"), ("Costa", "portuguese"), ("Rodrigues", "portuguese"), ("Martins", "portuguese"), ("Jesus", "portuguese"), ("Sousa", "portuguese"), ("Fernandes", "portuguese"), ("Gonçalves", "portuguese"), ("Goncalves", "portuguese"), ("Marques", "portuguese"), ("Lima", "portuguese"), ("Ribeiro", "portuguese"), ("Alves", "portuguese"), ("Rocha", "portuguese"), ("Nunes", "portuguese"), ("Mendes", "portuguese")),
+    "BR" -> List(("Silva", "portuguese"), ("Santos", "portuguese"), ("Ferreira", "portuguese"), ("Pereira", "portuguese"), ("Oliveira", "portuguese"), ("Souza", "portuguese"), ("Costa", "portuguese"), ("Rodrigues", "portuguese"), ("Martins", "portuguese"), ("Jesus", "portuguese"), ("Sousa", "portuguese"), ("Fernandes", "portuguese"), ("Gonçalves", "portuguese"), ("Goncalves", "portuguese"), ("Almeida", "portuguese"), ("Lima", "portuguese"), ("Ribeiro", "portuguese"), ("Alves", "portuguese"), ("Rocha", "portuguese"), ("Nunes", "portuguese"), ("Mendes", "portuguese"), ("Carvalho", "portuguese"), ("Pinto", "portuguese"), ("Cavalcanti", "portuguese"), ("Campos", "portuguese"), ("Vieira", "portuguese"), ("Monteiro", "portuguese"), ("Correia", "portuguese"), ("Teixeira", "portuguese"), ("Moreira", "portuguese"), ("Azevedo", "portuguese")),
+    "RU" -> List(("Ivanov", "russian"), ("Smirnov", "russian"), ("Kuznetsov", "russian"), ("Popov", "russian"), ("Sokolov", "russian"), ("Petrov", "russian"), ("Volkov", "russian"), ("Kozlov", "russian"), ("Novikov", "russian"), ("Morozov", "russian"), ("Lebedev", "russian"), ("Solovyov", "russian"), ("Vasilyev", "russian"), ("Zaitsev", "russian"), ("Pavlov", "russian"), ("Semyonov", "russian"), ("Golubev", "russian"), ("Vinogradov", "russian"), ("Bogdanov", "russian"), ("Vorobyov", "russian")),
+    "SA" -> List(("Al-Saud", "arabic"), ("Al-Mansoor", "arabic"), ("Al-Rashid", "arabic"), ("Al-Faisal", "arabic"), ("Al-Thani", "arabic"), ("Al-Qasimi", "arabic"), ("Al-Nahyan", "arabic"), ("Al-Maktoum", "arabic"), ("Al-Sabah", "arabic"), ("Al-Khalifa", "arabic")),
+    "AE" -> List(("Al-Maktoum", "arabic"), ("Al-Nahyan", "arabic"), ("Al-Qasimi", "arabic"), ("Al-Fujairah", "arabic"), ("Al-Sharjah", "arabic"), ("Al-Ras-Al-Khaimah", "arabic"), ("Al-Umm-Al-Quwain", "arabic"), ("Al-Ajman", "arabic")),
+    "ID" -> List(("Wijaya", "indonesian"), ("Santoso", "indonesian"), ("Hidayat", "indonesian"), ("Sutrisno", "indonesian"), ("Susilo", "indonesian"), ("Widodo", "indonesian"), ("Prabowo", "indonesian"), ("Jokowi", "indonesian"), ("Megawati", "indonesian"), ("Sukarnoputri", "indonesian"), ("Yudhoyono", "indonesian"), ("Habibie", "indonesian"), ("Wahid", "indonesian"), ("Abdurrahman", "indonesian")),
+    "MY" -> List(("Tan", "chinese_diaspora"), ("Lee", "chinese_diaspora"), ("Lim", "chinese_diaspora"), ("Ng", "chinese_diaspora"), ("Wong", "chinese_diaspora"), ("Ong", "chinese_diaspora"), ("Teh", "chinese_diaspora"), ("Goh", "chinese_diaspora"), ("Yap", "chinese_diaspora"), ("Khoo", "chinese_diaspora"), ("Chua", "chinese_diaspora"), ("Liew", "chinese_diaspora"), ("Cheah", "chinese_diaspora"), ("Yeoh", "chinese_diaspora"), ("Toh", "chinese_diaspora"), ("Ang", "chinese_diaspora"), ("Chin", "chinese_diaspora"), ("Lau", "chinese_diaspora"), ("Loh", "chinese_diaspora"), ("Foo", "chinese_diaspora"), ("Mohamed", "malay"), ("Ahmad", "malay"), ("Abdullah", "malay"), ("Ismail", "malay"), ("Hassan", "malay"), ("Hussein", "malay"), ("Rahman", "malay"), ("Rashid", "malay"), ("Yusof", "malay"), ("Zainal", "malay"), ("Bakar", "malay"), ("Mat", "malay"), ("Din", "malay")),
+    "SG" -> List(("Tan", "chinese_diaspora"), ("Lee", "chinese_diaspora"), ("Lim", "chinese_diaspora"), ("Ng", "chinese_diaspora"), ("Wong", "chinese_diaspora"), ("Ong", "chinese_diaspora"), ("Teh", "chinese_diaspora"), ("Goh", "chinese_diaspora"), ("Yap", "chinese_diaspora"), ("Khoo", "chinese_diaspora"), ("Chua", "chinese_diaspora"), ("Liew", "chinese_diaspora"), ("Cheah", "chinese_diaspora"), ("Yeoh", "chinese_diaspora"), ("Toh", "chinese_diaspora"), ("Ang", "chinese_diaspora"), ("Chin", "chinese_diaspora"), ("Lau", "chinese_diaspora"), ("Loh", "chinese_diaspora"), ("Foo", "chinese_diaspora"), ("Mohamed", "malay"), ("Ahmad", "malay"), ("Abdullah", "malay"), ("Ismail", "malay"), ("Hassan", "malay"), ("Hussein", "malay"), ("Rahman", "malay"), ("Rashid", "malay"), ("Yusof", "malay"), ("Zainal", "malay"), ("Bakar", "malay"), ("Mat", "malay"), ("Din", "malay"), ("Seah", "chinese_diaspora"), ("Kwek", "chinese_diaspora"), ("Ho", "chinese_diaspora"), ("Low", "chinese_diaspora"), ("Sim", "chinese_diaspora"), ("Soh", "chinese_diaspora"), ("Tham", "chinese_diaspora"), ("Wee", "chinese_diaspora")),
+    "HK" -> List(("Chan", "chinese_diaspora"), ("Lee", "chinese_diaspora"), ("Wong", "chinese_diaspora"), ("Lam", "chinese_diaspora"), ("Cheung", "chinese_diaspora"), ("Leung", "chinese_diaspora"), ("Chow", "chinese_diaspora"), ("Ng", "chinese_diaspora"), ("Lau", "chinese_diaspora"), ("Ho", "chinese_diaspora"), ("Cheung", "chinese_diaspora"), ("Yip", "chinese_diaspora"), ("Tsang", "chinese_diaspora"), ("Fong", "chinese_diaspora"), ("Mak", "chinese_diaspora"), ("Tang", "chinese_diaspora"), ("Wan", "chinese_diaspora"), ("Ko", "chinese_diaspora"), ("Kwan", "chinese_diaspora"), ("Shum", "chinese_diaspora"), ("Yuen", "chinese_diaspora"), ("Lo", "chinese_diaspora"), ("Luk", "chinese_diaspora"), ("Chiu", "chinese_diaspora"), ("Ku", "chinese_diaspora"), ("Sin", "chinese_diaspora"), ("Yim", "chinese_diaspora"), ("Yuen", "chinese_diaspora")),
+    "TW" -> List(("Chen", "chinese_diaspora"), ("Lin", "chinese_diaspora"), ("Huang", "chinese_diaspora"), ("Chang", "chinese_diaspora"), ("Wu", "chinese_diaspora"), ("Wang", "chinese_diaspora"), ("Liu", "chinese_diaspora"), ("Yang", "chinese_diaspora"), ("Tsai", "chinese_diaspora"), ("Hsu", "chinese_diaspora"), ("Hsieh", "chinese_diaspora"), ("Lu", "chinese_diaspora"), ("Cheng", "chinese_diaspora"), ("Kuo", "chinese_diaspora"), ("Liao", "chinese_diaspora"), ("Tu", "chinese_diaspora"), ("Chou", "chinese_diaspora"), ("Su", "chinese_diaspora"), ("Hsiao", "chinese_diaspora"), ("Kang", "chinese_diaspora"), ("Fan", "chinese_diaspora"), ("Peng", "chinese_diaspora"), ("Tseng", "chinese_diaspora"), ("Chiang", "chinese_diaspora"), ("Tung", "chinese_diaspora"), ("Yeh", "chinese_diaspora"), ("Shih", "chinese_diaspora"), ("Chiu", "chinese_diaspora"), ("Chao", "chinese_diaspora"), ("Huo", "chinese_diaspora")),
+    "IN" -> List(("Patel", "indian"), ("Singh", "indian"), ("Sharma", "indian"), ("Kumar", "indian"), ("Gupta", "indian"), ("Reddy", "indian"), ("Yadav", "indian"), ("Jain", "indian"), ("Agarwal", "indian"), ("Verma", "indian"), ("Shah", "indian"), ("Mehta", "indian"), ("Rao", "indian"), ("Nair", "indian"), ("Menon", "indian"), ("Iyer", "indian"), ("Venkataraman", "indian"), ("Subramanian", "indian"), ("Gandhi", "indian"), ("Modi", "indian"), ("Bose", "indian"), ("Chatterjee", "indian"), ("Mukherjee", "indian"), ("Banerjee", "indian"), ("Ghosh", "indian"), ("Das", "indian"), ("Dutta", "indian"), ("Sarkar", "indian"), ("Roy", "indian"), ("Chakraborty", "indian"), ("Sengupta", "indian"), ("Basu", "indian"), ("Pal", "indian"), ("Mandal", "indian"), ("Biswas", "indian"), ("Kar", "indian"), ("Dhar", "indian"), ("Sinha", "indian"), ("Jha", "indian"), ("Mishra", "indian"), ("Tiwari", "indian"), ("Dubey", "indian"), ("Pandey", "indian"), ("Shukla", "indian"), ("Trivedi", "indian"), ("Upadhyay", "indian"), ("Vyas", "indian"), ("Joshi", "indian"), ("Pathak", "indian"), ("Tripathi", "indian"), ("Chaturvedi", "indian"), ("Shastri", "indian"), ("Acharya", "indian"), ("Desai", "indian"), ("Parikh", "indian"), ("Mehta", "indian"), ("Thakkar", "indian"), ("Vora", "indian"), ("Sanghvi", "indian"), ("Dalal", "indian"), ("Contractor", "indian"), ("Engineer", "indian"), ("Doctor", "indian"), ("Lawyer", "indian"), ("Merchant", "indian"), ("Trader", "indian"), ("Shopkeeper", "indian")),
     "US" -> List(("Smith", "anglo"), ("Johnson", "anglo"), ("Williams", "anglo"), ("Brown", "anglo"), ("Jones", "anglo"), ("Miller", "anglo"), ("Davis", "anglo"), ("Garcia", "anglo"), ("Rodriguez", "anglo"), ("Wilson", "anglo"), ("Martinez", "anglo"), ("Anderson", "anglo"), ("Taylor", "anglo"), ("Thomas", "anglo"), ("Hernandez", "anglo"), ("Moore", "anglo"), ("Martin", "anglo"), ("Jackson", "anglo"), ("Thompson", "anglo"), ("White", "anglo")),
     "GB" -> List(("Smith", "anglo"), ("Jones", "anglo"), ("Taylor", "anglo"), ("Brown", "anglo"), ("Williams", "anglo"), ("Wilson", "anglo"), ("Johnson", "anglo"), ("Davies", "anglo"), ("Robinson", "anglo"), ("Wright", "anglo"), ("Thompson", "anglo"), ("Evans", "anglo"), ("Walker", "anglo"), ("White", "anglo"), ("Roberts", "anglo"), ("Green", "anglo"), ("Hall", "anglo"), ("Wood", "anglo"), ("Jackson", "anglo"), ("Clarke", "anglo")),
     "AU" -> List(("Smith", "anglo"), ("Jones", "anglo"), ("Williams", "anglo"), ("Brown", "anglo"), ("Wilson", "anglo"), ("Taylor", "anglo"), ("Johnson", "anglo"), ("White", "anglo"), ("Martin", "anglo"), ("Anderson", "anglo"), ("Thompson", "anglo"), ("Nguyen", "anglo"), ("Thomas", "anglo"), ("Walker", "anglo"), ("Harris", "anglo"), ("Ryan", "anglo"), ("Kelly", "anglo")),
     "CA" -> List(("Smith", "anglo"), ("Brown", "anglo"), ("Tremblay", "anglo"), ("Martin", "anglo"), ("Roy", "anglo"), ("Gagnon", "anglo"), ("Lee", "anglo"), ("Wilson", "anglo"), ("Johnson", "anglo"), ("MacDonald", "anglo"), ("Taylor", "anglo"), ("Anderson", "anglo"), ("Scott", "anglo"), ("Thompson", "anglo"), ("White", "anglo")),
-    "NZ" -> List(("Smith", "anglo"), ("Williams", "anglo"), ("Brown", "anglo"), ("Taylor", "anglo"), ("Wilson", "anglo"), ("Jones", "anglo"), ("Johnson", "anglo"), ("Anderson", "anglo"), ("Martin", "anglo"), ("Thompson", "anglo"))
+    "NZ" -> List(("Smith", "anglo"), ("Williams", "anglo"), ("Brown", "anglo"), ("Taylor", "anglo"), ("Wilson", "anglo"), ("Jones", "anglo"), ("Johnson", "anglo"), ("Anderson", "anglo"), ("Martin", "anglo"), ("Thompson", "anglo")),
+    "IS" -> List(("Jakobsdottir", "icelandic"), ("Jakobsdóttir", "icelandic"), ("Helgason", "icelandic"), ("Sigurdsson", "icelandic"), ("Sigurðsson", "icelandic"), ("Jonsson", "icelandic"), ("Jónsson", "icelandic"), ("Gudmundsson", "icelandic"), ("Guðmundsson", "icelandic"), ("Einarsson", "icelandic"), ("Einarsson", "icelandic"), ("Olafsson", "icelandic"), ("Ólafsson", "icelandic"), ("Thorisson", "icelandic"), ("Þórisson", "icelandic"), ("Magnusson", "icelandic"), ("Magnússon", "icelandic"), ("Stefansson", "icelandic"), ("Stefánsson", "icelandic"), ("Bjornsson", "icelandic"), ("Björnsson", "icelandic")),
+    "TR" -> List(("Erdogan", "turkish"), ("Erdoğan", "turkish"), ("Ataturk", "turkish"), ("Atatürk", "turkish"), ("Yilmaz", "turkish"), ("Yılmaz", "turkish"), ("Kaya", "turkish"), ("Demir", "turkish"), ("Celik", "turkish"), ("Çelik", "turkish"), ("Sahin", "turkish"), ("Şahin", "turkish"), ("Yildiz", "turkish"), ("Yıldız", "turkish"), ("Yildirim", "turkish"), ("Yıldırım", "turkish"), ("Ozturk", "turkish"), ("Öztürk", "turkish"), ("Aydin", "turkish"), ("Aydın", "turkish"), ("Ozdemir", "turkish"), ("Özdemir", "turkish"), ("Arslan", "turkish"), ("Dogan", "turkish"), ("Doğan", "turkish"), ("Kilic", "turkish"), ("Kılıç", "turkish"), ("Aslan", "turkish"), ("Koc", "turkish"), ("Koç", "turkish"), ("Kurt", "turkish"), ("Ozkan", "turkish"), ("Özkan", "turkish")),
+    "AE" -> List(("Al-Maktoum", "arabic"), ("Al-Nahyan", "arabic"), ("Al-Qasimi", "arabic"), ("Al-Fujairah", "arabic"), ("Al-Sharjah", "arabic"), ("Al-Ras-Al-Khaimah", "arabic"), ("Al-Umm-Al-Quwain", "arabic"), ("Al-Ajman", "arabic")),
+    "BN" -> List(("Abdullah", "malay"), ("Ahmad", "malay"), ("Ismail", "malay"), ("Hassan", "malay"), ("Hussein", "malay"), ("Rahman", "malay"), ("Rashid", "malay"), ("Yusof", "malay"), ("Zainal", "malay"), ("Bakar", "malay"), ("Mat", "malay"), ("Din", "malay"), ("Mohamed", "malay")),
+    "IE" -> List(("O'Brien", "irish"), ("O'Brien", "irish"), ("O'Connor", "irish"), ("O'Sullivan", "irish"), ("O'Neill", "irish"), ("O'Reilly", "irish"), ("O'Donnell", "irish"), ("O'Leary", "irish"), ("O'Mahony", "irish"), ("McCarthy", "irish"), ("McDonald", "irish"), ("McGrath", "irish"), ("McMahon", "irish"), ("McNamara", "irish"), ("McLoughlin", "irish"), ("MacDonald", "irish"), ("MacMahon", "irish"), ("MacNamara", "irish"), ("Fitzgerald", "irish"), ("Fitzpatrick", "irish"), ("Fitzsimons", "irish"), ("Fitzgibbon", "irish")),
+    "PH" -> List(("Santos", "filipino"), ("Reyes", "filipino"), ("Cruz", "filipino"), ("Bautista", "filipino"), ("Ocampo", "filipino"), ("Garcia", "filipino"), ("Mendoza", "filipino"), ("Torres", "filipino"), ("Tomás", "filipino"), ("Tomas", "filipino"), ("Andres", "filipino"), ("Andrés", "filipino"), ("Ramos", "filipino"), ("Aquino", "filipino"), ("Castro", "filipino"), ("De la Cruz", "filipino"), ("De la Rosa", "filipino"), ("De los Santos", "filipino"), ("Del Rosario", "filipino"), ("Delos Reyes", "filipino"), ("Dela Cruz", "filipino"), ("Dela Rosa", "filipino"), ("Delos Santos", "filipino"), ("Del Rosario", "filipino")),
+    "NL" -> List(("Van der Waals", "dutch"), ("Van der Berg", "dutch"), ("Van der Meer", "dutch"), ("Van den Berg", "dutch"), ("Van den Bosch", "dutch"), ("De Vries", "dutch"), ("De Jong", "dutch"), ("De Wit", "dutch"), ("De Boer", "dutch"), ("De Groot", "dutch"), ("Jansen", "dutch"), ("Peters", "dutch"), ("Hendriks", "dutch"), ("Smit", "dutch"), ("Smits", "dutch"), ("Visser", "dutch"), ("Mulder", "dutch"), ("Bakker", "dutch"), ("De Graaf", "dutch"), ("Dijkstra", "dutch"), ("Van Dijk", "dutch"), ("Van den Heuvel", "dutch"), ("Van der Linden", "dutch"), ("Van der Veen", "dutch"), ("Van der Wal", "dutch"), ("Van der Weide", "dutch"), ("Van der Wiel", "dutch"), ("Van der Wielen", "dutch"), ("Van der Woerd", "dutch"), ("Van der Zanden", "dutch")),
+    "JP" -> List(("Tanaka", "japanese"), ("Suzuki", "japanese"), ("Sato", "japanese"), ("Watanabe", "japanese"), ("Yamamoto", "japanese"), ("Nakamura", "japanese"), ("Kobayashi", "japanese"), ("Kato", "japanese"), ("Yoshida", "japanese"), ("Yamada", "japanese"), ("Sasaki", "japanese"), ("Yamaguchi", "japanese"), ("Matsumoto", "japanese"), ("Inoue", "japanese"), ("Kimura", "japanese"), ("Hayashi", "japanese"), ("Shimizu", "japanese"), ("Saito", "japanese"), ("Yamazaki", "japanese"), ("Mori", "japanese"), ("Abe", "japanese"), ("Ikeda", "japanese"), ("Hashimoto", "japanese"), ("Yamashita", "japanese"), ("Ishikawa", "japanese"), ("Nakajima", "japanese"), ("Maeda", "japanese"), ("Fujita", "japanese"), ("Okada", "japanese"), ("Goto", "japanese"), ("Goto", "japanese"), ("Goto", "japanese")),
+    "KR" -> List(("Kim", "korean"), ("Lee", "korean"), ("Park", "korean"), ("Choi", "korean"), ("Jung", "korean"), ("Kang", "korean"), ("Cho", "korean"), ("Yoon", "korean"), ("Jang", "korean"), ("Lim", "korean"), ("Im", "korean"), ("Han", "korean"), ("Oh", "korean"), ("Seo", "korean"), ("Shin", "korean"), ("Kwon", "korean"), ("Hwang", "korean"), ("Ahn", "korean"), ("Song", "korean"), ("Jeon", "korean"), ("Hong", "korean"), ("Moon", "korean"), ("Baek", "korean"), ("Nam", "korean"), ("Yoo", "korean"), ("Ryu", "korean"), ("Yoo", "korean"), ("Yoon", "korean"), ("Yun", "korean")),
+    "ID" -> List(("Wijaya", "indonesian"), ("Santoso", "indonesian"), ("Hidayat", "indonesian"), ("Sutrisno", "indonesian"), ("Susilo", "indonesian"), ("Widodo", "indonesian"), ("Prabowo", "indonesian"), ("Jokowi", "indonesian"), ("Megawati", "indonesian"), ("Sukarnoputri", "indonesian"), ("Yudhoyono", "indonesian"), ("Habibie", "indonesian"), ("Wahid", "indonesian"), ("Abdurrahman", "indonesian"), ("Sukarno", "indonesian"), ("Suharto", "indonesian")),
+    "BN" -> List(("Abdullah", "malay"), ("Ahmad", "malay"), ("Ismail", "malay"), ("Hassan", "malay"), ("Hussein", "malay"), ("Rahman", "malay"), ("Rashid", "malay"), ("Yusof", "malay"), ("Zainal", "malay"), ("Bakar", "malay"), ("Mat", "malay"), ("Din", "malay"), ("Mohamed", "malay"))
   )
 
   // --- Phone country code map ---
@@ -279,8 +585,8 @@ object CountryDetector {
     "pt" -> "PT", "ie" -> "IE", "pl" -> "PL", "cz" -> "CZ", "ru" -> "RU", "br" -> "BR",
     "mx" -> "MX", "ar" -> "AR", "cl" -> "CL", "co" -> "CO", "pe" -> "PE", "ve" -> "VE",
     "in" -> "IN", "pk" -> "PK", "bd" -> "BD", "lk" -> "LK", "ng" -> "NG", "za" -> "ZA",
-    "ke" -> "KE", "eg" -> "EG", "ma" -> "MA", "sa" -> "SA", "ae" -> "AE", "qa" -> "QA",
-    "kw" -> "KW", "bh" -> "BH", "om" -> "OM", "tr" -> "TR", "il" -> "IL", "ir" -> "IR",
+    "ke" -> "KE", "eg" -> "EG", "ma" -> "MA", "tn" -> "TN", "om" -> "OM", "qa" -> "QA",
+    "kw" -> "KW", "bh" -> "BH", "sa" -> "SA", "ae" -> "AE", "tr" -> "TR", "il" -> "IL", "ir" -> "IR",
     "hk" -> "HK", "mo" -> "MO", "tw" -> "TW"
   )
 
@@ -329,6 +635,14 @@ object CountryDetector {
       else if (lower.contains("france") || lower.contains("paris") || lower.contains("sarl") || lower.contains(" sas")) Some("FR")
       else if (lower.contains("spain") || lower.contains("madrid") || lower.contains(" s.l.") || lower.contains(" s.a.")) Some("ES")
       else if (lower.contains("iceland") || lower.endsWith("son") || lower.endsWith("dóttir") || lower.endsWith("dottir")) Some("IS")
+      else if (lower.contains("morocco") || lower.contains("maroc") || lower.contains("rabat") || lower.contains("casablanca")) Some("MA")
+      else if (lower.contains("tunisia") || lower.contains("tunisie") || lower.contains("tunis")) Some("TN")
+      else if (lower.contains("oman") || lower.contains("muscat")) Some("OM")
+      else if (lower.contains("qatar") || lower.contains("doha")) Some("QA")
+      else if (lower.contains("bahrain") || lower.contains("manama")) Some("BH")
+      else if (lower.contains("saudi arabia") || lower.contains("saudi") || lower.contains("riyadh") || lower.contains("jeddah")) Some("SA")
+      else if (lower.contains("pakistan") || lower.contains("islamabad") || lower.contains("karachi") || lower.contains("lahore")) Some("PK")
+      else if (lower.contains("bangladesh") || lower.contains("dhaka")) Some("BD")
       else None
     }
   }
@@ -446,8 +760,8 @@ object CountryDetector {
     "IR" -> List("iran", "ایران"),
     "EG" -> List("egypt", "مصر"),
     "MA" -> List("morocco", "maroc", "المغرب"),
-    "DZ" -> List("algeria", "algérie", "algerie", "الجزائر"),
     "TN" -> List("tunisia", "tunisie", "تونس"),
+    "DZ" -> List("algeria", "algérie", "algerie", "الجزائر"),
     "NG" -> List("nigeria"),
     "GH" -> List("ghana"),
     "KE" -> List("kenya"),
@@ -811,6 +1125,9 @@ object CountryDetector {
       ("KW", "KW", if (KwAnchor.findFirstIn(lower).isDefined) 0.5 else 0.0),
       ("EG", "EG", if (EgAnchor.findFirstIn(lower).isDefined) 0.5 else 0.0),
       ("MA", "MA", if (MaAnchor.findFirstIn(lower).isDefined) 0.5 else 0.0),
+      ("TN", "TN", if (TnAnchor.findFirstIn(lower).isDefined) 0.5 else 0.0),
+      ("OM", "OM", if (OmAnchor.findFirstIn(lower).isDefined) 0.5 else 0.0),
+      ("BH", "BH", if (BhAnchor.findFirstIn(lower).isDefined) 0.5 else 0.0),
       ("NG", "NG", if (NgAnchor.findFirstIn(lower).isDefined) 0.5 else 0.0),
       ("KE", "KE", if (KeAnchor.findFirstIn(lower).isDefined) 0.5 else 0.0),
       ("ZA", "ZA", if (ZaAnchor.findFirstIn(lower).isDefined) 0.5 else 0.0),
@@ -870,10 +1187,20 @@ object CountryDetector {
       if (weight > 0) addEvidence(cc, CountryEvidence.GeoAnchor(cc, s"geo_anchor_$cc"))
     }
 
-    // 7b. Tier-2 in-language-group discriminators (weight 3.5, at most once per country)
-    SimpleDiscriminatorPatterns.foreach { case (cc, regex) =>
+    // 7b. Tier-2 in-language-group discriminators (weight 5.0, at most once per country)
+    // Increased from 3.5 to beat LegalFormHit (4.0) for company name disambiguation
+    // Company/Address discriminators: always run
+    CompanyDiscriminatorPatterns.foreach { case (cc, regex) =>
       regex.findFirstIn(s).foreach { matched =>
         addEvidence(cc, CountryEvidence.DiscriminatorHit(cc, matched))
+      }
+    }
+    // Person-Name discriminators: ONLY run when input looks like a person name
+    if (isNameLike) {
+      PersonNameDiscriminatorPatterns.foreach { case (cc, regex) =>
+        regex.findFirstIn(s).foreach { matched =>
+          addEvidence(cc, CountryEvidence.DiscriminatorHit(cc, matched))
+        }
       }
     }
     val auDiscriminatorMatch: Option[String] =

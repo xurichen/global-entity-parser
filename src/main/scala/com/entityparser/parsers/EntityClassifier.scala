@@ -42,25 +42,58 @@ final class EntityClassifier(
   private val ResidentialAddressMarkers =
     """(?i)(apt\.?|apartment|flat|residence|villa|cottage|house|小区|花园|公寓|住宅|宿舍|弄|村)""".r
 
+  /** Normalize text for fuzzy matching: lowercase, remove punctuation, collapse whitespace. */
+  private def normalizeForMatch(s: String): String =
+    s.toLowerCase(java.util.Locale.ROOT)
+      .replaceAll("""[\p{Punct}&&[^.]]""", " ")  // keep dots for abbreviations like "Inc."
+      .replaceAll("""\s+""", " ")
+      .trim
+
+  /** Strip address suffix from name using addressOpt for cleaner parser input.
+    * Returns (entityName, addressRemoved) where entityName is the name with address portion removed. */
+  private def stripAddressSuffix(name: String, addressOpt: Option[String]): String = {
+    addressOpt match {
+      case Some(addr) if addr.nonEmpty =>
+        val normName    = normalizeForMatch(name)
+        val normAddr    = normalizeForMatch(addr)
+        // Try to find address as suffix of name (allowing for trailing punctuation differences)
+        val idx = normName.lastIndexOf(normAddr)
+        if (idx >= 0 && idx + normAddr.length >= normName.length - 2) { // suffix match (allow 2 chars trailing)
+          val stripped = name.substring(0, math.min(idx, name.length)).trim
+          // Clean up trailing punctuation/comma that might precede the address
+          stripped.replaceAll("""[,;]\s*$""", "").trim
+        } else {
+          name
+        }
+      case _ => name
+    }
+  }
+
   def classify(
     cleanedName: CleanedInput,
     addressOpt: Option[String] = None,
     countryHint: Option[String] = None
   ): EntityClassification = {
-    val name    = cleanedName.cleanedText.trim
-    val lower   = name.toLowerCase(java.util.Locale.ROOT)
-    val country = CountryDetector.detectCountry(name + " " + addressOpt.getOrElse(""), countryHint)
+    val rawName = cleanedName.cleanedText.trim
+    // Strip address portion for parser input (parsers expect pure entity name)
+    val entityName = stripAddressSuffix(rawName, addressOpt)
+    val lower      = entityName.toLowerCase(java.util.Locale.ROOT)
+    // Country detection uses full context (name + address) for best accuracy
+    val country = CountryDetector.detectCountry(rawName + " " + addressOpt.getOrElse(""), countryHint)
 
     val signals = scala.collection.mutable.ListBuffer.empty[EvidenceSignal]
 
     // 1. Check country-specific sole-trader patterns FIRST (e.g. e.K., UD, CV, t/a, 个体工商户)
-    val soleTraderHit = SoleTraderPatterns.find { case (_, rx, _) => rx.findFirstIn(name).isDefined }
+    // Use entityName (without address) to avoid false positives in address text
+    val soleTraderHit = SoleTraderPatterns.find { case (_, rx, _) => rx.findFirstIn(entityName).isDefined }
     soleTraderHit.foreach { case (cc, _, desc) =>
       signals += EvidenceSignal("sole_trader_pattern", "sole_trader", 0.85, s"$desc ($cc)")
     }
 
     // 2. Run CompanyNameParser to detect corporate legal forms & listing markers
-    val compRes = companyParser.parse(cleanedName, country)
+    // Use entityName so suffix legal forms (Inc., Ltd, etc.) are at string end
+    val compCleaned = cleanedName.copy(cleanedText = entityName)
+    val compRes = companyParser.parse(compCleaned, country)
     val hasCorporateLegalForm = compRes.parsed.legalFormCanonical.exists(lf => !Set("EK", "UD", "CV").contains(lf))
     val hasListingMarker      = compRes.parsed.listingMarkerCanonical.isDefined
 
@@ -68,7 +101,7 @@ final class EntityClassifier(
       signals += EvidenceSignal(
         "corporate_legal_form",
         "company",
-        0.92,
+        1.02,
         s"Matched corporate legal form '${compRes.parsed.legalFormRaw.getOrElse("")}' (${compRes.parsed.legalFormCanonical.get})"
       )
     }
@@ -81,7 +114,7 @@ final class EntityClassifier(
       )
     }
 
-    // 3. Check industry / trade keywords
+    // 3. Check industry / trade keywords on entityName (without address)
     val matchedKeywords = IndustryKeywords.filter(kw => lower.contains(kw))
     if (matchedKeywords.nonEmpty) {
       signals += EvidenceSignal(
@@ -92,8 +125,9 @@ final class EntityClassifier(
       )
     }
 
-    // 4. Run PersonNameParser (only meaningful if no corporate legal form was found)
-    val personRes = personParser.parse(cleanedName, country)
+    // 4. Run PersonNameParser on entityName (without address)
+    val personCleaned = cleanedName.copy(cleanedText = entityName)
+    val personRes = personParser.parse(personCleaned, country)
     val strongPersonParse =
       !hasCorporateLegalForm && !hasListingMarker &&
       personRes.confidence >= 0.85 &&

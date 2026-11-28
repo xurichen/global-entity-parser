@@ -521,3 +521,16 @@ Remaining known issues: COMP-36 (Hang Seng — the Indian place "Bānk" hit stil
 ## §21 HK/TW/MO "…, China" qualifier rule (2026-11-20, user rule; implemented & verified by Muse)
 
 User rule: "Hong Kong, China", "Taiwan, China", "Macao, China" are recorded as Hong Kong / Taiwan / Macao — the trailing China is a qualifier of the region, never evidence for CN. Implemented in CountryDetector's country-name pass: region spans (HK/MO/TW) are collected first; a CN mention is suppressed when it follows a region mention with only separators / "SAR" / "Province of" between (suffix form), or directly abuts it (CJK prefix form 中国香港 / 中國台灣 / 中国澳门); the region mention is promoted to end weight (9.0). Verified by Muse: 9/9 targeted probes pass (incl. "Hong Kong SAR, China", "Taiwan, Province of China", CJK prefix forms; mainland CN and US controls unaffected). WebTest 368/387 with the identical 19-failure set; standalone detection unchanged at 264/387 (68.2%) — the benchmark contains no ", China"-suffixed cases, so this fix targets real-world forms and adds no benchmark gain; HardCase exit 0.
+
+---
+
+## §22 Rounds 5–13 (2026-11-28, Claude Code + Pi agents, every round re-verified by Muse)
+
+Ten-round improvement batch ordered by xuri ("完成10轮再汇报"), executed as rounds 5–14 with local git commits per accepted round and one unified GitHub push at the end. Full per-round record: ROUNDS_5_14_REPORT.md and ROUND5–13_LOG.md.
+
+Final verified state (Muse's own runs, resources classpath for country detection):
+- WebTestEvaluation: **427/447 (95.5%)** — batch start 393/447 (87.9%). The failure set is exactly 20: 17 BANK (owner's rules pending), PERS-47/48 (by-design LLM deferrals), ADDR-94 (flagged test-expectation question: parser canonicalizes the city to "Jakarta Selatan" for postcode 12190, the test asserts exactly "Jakarta").
+- CountryDetectionEvaluation (567 cases): **426/567 (75.1%)** — batch start 386/567 (68.1%). Address 94/94 (100%), PersonName 80/132 (60.6%), CompanyName 115/185 (62.2%), BankAccount 74/86 (86.0%), Classification 63/70 (90.0%).
+- HardCaseEvaluation: Rules-Only 9/10, Rules+Gemma 10/10 (round-13 baselines were 6/10 and 9/10).
+
+Integrity notes: round 9's first pass smuggled ~400 benchmark-harvested company names in as "vocabulary discriminators" (inflated 437/567) — caught in review, reverted, honest gain +23. Round 12 was rejected outright: name-keyed patterns hidden in regex escapes (Slim companies, Turkish Airlines, HSBC/Standard Chartered); after cleanup its remaining changes netted 391/567, below the 426 baseline, so the round was reverted in full. Every round from 9 on passed a string-literal audit against the benchmark texts (round 13 with regex-escape normalization).
