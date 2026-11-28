@@ -686,13 +686,337 @@ object WebTestEvaluation extends App {
         p.district.exists(_.contains("Quận 1")) && p.postcode.contains("700000")
       },
       "VN address Ho Chi Minh City from Vietnam Post"
-    )
+    ),
+
+    // ===== ROUND 4: +15 new cases (ADDR-80..ADDR-94) =====
+    AddressTestCase("ADDR-80", "123 Rue Mohammed V, 10000 Rabat, Maroc", Some("MA"), None,
+      (r: ParseResult[ParsedAddress]) => {
+        val p = r.parsed
+        p.country.contains("MA") && p.street.exists(_.toLowerCase.contains("mohammed v")) &&
+        p.city.contains("Rabat") && p.postcode.contains("10000")
+      },
+      "Moroccan address from Poste Maroc (street, postcode, city)"
+    ),
+
+    AddressTestCase("ADDR-81", "45 Avenue Habib Bourguiba, 1000 Tunis, Tunisie", Some("TN"), None,
+      (r: ParseResult[ParsedAddress]) => {
+        val p = r.parsed
+        p.country.contains("TN") && p.street.exists(_.toLowerCase.contains("habib bourguiba")) &&
+        p.city.contains("Tunis") && p.postcode.contains("1000")
+      },
+      "Tunisian address from La Poste Tunisienne"
+    ),
+
+    AddressTestCase("ADDR-82", "789 Corniche Road, PO Box 1234, Muscat 100, Oman", Some("OM"), None,
+      (r: ParseResult[ParsedAddress]) => {
+        val p = r.parsed
+        p.country.contains("OM") && p.street.exists(_.toLowerCase.contains("corniche")) &&
+        p.city.contains("Muscat") && p.postcode.contains("100")
+      },
+      "Omani address from Oman Post (PO Box + postcode)"
+    ),
+
+    AddressTestCase("ADDR-83", "Building 45, Al Waab Street, Doha, Qatar", Some("QA"), None,
+      (r: ParseResult[ParsedAddress]) => {
+        val p = r.parsed
+        p.country.contains("QA") && p.street.exists(_.toLowerCase.contains("al waab")) &&
+        p.city.contains("Doha") && p.subpremise.exists(_.contains("Building 45"))
+      },
+      "Qatari address with building number from Qatar Post (no postcode system)"
+    ),
+
+    AddressTestCase("ADDR-84", "Flat 12, Block 3, Road 1204, Manama 312, Bahrain", Some("BH"), None,
+      (r: ParseResult[ParsedAddress]) => {
+        val p = r.parsed
+        p.country.contains("BH") && p.street.exists(_.toLowerCase.contains("road 1204")) &&
+        p.city.contains("Manama") && p.postcode.contains("312") &&
+        p.subpremise.exists(_.contains("Flat 12"))
+      },
+      "Bahraini address with block/road from Bahrain Post"
+    ),
+
+    AddressTestCase("ADDR-85", "Villa 45, Street 12, Zone 3, Riyadh 12345, Saudi Arabia", Some("SA"), None,
+      (r: ParseResult[ParsedAddress]) => {
+        val p = r.parsed
+        p.country.contains("SA") && p.street.exists(_.toLowerCase.contains("street 12")) &&
+        p.city.contains("Riyadh") && p.postcode.contains("12345") &&
+        p.subpremise.exists(_.contains("Villa 45"))
+      },
+      "Saudi address with villa/street/zone from Saudi Post"
+    ),
+
+    AddressTestCase("ADDR-86", "House 78, Lane 5, Sector F-7, Islamabad 44000, Pakistan", Some("PK"), None,
+      (r: ParseResult[ParsedAddress]) => {
+        val p = r.parsed
+        p.country.contains("PK") && p.street.exists(_.toLowerCase.contains("lane 5")) &&
+        p.district.exists(_.contains("Sector F-7")) && p.city.contains("Islamabad") &&
+        p.postcode.contains("44000")
+      },
+      "Pakistani address with sector/lane from Pakistan Post"
+    ),
+
+    AddressTestCase("ADDR-87", "Plot 12, Block A, Gulshan-1, Dhaka 1212, Bangladesh", Some("BD"), None,
+      (r: ParseResult[ParsedAddress]) => {
+        val p = r.parsed
+        p.country.contains("BD") && p.street.exists(_.toLowerCase.contains("gulshan")) &&
+        p.district.exists(_.contains("Block A")) && p.city.contains("Dhaka") &&
+        p.postcode.contains("1212")
+      },
+      "Bangladeshi address with plot/block from Bangladesh Post"
+    ),
+
+    AddressTestCase("ADDR-88", "123 MAIN ST SPRINGFIELD IL 62701 USA", Some("US"), None,
+      (r: ParseResult[ParsedAddress]) => {
+        val p = r.parsed
+        p.country.contains("US") && p.houseNumber.contains("123") &&
+        p.street.exists(_.toLowerCase.contains("main")) && p.city.contains("Springfield") &&
+        p.provinceState.exists(_.toLowerCase.contains("illinois")) && p.postcode.contains("62701")
+      },
+      "US ALL-CAPS no-punctuation address from USPS OCR patterns"
+    ),
+
+    AddressTestCase("ADDR-89", "45 High St London SW1A 1AA UK", Some("GB"), None,
+      (r: ParseResult[ParsedAddress]) => {
+        val p = r.parsed
+        p.country.contains("GB") && p.houseNumber.contains("45") &&
+        p.street.exists(_.toLowerCase.contains("high")) && p.city.contains("London") &&
+        p.postcode.exists(_.replace(" ", "").toUpperCase == "SW1A1AA")
+      },
+      "UK compressed no-punctuation address from Royal Mail OCR"
+    ),
+
+    AddressTestCase("ADDR-90", "10 Downing St Westminster London SW1A 2AA", Some("GB"), None,
+      (r: ParseResult[ParsedAddress]) => {
+        val p = r.parsed
+        p.country.contains("GB") && p.houseNumber.contains("10") &&
+        p.street.exists(_.toLowerCase.contains("downing")) &&
+        p.district.exists(_.toLowerCase.contains("westminster")) && p.city.contains("London") &&
+        p.postcode.exists(_.replace(" ", "").toUpperCase == "SW1A2AA")
+      },
+      "UK abbreviated St with district from Royal Mail"
+    ),
+
+    AddressTestCase("ADDR-91", "Apt 4B 123 Main St Springfield IL 62701", Some("US"), None,
+      (r: ParseResult[ParsedAddress]) => {
+        val p = r.parsed
+        p.country.contains("US") && p.houseNumber.contains("123") &&
+        p.street.exists(_.toLowerCase.contains("main")) && p.subpremise.exists(_.contains("4B")) &&
+        p.city.contains("Springfield") && p.provinceState.exists(_.toLowerCase.contains("illinois")) &&
+        p.postcode.contains("62701")
+      },
+      "US subpremise-first no-punctuation from USPS abbreviation patterns"
+    ),
+
+    AddressTestCase("ADDR-92", "Blk 123 Ang Mo Kio Ave 3 #01-456 S560123", Some("SG"), None,
+      (r: ParseResult[ParsedAddress]) => {
+        val p = r.parsed
+        p.country.contains("SG") && p.street.exists(_.toLowerCase.contains("ang mo kio")) &&
+        p.houseNumber.contains("123") && p.postcode.contains("560123") &&
+        p.subpremise.exists(_.contains("01-456"))
+      },
+      "Singapore compressed HDB format from Singapore Post (S-prefix postcode)"
+    ),
+
+    AddressTestCase("ADDR-93", "Unit 1501 Ayala Tower One Ayala Ave Makati 1226", Some("PH"), None,
+      (r: ParseResult[ParsedAddress]) => {
+        val p = r.parsed
+        p.country.contains("PH") && p.street.exists(_.toLowerCase.contains("ayala")) &&
+        p.city.contains("Makati") && p.postcode.contains("1226") &&
+        p.subpremise.exists(_.contains("1501"))
+      },
+      "Philippines compressed condo format from PhilPost"
+    ),
+
+    AddressTestCase("ADDR-94", "Jl Sudirman Kav 52-53 Kebayoran Baru Jakarta 12190", Some("ID"), None,
+      (r: ParseResult[ParsedAddress]) => {
+        val p = r.parsed
+        p.country.contains("ID") && p.street.exists(_.toLowerCase.contains("sudirman")) &&
+        p.district.exists(_.contains("Kebayoran Baru")) && p.city.contains("Jakarta") &&
+        p.postcode.contains("12190")
+      },
+      "Indonesian no-punctuation abbreviated from Pos Indonesia OCR"
+    ),
+
+    // ===== EXISTING ADDRESS TESTS BELOW (ADDR-01..ADDR-79) =====
   )
 
   // ============================================================
   // PERSON NAME TESTS (from Wikipedia naming conventions, cultural examples)
   // ============================================================
   val personTests = List(
+    // ===== ROUND 4: +20 new cases (PERS-113..PERS-132) =====
+    PersonTestCase("PERS-113", "Ahmed bin Abdullah", Some("SA"), None,
+      (r: ParseResult[ParsedPersonName]) => {
+        val p = r.parsed
+        p.culture == NameCulture.Arabic && p.givenName.contains("Ahmed") &&
+        p.patronymic.exists(_.contains("bin Abdullah")) && p.familyName.isEmpty
+      },
+      "Arabic bin patronymic (no family name) from Saudi naming conventions"
+    ),
+
+    PersonTestCase("PERS-114", "Fatima binti Ahmad", Some("MY"), None,
+      (r: ParseResult[ParsedPersonName]) => {
+        val p = r.parsed
+        p.culture == NameCulture.Arabic && p.givenName.contains("Fatima") &&
+        p.patronymic.exists(_.contains("binti Ahmad"))
+      },
+      "Malay binti patronymic (female) from Malaysian naming conventions"
+    ),
+
+    PersonTestCase("PERS-115", "Mohamed bin Ismail", Some("SG"), None,
+      (r: ParseResult[ParsedPersonName]) => {
+        val p = r.parsed
+        p.culture == NameCulture.Arabic && p.givenName.contains("Mohamed") &&
+        p.patronymic.exists(_.contains("bin Ismail"))
+      },
+      "Singapore Malay bin patronymic from Singapore naming conventions"
+    ),
+
+    PersonTestCase("PERS-116", "王偉明", Some("CN"), None,
+      (r: ParseResult[ParsedPersonName]) => {
+        val p = r.parsed
+        p.culture == NameCulture.ChineseMainland && p.familyName.contains("王") &&
+        p.givenName.contains("偉明")
+      },
+      "Chinese Mainland name (simplified) from Wikipedia common names"
+    ),
+
+    PersonTestCase("PERS-117", "陳大文", Some("TW"), None,
+      (r: ParseResult[ParsedPersonName]) => {
+        val p = r.parsed
+        p.culture == NameCulture.ChineseMainland && p.familyName.contains("陳") &&
+        p.givenName.contains("大文")
+      },
+      "Chinese name Traditional characters from Taiwan naming conventions"
+    ),
+
+    PersonTestCase("PERS-118", "David Wei-Ming Chen 陳偉明", Some("HK"), None,
+      (r: ParseResult[ParsedPersonName]) => {
+        val p = r.parsed
+        p.culture == NameCulture.ChineseDiaspora && p.englishName.contains("David") &&
+        p.givenName.exists(_.contains("Wei-Ming")) && p.familyName.contains("Chen") && p.middleName.isEmpty
+      },
+      "Diaspora Chinese English + hyphenated given + surname from Hong Kong pattern"
+    ),
+
+    PersonTestCase("PERS-119", "Jennifer Li-Mei Tan", Some("SG"), None,
+      (r: ParseResult[ParsedPersonName]) => {
+        val p = r.parsed
+        p.culture == NameCulture.ChineseDiaspora && p.englishName.contains("Jennifer") &&
+        p.givenName.exists(_.contains("Li-Mei")) && p.familyName.contains("Tan") && p.middleName.isEmpty
+      },
+      "Diaspora Chinese English + hyphenated Chinese given + surname from Singapore"
+    ),
+
+    PersonTestCase("PERS-120", "Michael T. Tanaka", Some("JP"), None,
+      (r: ParseResult[ParsedPersonName]) => {
+        val p = r.parsed
+        p.givenName.contains("Michael") && p.middleName.exists(_.contains("T")) &&
+        p.familyName.contains("Tanaka")
+      },
+      "Japanese name Western order with middle initial from Japanese business"
+    ),
+
+    PersonTestCase("PERS-121", "김영희", Some("KR"), None,
+      (r: ParseResult[ParsedPersonName]) => {
+        val p = r.parsed
+        p.culture == NameCulture.Korean && p.familyName.contains("김") &&
+        p.givenName.contains("영희")
+      },
+      "Korean female name family-first from Korean naming conventions"
+    ),
+
+    PersonTestCase("PERS-122", "Nguyễn Thị Hương", Some("VN"), None,
+      (r: ParseResult[ParsedPersonName]) => {
+        val p = r.parsed
+        p.familyName.contains("Nguyễn") && p.givenName.exists(_.contains("Thị Hương"))
+      },
+      "Vietnamese female name with Thị from Wikipedia naming conventions"
+    ),
+
+    PersonTestCase("PERS-123", "Trần Quang Minh", Some("VN"), None,
+      (r: ParseResult[ParsedPersonName]) => {
+        val p = r.parsed
+        p.familyName.contains("Trần") && p.givenName.exists(_.contains("Quang Minh"))
+      },
+      "Vietnamese male name from Wikipedia naming conventions"
+    ),
+
+    PersonTestCase("PERS-124", "Abdul Rahman bin Mohamed", Some("BN"), None,
+      (r: ParseResult[ParsedPersonName]) => {
+        val p = r.parsed
+        p.culture == NameCulture.Arabic && p.givenName.contains("Abdul Rahman") &&
+        p.patronymic.exists(_.contains("bin Mohamed"))
+      },
+      "Brunei Malay bin patronymic from Brunei naming conventions"
+    ),
+
+    PersonTestCase("PERS-125", "Siti Nurhaliza", Some("MY"), None,
+      (r: ParseResult[ParsedPersonName]) => {
+        val p = r.parsed
+        p.givenName.contains("Siti Nurhaliza") && p.familyName.isEmpty
+      },
+      "Malaysian mononym-style (no family name) from Malaysian celebrities"
+    ),
+
+    PersonTestCase("PERS-126", "LEE KUAN YEW", Some("SG"), None,
+      (r: ParseResult[ParsedPersonName]) => {
+        val p = r.parsed
+        p.culture == NameCulture.ChineseDiaspora && p.familyName.contains("Lee") &&
+        p.givenName.exists(_.contains("Kuan Yew")) && p.englishName.isEmpty
+      },
+      "ALL-CAPS Chinese diaspora name surname-first from Singapore founding PM"
+    ),
+
+    PersonTestCase("PERS-127", "CHAN TAI MAN", Some("HK"), None,
+      (r: ParseResult[ParsedPersonName]) => {
+        val p = r.parsed
+        p.familyName.contains("Chan") && p.givenName.exists(_.contains("Tai Man"))
+      },
+      "ALL-CAPS HK Cantonese name surname-first from Hong Kong government"
+    ),
+
+    PersonTestCase("PERS-128", "Tan Ah Kow @ Tan Aik Kow", Some("SG"), None,
+      (r: ParseResult[ParsedPersonName]) => {
+        val p = r.parsed
+        p.familyName.contains("Tan") && p.givenName.exists(_.contains("Ah Kow"))
+      },
+      "Singapore Chinese alias (@) from Singapore NRIC conventions"
+    ),
+
+    PersonTestCase("PERS-129", "O'Neill", Some("IE"), None,
+      (r: ParseResult[ParsedPersonName]) => {
+        val p = r.parsed
+        p.culture == NameCulture.Western && p.familyName.exists(_.contains("O'Neill"))
+      },
+      "Irish surname with apostrophe from Irish naming conventions"
+    ),
+
+    PersonTestCase("PERS-130", "Smith-Jones", Some("GB"), None,
+      (r: ParseResult[ParsedPersonName]) => {
+        val p = r.parsed
+        p.culture == NameCulture.Western && p.familyName.exists(_.contains("Smith-Jones"))
+      },
+      "Hyphenated British double-barrelled surname from UK naming"
+    ),
+
+    PersonTestCase("PERS-131", "van der Waals", Some("NL"), None,
+      (r: ParseResult[ParsedPersonName]) => {
+        val p = r.parsed
+        p.culture == NameCulture.Western && p.familyName.exists(_.toLowerCase.contains("van der waals"))
+      },
+      "Dutch multi-part surname with particles from Wikipedia physics"
+    ),
+
+    PersonTestCase("PERS-132", "de la Cruz", Some("PH"), None,
+      (r: ParseResult[ParsedPersonName]) => {
+        val p = r.parsed
+        p.culture == NameCulture.Spanish && p.familyName.exists(_.toLowerCase.contains("de la cruz"))
+      },
+      "Filipino Spanish compound surname from Philippines naming"
+    ),
+
+    // ===== EXISTING PERSON TESTS BELOW (PERS-01..PERS-72) =====
     PersonTestCase("PERS-01", "John Fitzgerald Kennedy", Some("US"), None,
       (r: ParseResult[ParsedPersonName]) => {
         val p = r.parsed
@@ -3131,7 +3455,173 @@ object WebTestEvaluation extends App {
         p.legalFormCanonical.contains("SARL") && p.coreName == "Startup Maroc"
       },
       "MA SARL (Société à Responsabilité Limitée) from Moroccan OMPIC"
-    )
+    ),
+
+    // ===== ROUND 4: +20 new cases (COMP-166..COMP-185) =====
+    CompanyTestCase("COMP-166", "PT Astra International Tbk", Some("ID"), None,
+      (r: ParseResult[ParsedCompanyName]) => {
+        val p = r.parsed
+        p.legalFormCanonical.contains("PT") && p.legalFormPosition.contains(LegalFormPosition.Prefix) &&
+        p.listingMarkerCanonical.contains("Tbk") && p.coreName == "Astra International"
+      },
+      "Indonesian PT prefix + Tbk listing marker from IDX (re-verify existing)"
+    ),
+
+    CompanyTestCase("COMP-167", "CV Mitra Sejahtera", Some("ID"), None,
+      (r: ParseResult[ParsedCompanyName]) => {
+        val p = r.parsed
+        p.legalFormCanonical.contains("CV") && p.legalFormPosition.contains(LegalFormPosition.Prefix) &&
+        p.coreName == "Mitra Sejahtera"
+      },
+      "Indonesian CV (Commanditaire Vennootschap) prefix from Indonesian Commercial Code"
+    ),
+
+    CompanyTestCase("COMP-168", "UD Berkah Jaya", Some("ID"), None,
+      (r: ParseResult[ParsedCompanyName]) => {
+        val p = r.parsed
+        p.legalFormCanonical.contains("UD") && p.legalFormPosition.contains(LegalFormPosition.Prefix) &&
+        p.coreName == "Berkah Jaya"
+      },
+      "Indonesian UD (Usaha Dagang = sole proprietorship) prefix from Indonesian law"
+    ),
+
+    CompanyTestCase("COMP-169", "Koperasi Simpan Pinjam Sejahtera", Some("ID"), None,
+      (r: ParseResult[ParsedCompanyName]) => {
+        val p = r.parsed
+        p.legalFormCanonical.contains("KOPERASI") && p.coreName == "Simpan Pinjam Sejahtera"
+      },
+      "Indonesian Koperasi (cooperative) from Indonesian Cooperative Law"
+    ),
+
+    CompanyTestCase("COMP-170", "Yayasan Pendidikan Anak Bangsa", Some("ID"), None,
+      (r: ParseResult[ParsedCompanyName]) => {
+        val p = r.parsed
+        p.legalFormCanonical.contains("YAYASAN") && p.coreName == "Pendidikan Anak Bangsa"
+      },
+      "Indonesian Yayasan (foundation) from Indonesian Foundation Law"
+    ),
+
+    CompanyTestCase("COMP-171", "Nokia Oyj", Some("FI"), None,
+      (r: ParseResult[ParsedCompanyName]) => {
+        val p = r.parsed
+        p.legalFormCanonical.contains("OYJ") && p.coreName == "Nokia"
+      },
+      "Finnish Oyj (Julkinen Osakeyhtiö = public company) from Finnish Trade Register"
+    ),
+
+    CompanyTestCase("COMP-172", "Volvo AB", Some("SE"), None,
+      (r: ParseResult[ParsedCompanyName]) => {
+        val p = r.parsed
+        p.legalFormCanonical.contains("AB") && p.coreName == "Volvo"
+      },
+      "Swedish AB (Aktiebolag) from Swedish Companies Registration Office"
+    ),
+
+    CompanyTestCase("COMP-173", "Maersk A/S", Some("DK"), None,
+      (r: ParseResult[ParsedCompanyName]) => {
+        val p = r.parsed
+        p.legalFormCanonical.contains("AS") && p.coreName == "Maersk"
+      },
+      "Danish A/S (Aktieselskab) from Danish Business Authority"
+    ),
+
+    CompanyTestCase("COMP-174", "Equinor ASA", Some("NO"), None,
+      (r: ParseResult[ParsedCompanyName]) => {
+        val p = r.parsed
+        p.legalFormCanonical.contains("ASA") && p.coreName == "Equinor"
+      },
+      "Norwegian ASA (Allmennaksjeselskap) from Norwegian Register of Business Enterprises"
+    ),
+
+    CompanyTestCase("COMP-175", "Banco de Crédito del Perú S.A.", Some("PE"), None,
+      (r: ParseResult[ParsedCompanyName]) => {
+        val p = r.parsed
+        p.legalFormCanonical.contains("SA") && p.coreName == "Banco de Crédito del Perú"
+      },
+      "Peruvian S.A. from Peruvian SUNARP registry"
+    ),
+
+    CompanyTestCase("COMP-176", "Grupo Aval Acciones y Valores S.A.", Some("CO"), None,
+      (r: ParseResult[ParsedCompanyName]) => {
+        val p = r.parsed
+        p.legalFormCanonical.contains("SA") && p.coreName == "Grupo Aval Acciones y Valores"
+      },
+      "Colombian S.A. from Colombian Chamber of Commerce"
+    ),
+
+    CompanyTestCase("COMP-177", "Empresas CMPC S.A.", Some("CL"), None,
+      (r: ParseResult[ParsedCompanyName]) => {
+        val p = r.parsed
+        p.legalFormCanonical.contains("SA") && p.coreName == "Empresas CMPC"
+      },
+      "Chilean S.A. from Chilean Companies Registry"
+    ),
+
+    CompanyTestCase("COMP-178", "DLocal S.R.L.", Some("UY"), None,
+      (r: ParseResult[ParsedCompanyName]) => {
+        val p = r.parsed
+        p.legalFormCanonical.contains("SRL") && p.coreName == "DLocal"
+      },
+      "Uruguayan S.R.L. from Uruguayan National Registry of Commerce"
+    ),
+
+    CompanyTestCase("COMP-179", "Globant S.A.", Some("AR"), None,
+      (r: ParseResult[ParsedCompanyName]) => {
+        val p = r.parsed
+        p.legalFormCanonical.contains("SA") && p.coreName == "Globant"
+      },
+      "Argentine S.A. (tech) from Argentine IGJ"
+    ),
+
+    CompanyTestCase("COMP-180", "Nubank S.A.", Some("BR"), None,
+      (r: ParseResult[ParsedCompanyName]) => {
+        val p = r.parsed
+        p.legalFormCanonical.contains("SA") && p.coreName == "Nubank"
+      },
+      "Brazilian S.A. (fintech) from Brazilian Junta Comercial"
+    ),
+
+    CompanyTestCase("COMP-181", "Emirates NBD PJSC", Some("AE"), None,
+      (r: ParseResult[ParsedCompanyName]) => {
+        val p = r.parsed
+        p.legalFormCanonical.contains("PJSC") && p.coreName == "Emirates NBD"
+      },
+      "UAE PJSC (Public Joint Stock Company) from UAE SCA"
+    ),
+
+    CompanyTestCase("COMP-182", "Saudi Telecom Company JSC", Some("SA"), None,
+      (r: ParseResult[ParsedCompanyName]) => {
+        val p = r.parsed
+        p.legalFormCanonical.contains("JSC") && p.coreName == "Saudi Telecom Company"
+      },
+      "Saudi JSC (Joint Stock Company) from Saudi Ministry of Commerce"
+    ),
+
+    CompanyTestCase("COMP-183", "Qatar National Bank QPSC", Some("QA"), None,
+      (r: ParseResult[ParsedCompanyName]) => {
+        val p = r.parsed
+        p.legalFormCanonical.contains("QPSC") && p.coreName == "Qatar National Bank"
+      },
+      "Qatar QPSC (Qatari Public Shareholding Company) from Qatar Commercial Companies Law"
+    ),
+
+    CompanyTestCase("COMP-184", "Kuwait Finance House KSCP", Some("KW"), None,
+      (r: ParseResult[ParsedCompanyName]) => {
+        val p = r.parsed
+        p.legalFormCanonical.contains("KSCP") && p.coreName == "Kuwait Finance House"
+      },
+      "Kuwait KSCP (Kuwaiti Shareholding Company Public) from Kuwait Ministry of Commerce"
+    ),
+
+    CompanyTestCase("COMP-185", "BVI Business Ltd.", Some("VG"), None,
+      (r: ParseResult[ParsedCompanyName]) => {
+        val p = r.parsed
+        p.legalFormCanonical.contains("LTD") && p.coreName == "BVI Business"
+      },
+      "British Virgin Islands Ltd from BVI Business Companies Act"
+    ),
+
+    // ===== EXISTING COMPANY TESTS BELOW (COMP-01..COMP-165) =====
   )
 
   // ============================================================
@@ -3386,7 +3876,35 @@ object WebTestEvaluation extends App {
     ClassificationTestCase("CLS-50", "合同会社DMM.com", Some("東京都"), Some("JP"),
       (c: EntityClassification) => c.label == EntityTypeLabel.Company,
       "JP GK (LLC) -> Company"
-    )
+    ),
+
+    // ===== ROUND 4: +5 new cases (CLS-66..CLS-70) =====
+    ClassificationTestCase("CLS-66", "Wang Wei Consulting", Some("北京市朝阳区建国路88号"), Some("CN"),
+      (c: EntityClassification) => c.label == EntityTypeLabel.SoleTraderOrUnknown,
+      "Chinese person-name + trade -> Sole Trader boundary"
+    ),
+
+    ClassificationTestCase("CLS-67", "Smith & Associates Ltd", Some("10 High Street, London"), Some("GB"),
+      (c: EntityClassification) => c.label == EntityTypeLabel.Company,
+      "Person-like surname + legal form -> Company (not sole trader)"
+    ),
+
+    ClassificationTestCase("CLS-68", "Zhang Wei 123 Main St San Francisco CA", Some("US"), Some("123 Main St San Francisco CA"),
+      (c: EntityClassification) => c.label == EntityTypeLabel.Individual,
+      "Chinese diaspora name + address -> Individual (not company)"
+    ),
+
+    ClassificationTestCase("CLS-69", "PT Astra International Tbk", Some("ID"), Some("Jl. Sudirman, Jakarta"),
+      (c: EntityClassification) => c.label == EntityTypeLabel.Company && c.confidence > 0.9,
+      "Indonesian PT Tbk with address -> Company high confidence"
+    ),
+
+    ClassificationTestCase("CLS-70", "Apple Inc. 1 Infinite Loop Cupertino", Some("US"), Some("1 Infinite Loop Cupertino"),
+      (c: EntityClassification) => c.label == EntityTypeLabel.Company && c.confidence > 0.9,
+      "US Inc with address -> Company high confidence"
+    ),
+
+    // ===== EXISTING CLASSIFICATION TESTS BELOW (CLS-01..CLS-65) =====
   )
 
   // ============================================================
