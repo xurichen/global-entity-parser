@@ -48,27 +48,27 @@ object CountryDetector {
   private val BhAnchor    = """(?i)(bahrain|\bBH\b|\bMANAMA\b)""".r
   private val PkAnchor    = """(?i)(pakistan|\bPK\b|\bKARACHI\b|\bLAHORE\b|\bISLAMABAD\b)""".r
   private val BdAnchor    = """(?i)(bangladesh|\bBD\b|\bDHAKA\b)""".r
-  private val NgAnchor    = """(?i)(nigeria|\bNG\b|\bLAGOS\b|\bABUJA\b)""".r
+  private val NgAnchor    = """(?i)(nigeria|\bLAGOS\b|\bABUJA\b)""".r
   private val KeAnchor    = """(?i)(kenya|\bKE\b|\bNAIROBI\b)""".r
   private val ZaAnchor    = """(?i)(south africa|\bZA\b|\bJOHANNESBURG\b|\bCAPE\s+TOWN\b)""".r
   private val BrAnchor    = """(?i)(brazil|\bBR\b|\bSAO\s+PAULO\b|\bRIO\s+DE\s+JANEIRO\b)""".r
   private val ArAnchor    = """(?i)(argentina|\bAR\b|\bBUENOS\s+AIRES\b)""".r
   private val ClAnchor    = """(?i)(chile|\bCL\b|\bSANTIAGO\b)""".r
-  private val CoAnchor    = """(?i)(colombia|\bCO\b|\bBOGOTA\b)""".r
+  private val CoAnchor    = """(?i)(colombia|\bBOGOTA\b)""".r
   private val PeAnchor    = """(?i)(peru|\bPE\b|\bLIMA\b)""".r
   private val MxAnchor    = """(?i)(mexico|\bMX\b|\bMEXICO\s+CITY\b)""".r
   private val CaAnchor    = """(?i)(canada|\bCA\b|\bTORONTO\b|\bVANCOUVER\b|\bMONTREAL\b)""".r
   private val AuAnchor    = """(?i)(australia|\bAU\b|\bSYDNEY\b|\bMELBOURNE\b|\bBRISBANE\b)""".r
   private val NzAnchor    = """(?i)(new zealand|\bNZ\b|\bAUCKLAND\b|\bWELLINGTON\b)""".r
-  private val FrAnchor    = """(?i)(france|\bFR\b|\bPARIS\b|\bLYON\b|\bMARSEILLE\b|\bsarl|\bsas)""".r
-  private val EsAnchor    = """(?i)(spain|\bES\b|\bMADRID\b|\bBARCELONA\b|\bs\.l\.|\bs\.a\.)""".r
+  private val FrAnchor    = """(?i)(france|\bFR\b|\bPARIS\b|\bLYON\b|\bMARSEILLE\b|\bsarl\b|\bsas\b)""".r
+  private val EsAnchor    = """(?i)(spain|\bES\b|\bMADRID\b|\bBARCELONA\b|\bs\.l\.(?![a-z.]))""".r
   private val PtAnchor    = """(?i)(portugal|\bPT\b|\bLISBOA\b|\bPORTO\b|\blda\.)""".r
-  private val ItAnchor    = """(?i)(italy|\bIT\b|\bROME\b|\bMILAN\b|\bMILANO\b|\bspa\b|\bsrl\b)""".r
+  private val ItAnchor    = """(?i)(italy|\bIT\b|\bROME\b|\bMILAN\b|\bMILANO\b|\bspa\b)""".r
   private val NlAnchor    = """(?i)(netherlands|\bNL\b|\bAMSTERDAM\b|\bROTTERDAM\b|\bb\.v\.|\bn\.v\.)""".r
   private val BeAnchor    = """(?i)(belgium|\bBE\b|\bBRUSSELS\b|\bANTWERP\b)""".r
   private val ChAnchor    = """(?i)(switzerland|\bCH\b|\bZURICH\b|\bGENEVA\b)""".r
   private val AtAnchor    = """(?i)(austria|\bAT\b|\bVIENNA\b|\bWIEN\b)""".r
-  private val SeAnchor    = """(?i)(sweden|\bSE\b|\bSTOCKHOLM\b|\bAB\b)""".r
+  private val SeAnchor    = """(?i)(sweden|\bSTOCKHOLM\b|\bAB\b)""".r
   private val NoAnchor    = """(?i)(norway|\bNO\b|\bOSLO\b|\bASA\b)""".r
   private val DkAnchor    = """(?i)(denmark|\bDK\b|\bCOPENHAGEN\b|\bA/S\b)""".r
   private val FiAnchor    = """(?i)(finland|\bFI\b|\bHELSINKI\b|\bOYJ\b)""".r
@@ -86,7 +86,7 @@ object CountryDetector {
   private val LkAnchor    = """(?i)(sri lanka|\bLK\b|\bCOLOMBO\b)""".r
   private val MmAnchor    = """(?i)(myanmar|\bMM\b|\bYANGON\b)""".r
   private val KhAnchor    = """(?i)(cambodia|\bKH\b|\bPHNOM\s+PENH\b)""".r
-  private val LaAnchor    = """(?i)(laos|\bLA\b|\bVIENTIANE\b)""".r
+  private val LaAnchor    = """(?i)(laos|\bVIENTIANE\b)""".r
   private val MnAnchor    = """(?i)(mongolia|\bMN\b|\bULAANBAATAR\b)""".r
   private val NpAnchor    = """(?i)(nepal|\bNP\b|\bKATHMANDU\b)""".r
   private val AfAnchor    = """(?i)(afghanistan|\bAF\b|\bKABUL\b)""".r
@@ -112,7 +112,7 @@ object CountryDetector {
     ("GB", """(?iu)\b(postcode|plc\b|llp\b)\b""".r),
     ("US", """(?iu)\b(zip\s+code|inc\.|corp\.|llc\b|lp\b)\b""".r),
     ("BR", """(?iu)\b(bairro|cep|ltda\.|s\.a\.\s*\b)\b""".r),
-    ("PT", """(?iu)\b(c[oó]digo\s+postal|lda\.|sgps|\bde\b|\bda\b|\bdo\b|\bdos\b|\bdas\b)\b""".r),
+    ("PT", """(?iu)\b(c[oó]digo\s+postal|lda\.|sgps)\b""".r),
     ("SA", """(?iu)\b(ksa|jsc\b)\b""".r),
     ("AE", """(?iu)\b(pjsc|prjsc|llc\b)\b""".r),
     ("KW", """(?iu)\b(kscp|ksc|wll)\b""".r),
@@ -133,7 +133,7 @@ object CountryDetector {
     ("LB", """(?iu)\b(sal|sarl)\b""".r),
     ("DZ", """(?iu)\b(sarl|spa|eurl)\b""".r),
     ("TN", """(?iu)\b(sarl|sa)\b""".r),
-    ("MA", """(?iu)\b(sarl|sa)\b""".r),
+    ("MA", """(?iu)\b(sarl|s\.a\.r\.l\.)\b""".r),
     ("EG", """(?iu)\bs\.a\.e\.\b""".r),
 
     // ===== ROUND 11: CompanyName legal-form disambiguation using GENERIC signals only =====
@@ -355,6 +355,7 @@ object CountryDetector {
     ("SG", """(?iu)\b(ah\s+(?:kow|teck|beng|heng|seng|chye|hock|kiat|guan|siong|teck|beng|heng|seng|chye|hock|kiat|guan|siong))\b""".r),
     ("SG", """(?iu)\b(tan|lee|lim|ng|wong|ong|teh|goh|yap|khoo|chua|liew|cheah|yeoh|toh|ang|chin|lau|loh|foo|seah|kwek|ho|low|sim|soh|tham|wee)\s+(?:ah\s+[A-Z][a-z]+|[A-Z][a-z]+-[A-Z][a-z]+)\b""".r),
     // PT: Additional Portuguese multi-particle patterns
+    ("PT", """(?iu)\b(dos|das)\b""".r),
     ("PT", """(?iu)\b(da|de|do|dos|das)\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç]+\s+(da|de|do|dos|das)\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç]+\b""".r),
     ("PT", """(?iu)\b(sousa|pereira|oliveira|ferreira|rodrigues|martins|fernandes|gonçalves|goncalves|marques|lima|ribeiro|alves|rocha|nunes|mendes|coelho|correia|almeida|pinto|costa|silva|santos)\b""".r),
     ("PT", """(?iu)\b(da\s+costa|dos\s+santos|da\s+santos|dos\s+silva|da\s+oliveira|dos\s+oliveira|da\s+sousa|dos\s+sousa|da\s+ferreira|dos\s+ferreira|de\s+sousa|de\s+costa)\b""".r),
@@ -448,55 +449,56 @@ object CountryDetector {
 
   // --- Legal form patterns (subset for country signals) ---
   private val LegalFormPatterns: Map[String, List[(String, String)]] = Map(
-    "ID" -> List(("PT\\s+", "prefix"), ("\\bTbk\b", "suffix"), ("\\bPersero\b", "suffix"), ("\\bCV\b", "prefix"), ("\\bKoperasi\\s+", "prefix"), ("\\bYayasan\\s+", "prefix")),
-    "DE" -> List(("\\bGmbH\b", "suffix"), ("\\bAG\b", "suffix"), ("\\bKG\b", "suffix"), ("\\bOHG\b", "suffix"), ("\\bSE\b", "suffix"), ("\\bUG\b", "suffix"), ("\\be\\.K\\.", "suffix")),
-    "JP" -> List(("株式会社", "either"), ("有限会社", "either"), ("合同会社", "either")),
+    "ID" -> List(("(?i)\\bP\\.?T\\.?\\s+", "prefix"), ("(?i)\\bTbk\\b", "suffix"), ("(?i)\\bPersero\\b", "suffix"), ("(?i)\\bC\\.?V\\.?\\s+", "prefix"), ("(?i)\\bU\\.?D\\.?\\s+", "prefix"), ("(?i)\\bKoperasi\\s+", "prefix"), ("(?i)\\bYayasan\\s+", "prefix")),
+    "DE" -> List(("(?i)\\bGmbH\\b", "suffix"), ("\\bAG\\b", "suffix"), ("\\bKG\\b", "suffix"), ("\\bOHG\\b", "suffix"), ("\\bSE\\b", "suffix"), ("\\bUG\\b", "suffix"), ("(?i)\\be\\.K\\.", "suffix")),
+    "JP" -> List(("株式会社", "either"), ("有限会社", "either"), ("合同会社", "either"), ("\\bKK\\b", "suffix"), ("\\bGK\\b", "suffix")),
     "KR" -> List(("주식회사", "either"), ("유한회사", "either")),
     "CN" -> List(("有限公司", "suffix"), ("有限责任公司", "suffix"), ("股份有限公司", "suffix"), ("个体工商户", "suffix")),
-    "HK" -> List(("Limited", "suffix"), ("Ltd\\.", "suffix"), ("有限公司", "suffix")),
+    "HK" -> List(("(?i)\\bLimited\\b", "suffix"), ("(?i)\\bLtd\\.?(?![A-Za-z])", "suffix"), ("有限公司", "suffix")),
     "TW" -> List(("股份有限公司", "suffix"), ("有限公司", "suffix")),
-    "SG" -> List(("Pte\\.\\s*Ltd\\.", "suffix"), ("Ltd\\.", "suffix"), ("LLP", "suffix")),
-    "MY" -> List(("Sdn\\.\\s*Bhd\\.", "suffix"), ("Berhad", "suffix"), ("Bhd\\.", "suffix")),
-    "VN" -> List(("Công ty TNHH", "prefix"), ("Công ty Cổ phần", "prefix")),
-    "US" -> List(("Inc\\.", "suffix"), ("Corp\\.", "suffix"), ("LLC", "suffix"), ("L\\.L\\.C\\.", "suffix"), ("LP", "suffix"), ("LLP", "suffix")),
-    "GB" -> List(("Limited", "suffix"), ("Ltd\\.", "suffix"), ("PLC", "suffix"), ("LLP", "suffix")),
-    "FR" -> List(("SA", "suffix"), ("SAS", "suffix"), ("SARL", "suffix"), ("EURL", "suffix")),
-    "ES" -> List(("S\\.A\\.", "suffix"), ("S\\.L\\.", "suffix"), ("S\\.L\\.U\\.", "suffix")),
-    "PT" -> List(("SA", "suffix"), ("Lda\\.", "suffix"), ("SGPS", "suffix")),
-    "IT" -> List(("S\\.p\\.A\\.", "suffix"), ("S\\.r\\.l\\.", "suffix")),
-    "NL" -> List(("B\\.V\\.", "suffix"), ("N\\.V\\.", "suffix")),
-    "BE" -> List(("NV/SA", "suffix"), ("BV/SRL", "suffix")),
-    "BR" -> List(("SA", "suffix"), ("Ltda\\.", "suffix")),
-    "MX" -> List(("S\\.A\\.\\s*de\\s*C\\.V\\.", "suffix"), ("S\\.de\\s*R\\.L\\.\\s*de\\s*C\\.V\\.", "suffix"), ("S\\.A\\.B\\.\\s*de\\s*C\\.V\\.", "suffix")),
-    "AR" -> List(("SA", "suffix"), ("S\\.R\\.L\\.", "suffix")),
-    "AU" -> List(("Pty Ltd", "suffix"), ("Ltd", "suffix")),
-    "NZ" -> List(("Limited", "suffix"), ("Ltd", "suffix")),
-    "AE" -> List(("LLC", "suffix"), ("PJSC", "suffix"), ("PrJSC", "suffix")),
-    "SA" -> List(("LLC", "suffix"), ("JSC", "suffix")),
-    "KW" -> List(("KSCP", "suffix"), ("KSC", "suffix"), ("WLL", "suffix")),
-    "FI" -> List(("OYJ", "suffix")),
-    "SE" -> List(("AB", "suffix")),
-    "DK" -> List(("A/S", "suffix")),
-    "NO" -> List(("ASA", "suffix"), ("AS", "suffix")),
-    "TR" -> List(("A\\.S\\.", "suffix"), ("Ltd\\.\\s*Sti\\.", "suffix")),
-    "RU" -> List(("ООО", "prefix"), ("АО", "suffix"), ("ПАО", "suffix")),
-    "IN" -> List(("Private Limited", "suffix"), ("Pvt\\.\\s*Ltd\\.", "suffix"), ("Limited", "suffix"), ("LLP", "suffix")),
-    "ZA" -> List(("Pty\\) Ltd", "suffix"), ("Ltd", "suffix"), ("Inc\\.", "suffix")),
-    "PH" -> List(("Corp\\.", "suffix"), ("Inc\\.", "suffix")),
-    "EG" -> List(("S\\.A\\.E\\.", "suffix")),
-    "MA" -> List(("SA", "suffix"), ("SARL", "suffix")),
-    "NG" -> List(("Plc", "suffix"), ("Ltd", "suffix")),
-    "KE" -> List(("Plc", "suffix"), ("Ltd", "suffix")),
-    "TH" -> List(("Public Company Limited", "suffix"), ("PLC", "suffix"), ("Co\\.\\s*Ltd\\.", "suffix")),
-    "CA" -> List(("Inc\\.", "suffix"), ("Ltd\\.", "suffix"), ("Corp\\.", "suffix"), ("ULC", "suffix")),
+    "SG" -> List(("(?i)\\bPte\\.\\s*Ltd\\.?", "suffix"), ("(?i)\\bLtd\\.?(?![A-Za-z])", "suffix"), ("\\bLLP\\b", "suffix")),
+    "MY" -> List(("(?i)\\bSdn\\.\\s*Bhd\\.?", "suffix"), ("(?i)\\bBerhad\\b", "suffix"), ("(?i)\\bBhd\\.?", "suffix")),
+    "VN" -> List(("(?i)Công ty TNHH", "prefix"), ("(?i)Công ty Cổ phần", "prefix")),
+    "US" -> List(("(?i)\\bIncorporated\\b", "suffix"), ("(?i)\\bInc\\.?(?![A-Za-z])", "suffix"), ("(?i)\\bCorporation\\b", "suffix"), ("(?i)\\bCorp\\.?(?![A-Za-z])", "suffix"), ("(?i)&\\s*Co\\.?(?![A-Za-z])", "suffix"), ("\\bLLC\\b", "suffix"), ("\\bL\\.L\\.C\\.", "suffix"), ("\\bLP\\b", "suffix"), ("\\bLLP\\b", "suffix")),
+    "GB" -> List(("(?i)\\bLimited\\b", "suffix"), ("(?i)\\bLtd\\.?(?![A-Za-z])", "suffix"), ("(?i)\\bP\\.?L\\.?C\\.?(?![A-Za-z])", "suffix"), ("\\bLLP\\b", "suffix")),
+    "FR" -> List(("\\bSA\\b", "suffix"), ("(?i)\\bS\\.A\\.(?![A-Za-z.])", "suffix"), ("\\bSAS\\b", "suffix"), ("(?i)\\bS\\.?A\\.?R\\.?L\\.?(?![A-Za-z])", "suffix"), ("\\bEURL\\b", "suffix")),
+    "ES" -> List(("(?i)\\bS\\.A\\.(?![A-Za-z.])", "suffix"), ("(?i)\\bS\\.L\\.(?![A-Za-z.])", "suffix"), ("(?i)\\bS\\.L\\.U\\.(?![A-Za-z.])", "suffix")),
+    "PT" -> List(("\\bSA\\b", "suffix"), ("(?i)\\bS\\.A\\.(?![A-Za-z.])", "suffix"), ("(?i)\\bLda\\.?(?![A-Za-z])", "suffix"), ("\\bSGPS\\b", "suffix")),
+    "IT" -> List(("(?i)\\bS\\.?p\\.?A\\.?(?![A-Za-z])", "suffix"), ("\\bS\\.r\\.l\\.(?![A-Za-z])", "suffix")),
+    "NL" -> List(("(?i)\\bB\\.?V\\.?(?![A-Za-z])", "suffix"), ("(?i)\\bN\\.?V\\.?(?![A-Za-z])", "suffix")),
+    "BE" -> List(("\\bNV/SA\\b", "suffix"), ("\\bBV/SRL\\b", "suffix")),
+    "CH" -> List(("\\bAG\\b", "suffix")),
+    "BR" -> List(("\\bSA\\b", "suffix"), ("(?i)\\bS\\.A\\.(?![A-Za-z.])", "suffix"), ("(?i)\\bLtda\\.?(?![A-Za-z])", "suffix")),
+    "MX" -> List(("(?i)\\bS\\.?A\\.?\\s*de\\s*C\\.?V\\.?", "suffix"), ("(?i)\\bS\\.\\s*de\\s*R\\.L\\.\\s*de\\s*C\\.V\\.?", "suffix"), ("(?i)\\bS\\.?A\\.?B\\.?\\s*de\\s*C\\.?V\\.?", "suffix")),
+    "AR" -> List(("\\bSA\\b", "suffix"), ("(?i)\\bS\\.A\\.(?![A-Za-z.])", "suffix"), ("(?i)\\bS\\.?R\\.?L\\.?(?![A-Za-z])", "suffix")),
+    "AU" -> List(("(?i)\\bPty\\.?\\s*Ltd\\.?", "suffix"), ("(?i)\\bLtd\\b", "suffix")),
+    "NZ" -> List(("(?i)\\bLimited\\b", "suffix"), ("(?i)\\bLtd\\b", "suffix")),
+    "AE" -> List(("\\bLLC\\b", "suffix"), ("\\bPJSC\\b", "suffix"), ("\\bPrJSC\\b", "suffix")),
+    "SA" -> List(("\\bLLC\\b", "suffix"), ("(?<!P)\\bJSC\\b", "suffix")),
+    "KW" -> List(("\\bKSCP\\b", "suffix"), ("\\bKSC\\b", "suffix"), ("\\bWLL\\b", "suffix")),
+    "FI" -> List(("(?i)\\bOyj\\b", "suffix")),
+    "SE" -> List(("\\bAB\\b", "suffix")),
+    "DK" -> List(("\\bA/S\\b", "suffix")),
+    "NO" -> List(("\\bASA\\b", "suffix"), ("\\bAS\\b", "suffix")),
+    "TR" -> List(("(?i)\\bA\\.?[SŞ]\\.?(?![A-Za-z])", "suffix"), ("(?i)\\bLtd\\.\\s*[SŞ]ti\\.?", "suffix")),
+    "RU" -> List(("\\bООО\\b", "prefix"), ("\\bАО\\b", "suffix"), ("\\bПАО\\b", "suffix")),
+    "IN" -> List(("(?i)\\bPrivate\\s+Limited\\b", "suffix"), ("(?i)\\bPvt\\.\\s*Ltd\\.?", "suffix"), ("(?i)\\bLimited\\b", "suffix"), ("\\bLLP\\b", "suffix")),
+    "ZA" -> List(("(?i)\\(Pty\\)\\s*Ltd\\b", "suffix"), ("(?i)\\bLtd\\b", "suffix"), ("(?i)\\bInc\\.?(?![A-Za-z])", "suffix")),
+    "PH" -> List(("(?i)\\bCorp\\.?(?![A-Za-z])", "suffix"), ("(?i)\\bInc\\.?(?![A-Za-z])", "suffix")),
+    "EG" -> List(("(?i)\\bS\\.?A\\.?E\\.?(?![A-Za-z])", "suffix")),
+    "MA" -> List(("\\bSA\\b", "suffix"), ("(?i)\\bS\\.A\\.(?![A-Za-z.])", "suffix"), ("(?i)\\bS\\.?A\\.?R\\.?L\\.?(?![A-Za-z])", "suffix")),
+    "NG" -> List(("\\bPlc\\b", "suffix"), ("\\bPLC\\b", "suffix"), ("(?i)\\bLtd\\b", "suffix")),
+    "KE" -> List(("\\bPlc\\b", "suffix"), ("\\bPLC\\b", "suffix"), ("(?i)\\bLtd\\b", "suffix")),
+    "TH" -> List(("(?i)\\bPublic\\s+Company\\s+Limited\\b", "suffix"), ("\\bPLC\\b", "suffix"), ("(?i)\\bCo\\.\\s*Ltd\\.?", "suffix")),
+    "CA" -> List(("(?i)\\bInc\\.?(?![A-Za-z])", "suffix"), ("(?i)\\bLtd\\.?(?![A-Za-z])", "suffix"), ("(?i)\\bCorp\\.?(?![A-Za-z])", "suffix"), ("\\bULC\\b", "suffix")),
     // Small territories (British Overseas Territories / Crown Dependencies)
-    "IM" -> List(("Limited", "suffix"), ("Ltd\\.", "suffix")),
-    "JE" -> List(("Limited", "suffix"), ("Ltd\\.", "suffix")),
-    "GG" -> List(("Limited", "suffix"), ("Ltd\\.", "suffix")),
-    "VG" -> List(("Limited", "suffix"), ("Ltd\\.", "suffix")),
-    "KY" -> List(("Limited", "suffix"), ("Ltd\\.", "suffix")),
-    "GI" -> List(("Limited", "suffix"), ("Ltd\\.", "suffix")),
-    "BM" -> List(("Limited", "suffix"), ("Ltd\\.", "suffix"))
+    "IM" -> List(("(?i)\\bLimited\\b", "suffix"), ("(?i)\\bLtd\\.?(?![A-Za-z])", "suffix"), ("(?i)\\bP\\.?L\\.?C\\.?(?![A-Za-z])", "suffix")),
+    "JE" -> List(("(?i)\\bLimited\\b", "suffix"), ("(?i)\\bLtd\\.?(?![A-Za-z])", "suffix")),
+    "GG" -> List(("(?i)\\bLimited\\b", "suffix"), ("(?i)\\bLtd\\.?(?![A-Za-z])", "suffix")),
+    "VG" -> List(("(?i)\\bLimited\\b", "suffix"), ("(?i)\\bLtd\\.?(?![A-Za-z])", "suffix")),
+    "KY" -> List(("(?i)\\bLimited\\b", "suffix"), ("(?i)\\bLtd\\.?(?![A-Za-z])", "suffix")),
+    "GI" -> List(("(?i)\\bLimited\\b", "suffix"), ("(?i)\\bLtd\\.?(?![A-Za-z])", "suffix")),
+    "BM" -> List(("(?i)\\bLimited\\b", "suffix"), ("(?i)\\bLtd\\.?(?![A-Za-z])", "suffix"))
   )
 
   // --- Surname patterns (high-frequency, culture-specific) ---
@@ -1112,7 +1114,7 @@ object CountryDetector {
     val geoAnchors: List[(String, String, Double)] = List(
       ("VN", "VN", if (VnAnchor.findFirstIn(s).isDefined) 0.5 else 0.0),
       ("ID", "ID", if (IdAnchor.findFirstIn(s).isDefined) 0.5 else 0.0),
-      ("US", "US", if (UsStateZip.findFirstIn(s).isDefined || lower.contains("united states") || lower.contains("usa")) 0.6 else 0.0),
+      ("US", "US", if (UsStateZip.findFirstIn(s).isDefined || lower.contains("united states") || "\\busa\\b".r.findFirstIn(lower).isDefined) 0.6 else 0.0),
       ("GB", "GB", if (UkPostcode.findFirstIn(s.toUpperCase(java.util.Locale.ROOT)).isDefined || lower.contains("united kingdom") || lower.contains("london")) 0.6 else 0.0),
       ("DE", "DE", if (DeStreet.findFirstIn(s).isDefined || lower.contains("germany") || lower.contains("deutschland")) 0.5 else 0.0),
       ("SG", "SG", if (SgAnchor.findFirstIn(lower).isDefined) 0.5 else 0.0),
@@ -1195,8 +1197,9 @@ object CountryDetector {
         addEvidence(cc, CountryEvidence.DiscriminatorHit(cc, matched))
       }
     }
-    // Person-Name discriminators: ONLY run when input looks like a person name
-    if (isNameLike) {
+    // Person-Name discriminators: ONLY run when input looks like a person name and has no legal-form hit
+    val hasLegalFormHit = candidates.values.exists(_._2.exists(_.signalType == "legal_form"))
+    if (isNameLike && !hasLegalFormHit) {
       PersonNameDiscriminatorPatterns.foreach { case (cc, regex) =>
         regex.findFirstIn(s).foreach { matched =>
           addEvidence(cc, CountryEvidence.DiscriminatorHit(cc, matched))
