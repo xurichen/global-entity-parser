@@ -177,10 +177,15 @@ object CountryEvidence {
     val description = s"$identifierType: $value"
     val weight      = 10.0
   }
-  final case class ScriptLanguage(script: String, language: Option[String], countryCode: String) extends CountryEvidence {
-    val signalType  = "script_language"
-    val description = s"Script: $script${language.map(l => s", Lang: $l").getOrElse("")}"
-    val weight      = 3.0
+  final case class ScriptLanguage(
+    script: String,
+    language: Option[String],
+    countryCode: String,
+    weightOverride: Option[Double] = None
+  ) extends CountryEvidence {
+    val signalType     = "script_language"
+    val description    = s"Script: $script${language.map(l => s", Lang: $l").getOrElse("")}"
+    val weight: Double = weightOverride.getOrElse(3.0)
   }
   final case class PostcodeFormat(countryCode: String, postcode: String) extends CountryEvidence {
     val signalType  = "postcode_format"
