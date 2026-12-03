@@ -300,7 +300,7 @@ object CountryDetector {
     ("PT", """(?iu)\b(sousa)\b""".r),
     ("PT", """(?iu)\b(da|de|do|dos|das)\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç]+\s+(da|de|do|dos|das)\b""".r), // Multiple particles
     ("BR", """(?iu)\b(souza)\b""".r),
-    ("BR", """(?iu)\b(da\s+silva|dos\s+santos|da\s+santos|dos\s+silva)\b""".r), // BR-specific particle+surname combos
+    ("BR", """(?iu)\b(da\s+silva)\b""".r), // BR-specific particle+surname combo (dos santos covered below)
     // SA/AE/KW/QA/BH/OM: Arabic name patterns - SPECIFIC family names as discriminators
     ("SA", """(?iu)\b(al-saud|al-faisal|al-mansoor|bin\s+abdulaziz|ibn\s+saud)\b""".r),
     ("AE", """(?iu)\b(al-maktoum|al-nahyan|al-qasimi|al-fujairah|al-sharjah|bin\s+zayed|bin\s+rashid)\b""".r),
@@ -371,8 +371,8 @@ object CountryDetector {
     // ES: Additional Spanish patterns (double surname with "y", "de la" particles)
     ("ES", """(?iu)\b([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)\s+y\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+\b""".r), // Surname y Surname Given
     ("ES", """(?iu)\b(de\s+la\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+\b""".r), // de la Surname Given
-    // MX: Additional Mexican patterns (double given names, "del" particle)
-    ("MX", """(?iu)\b(jos[eé]\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+|mar[ií]a\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+|juan\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+|carlos\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+|luis\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+|miguel\s+[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+|jos[eé]\s+luis|jos[eé]\s+carlos|mar[ií]a\s+jos[eé]|mar[ií]a\s+luisa|juan\s+carlos)\b""".r),
+    // MX: Additional Mexican patterns (double given names, avoiding preposition/conjunction tokens and duplicates)
+    ("MX", """(?iu)\b(jos[eé]\s+(?!(?:antonio|luis|carlos|del|de|la|los|las|y|e)\b)[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+|mar[ií]a\s+(?!(?:jos[eé]|luisa|del|de|la|los|las|y|e)\b)[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+|juan\s+(?!(?:carlos|antonio|del|de|la|los|las|y|e)\b)[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+|carlos\s+(?!(?:del|de|la|los|las|y|e)\b)[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+|luis\s+(?!(?:del|de|la|los|las|y|e)\b)[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+|miguel\s+(?!(?:[aá]ngel|del|de|la|los|las|y|e)\b)[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)\b""".r),
     // AR: Additional Argentine patterns (surname-first formal, Italian-origin surnames)
     ("AR", """(?iu)\b(bergoglio|peron|menem|kirchner|messi|maradona|borges|cortazar|sabato|bioy|casares|guiraldes|hernandez|gonzalez|rodriguez|lopez|martinez|perez|garcia|sanchez|ramirez|torres|flores|diaz|vazquez|moreno|ruiz|jimenez|mendoza|gutierrez|ortiz|castro|vargas|reyes|herrera|medina|aguilar|soto|morales|vasquez|castaneda|delgado|pena|olivera|padilla|munoz|contreras|rojas|mejia|esparza|arroyo|navarro|salgado|gallardo|avalos|acosta|campos|cisneros|huerta|meza|rocha|velazquez|escalante|salazar|carrillo|valdez|leal|bustos|villarreal|roldan|pineda)\s+(?:[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+\s+){1,2}[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+\b""".r),
     // SA/AE/KW/QA/BH/OM: Generic "bin" patterns — pan-Arabic names point to SA; emirate/dynastic names point to AE/KW/QA/BH/OM
@@ -386,11 +386,12 @@ object CountryDetector {
     ("FR", """(?iu)\b(de\s+(?:gaulle|sartre|beauv|vauc|maistre|tourette|rougemont|chateaubriand|sta[ëe]l|balzac|flaubert|zola|proust|camus|sartre|beauv|de|du)\w*|du\s+|le\s+(?:clerc|pen|f[èe]vre|roux|blanc|noir|grand|petit|roy|duc|comte|marquis|baron|prince|duc|roi))\b""".r),
     // DE: German "von" / "zu" particles
     ("DE", """(?iu)\b(von\s+|zu\s+)[A-Z][a-z]+\b""".r),
-    // US: Double given names (exclude East Asian hyphenated names and Han script)
-    ("US", """(?iu)^(?!.*[\u4e00-\u9fff])\b[A-Z][a-z]+-[A-Z][a-z]+\s+(?!tan\b|lim\b|chen\b|lin\b|huang\b|chang\b|wu\b|wang\b|liu\b|yang\b|kim\b|lee\b|park\b|choi\b|jung\b|kang\b|ng\b|wong\b|chan\b)[A-Z][a-z]+\b""".r),
-    ("US", """(?iu)(?:,\s*|\s+)Jr\.?$""".r),
+    // US: Double given names (exclude East Asian hyphenated names and Han script) & generational suffixes
+    ("US", """(?iu)^(?!.*[\u4e00-\u9fff])\b[A-Z][a-z]+-[A-Z][a-z]+\s+(?!tan\b|lim\b|chen\b|lin\b|huang\b|chang\b|wu\b|wang\b|liu\b|yang\b|kim\b|lee\b|park\b|choi\b|jung\b|kang\b|ng\b|wong\b|chan\b)[A-Z][A-Za-z']+\b""".r),
+    ("US", """(?iu)(?:,\s*|\s+)(?:Jr|Sr)\.?$""".r),
+    ("US", """^[A-Z][\p{L}'.-]+(?:\s+[A-Z][\p{L}'.-]+){1,4}(?:,\s*|\s+)(?:II|III|IV)$""".r),
     // CA: French-Canadian hyphenated names (exclude East Asian hyphenated names and Han script)
-    ("CA", """(?iu)^(?!.*[\u4e00-\u9fff])\b[A-Z][a-z]+-[A-Z][a-z]+\s+(?!tan\b|lim\b|chen\b|lin\b|huang\b|chang\b|wu\b|wang\b|liu\b|yang\b|kim\b|lee\b|park\b|choi\b|jung\b|kang\b|ng\b|wong\b|chan\b)[A-Z][a-z]+\b""".r),
+    ("CA", """(?iu)^(?!.*[\u4e00-\u9fff])\b[A-Z][a-z]+-[A-Z][a-z]+\s+(?!tan\b|lim\b|chen\b|lin\b|huang\b|chang\b|wu\b|wang\b|liu\b|yang\b|kim\b|lee\b|park\b|choi\b|jung\b|kang\b|ng\b|wong\b|chan\b)[A-Z][A-Za-z']+\b""".r),
     // GB: British knighthood honorific
     ("GB", """(?iu)^Sir\s+[A-Z]""".r),
     // NZ: Maori names with "Te", "Ngati", etc.
@@ -430,12 +431,43 @@ object CountryDetector {
   private val FourDigitNumberPattern = """(?<![-\d])\b\d{4}\b(?![-\d])""".r
 
   // --- Hard identifier patterns ---
-  // Matches both compact IBANs (DE89370400440532013000) and the standard
-  // printed spaced form in groups of 4 (DE89 3704 0044 0532 0130 00).
-  private val IbanPattern  = """\b([A-Z]{2})\d{2}(?: ?[A-Z0-9]{4}){2,7}(?: ?[A-Z0-9]{1,3})?\b""".r
-  private val BicPattern   = """\b[A-Z]{4}[A-Z]{2}[A-Z0-9]{2}([A-Z0-9]{3})?\b""".r
+  // Matches compact IBANs and printed spaced IBANs (including 2-4 char chunks such as "GE29 NB 0000 ...").
+  private val IbanPattern          = """\b([A-Z]{2})\d{2}(?: ?[A-Z0-9]{2,4}){2,8}(?: ?[A-Z0-9]{1,3})?\b""".r
+  private val BicPattern           = """\b[A-Z]{4}[A-Z]{2}[A-Z0-9]{2}([A-Z0-9]{3})?\b""".r
+  private val IfscPattern          = """\b[A-Z]{4}0[A-Z0-9]{6}\b""".r
+  private val NineDigitTokenPattern = """\b(\d{9})\b""".r
+  private val EighteenDigitPattern  = """\b(\d{18})\b""".r
+  private val CaTransitAccountPattern = """\b\d{5}-\d{3}\s+\d{6,12}\b""".r
+  private val UkSortAccountPattern    = """\b\d{2}-\d{2}-\d{2}\s+\d{8}\b""".r
+  private val HkHyphenSegmentedPattern = """^\s*(?:[A-Za-z]+(?:\s+[A-Za-z]+)*\s+)?\d{3}-\d{3}-\d{6}-\d{3}\s*$""".r
+  private val HkHyphenCombinedPattern  = """^\s*(?:[A-Za-z]+(?:\s+[A-Za-z]+)*\s+)?\d{3}-\d{9,12}\s*$""".r
   private val PhonePattern = """\+(\d{1,3})\s*\d""".r
   private val CctldPattern = """\b[a-z0-9-]+\.([a-z]{2})\b""".r
+
+  /** US ABA 9-digit routing validation (§2: Fed prefix ranges + 3-7-1 weighted mod-10 checksum). */
+  private def isValidUsAbaRouting(digits: String): Boolean = {
+    if (digits.length != 9 || !digits.forall(_.isDigit)) return false
+    val p = digits.take(2).toInt
+    val validFedPrefix = p == 0 || (p >= 1 && p <= 12) || (p >= 21 && p <= 32) || (p >= 61 && p <= 72) || p == 80
+    if (!validFedPrefix) return false
+    val d = digits.map(_.asDigit)
+    val sum = 3 * (d(0) + d(3) + d(6)) + 7 * (d(1) + d(4) + d(7)) + (d(2) + d(5) + d(8))
+    sum % 10 == 0
+  }
+
+  /** Mexico CLABE 18-digit check-digit validation (§10: repeating weights 3,7,1 mod 10). */
+  private def isValidMxClabe(digits: String): Boolean = {
+    if (digits.length != 18 || !digits.forall(_.isDigit)) return false
+    val weights = Array(3, 7, 1)
+    var sum = 0
+    var i = 0
+    while (i < 17) {
+      sum += (digits.charAt(i).asDigit * weights(i % 3)) % 10
+      i += 1
+    }
+    val expected = (10 - (sum % 10)) % 10
+    expected == digits.charAt(17).asDigit
+  }
 
   // --- Generic address/admin stopwords skipped before gazetteer lookup ---
   private val GenericPlaceStopwords: Set[String] = Set(
@@ -872,12 +904,13 @@ object CountryDetector {
       ((commaCount == 0 && wordTokens.length <= 5) ||
         (!hasNonNameCue && ((commaCount == 0 && wordTokens.forall(_.exists(_.isLetter))) || isSingleCommaName)))
 
-    // Account-like strings (bank account numbers): few letters, many digits.
+    // Account-like strings (bank account numbers): few letters, many digits,
+    // or digit-dominated strings without address/company cues.
     // In such strings a leading standalone country code is a deliberate country
     // prefix and digit groups are account numbers, never postcodes.
     val letterCount = s.count(_.isLetter)
     val digitCount  = s.count(_.isDigit)
-    val accountLike = letterCount <= 8 && digitCount >= 8
+    val accountLike = digitCount >= 8 && (letterCount <= 8 || (digitCount > letterCount && !hasNonNameCue && commaCount == 0))
 
     def addEvidence(cc: String, evidence: CountryEvidence): Unit = {
       val (score, evs) = candidates.getOrElse(cc, (0.0, Nil))
@@ -1023,14 +1056,34 @@ object CountryDetector {
       addEvidence(cc, CountryEvidence.CountryNameMention(cc, name, pos, Some(w)))
     }
 
-    // 2. Hard identifiers (IBAN, BIC, phone, ccTLD)
+    // 2. Hard identifiers (IBAN, BIC, IFSC, US ABA, MX CLABE, phone, ccTLD)
     // Spans are kept so weaker signals (e.g. postcode formats) are not extracted from inside an IBAN.
-    val ibanMatches = IbanPattern.findAllMatchIn(s).toList
+    val ibanMatches = IbanPattern.findAllMatchIn(s).filter { m =>
+      val len = m.group(0).count(_.isLetterOrDigit)
+      len >= 15 && len <= 34
+    }.toList
     ibanMatches.foreach { m =>
       val cc = m.group(1).toUpperCase(java.util.Locale.ROOT)
       addEvidence(cc, CountryEvidence.HardIdentifier(cc, "IBAN", m.group(0)))
     }
     val ibanSpans = ibanMatches.map(m => (m.start, m.end))
+
+    // Indian IFSC (§7: 4 bank letters + '0' + 6 alphanumeric branch chars)
+    IfscPattern.findAllMatchIn(s).foreach { m =>
+      addEvidence("IN", CountryEvidence.HardIdentifier("IN", "in_ifsc", m.group(0)))
+    }
+
+    // US ABA routing number (§2: 9 digits with valid Fed prefix and 3-7-1 mod-10 checksum)
+    if (accountLike) {
+      NineDigitTokenPattern.findAllMatchIn(s).find(m => isValidUsAbaRouting(m.group(1))).foreach { m =>
+        addEvidence("US", CountryEvidence.HardIdentifier("US", "us_aba", m.group(1)))
+      }
+      if (lower.contains("clabe")) {
+        EighteenDigitPattern.findAllMatchIn(s).find(m => isValidMxClabe(m.group(1))).foreach { m =>
+          addEvidence("MX", CountryEvidence.HardIdentifier("MX", "mx_clabe", m.group(1)))
+        }
+      }
+    }
 
     // BIC country code (positions 5-6)
     BicPattern.findAllMatchIn(s).foreach { m =>
@@ -1123,7 +1176,7 @@ object CountryDetector {
       }
     }
 
-    // 3b. Account-like strings: leading country-code prefix + bank brands.
+    // 3b. Account-like strings: leading country-code prefix, bank brands, and structural routing formats.
     if (accountLike) {
       val tokens = s.toUpperCase(java.util.Locale.ROOT).split("[\\s\\-/]+").filter(_.nonEmpty)
       val prefixCc = tokens.headOption.filter(t => t.length == 2 && CountryNameTable.exists(_._1 == t))
@@ -1133,6 +1186,18 @@ object CountryDetector {
       if (!prefixCc.contains("SG") && tokens.exists(t => t == "DBS" || t == "OCBC" || t == "UOB")) {
         addEvidence("SG", CountryEvidence.ExplicitHint("SG", "bank_brand"))
       }
+      // CA transit + institution + account (§4)
+      if (!prefixCc.contains("CA") && CaTransitAccountPattern.findFirstIn(s).isDefined) {
+        addEvidence("CA", CountryEvidence.ExplicitHint("CA", "ca_transit_account"))
+      }
+      // GB sort code + 8-digit account (§3)
+      if (!prefixCc.contains("GB") && UkSortAccountPattern.findFirstIn(s).isDefined) {
+        addEvidence("GB", CountryEvidence.ExplicitHint("GB", "uk_sort_account"))
+      }
+    }
+    // HK hyphenated 3-digit clearing code + 9..12-digit branch/account (§9)
+    if (!hasNonNameCue && (HkHyphenSegmentedPattern.matches(s) || HkHyphenCombinedPattern.matches(s))) {
+      addEvidence("HK", CountryEvidence.ExplicitHint("HK", "hk_hyphen_format"))
     }
 
     // 4. Postcode format — skip matches inside an IBAN span (see step 2).
@@ -1160,6 +1225,7 @@ object CountryDetector {
 
     // 6. Surname dictionary hits (case-insensitive on ALL-CAPS inputs for Latin surnames)
     val isAllCapsInput = !s.exists(_.isLower) && s.exists(_.isUpper)
+    val matchedSurnamesByCountry = scala.collection.mutable.Map[String, scala.collection.mutable.Set[String]]()
     SurnamePatterns.foreach { case (cc, surnames) =>
       surnames.foreach { case (surname, culture) =>
         val isNonLatinSurname = surname.exists(_ > '\u024F')
@@ -1171,6 +1237,9 @@ object CountryDetector {
         }
         pattern.r.findFirstIn(s).foreach { matched =>
           addEvidence(cc, CountryEvidence.SurnameHit(cc, matched, culture))
+          matchedSurnamesByCountry
+            .getOrElseUpdate(cc, scala.collection.mutable.Set.empty[String]) +=
+            EntityNormalizer.keyToken(matched, germanUmlautExpand = false)
         }
       }
     }
@@ -1250,8 +1319,9 @@ object CountryDetector {
       ("GI", "GI", if (GiAnchor.findFirstIn(lower).isDefined) 0.5 else 0.0),
       ("BM", "BM", if (BmAnchor.findFirstIn(lower).isDefined) 0.5 else 0.0)
     )
-    val hasLegalFormHit = candidates.values.exists(_._2.exists(_.signalType == "legal_form"))
-    if (!(isNameLike && !hasLegalFormHit && !hasNonNameCue)) {
+    val hasLegalFormHit  = candidates.values.exists(_._2.exists(_.signalType == "legal_form"))
+    val isBarePersonName = isNameLike && !hasLegalFormHit && !hasNonNameCue
+    if (!isBarePersonName) {
       geoAnchors.foreach { case (cc, _, weight) =>
         if (weight > 0) addEvidence(cc, CountryEvidence.GeoAnchor(cc, s"geo_anchor_$cc"))
       }
@@ -1291,7 +1361,11 @@ object CountryDetector {
     }
 
     // 8. Weighted gazetteer reverse lookup with stopword filtering + city/admin1 co-occurrence
-    val allPlaceHits = collectPlaceEvidence(s, gazetteer)
+    val allPlaceHits = collectPlaceEvidence(s, gazetteer).filterNot { ev =>
+      isBarePersonName && matchedSurnamesByCountry
+        .get(ev.city.countryCode)
+        .exists(_.contains(ev.matchedKey))
+    }
 
     // Deduplicate scoring hits by (matchedKey, countryCode, isAdmin1) first, then by
     // (countryCode, canonicalName) across both city and admin1 so a city and its same-named
@@ -1365,9 +1439,23 @@ object CountryDetector {
     }
 
     // Keep raw accumulated scores (no maxScore normalization), sort descending, take Top 5.
-    val ranked = candidates.map { case (cc, (score, evs)) =>
+    // For bare person names, break exact score ties deterministically by cultural heritage priority
+    // rather than arbitrary HashMap bucket order.
+    val bareNameTiePriority: Map[String, Int] = Map(
+      "US" -> 1, "GB" -> 2, "CA" -> 3, "AU" -> 4, "NZ" -> 5,
+      "ES" -> 1, "AR" -> 2, "MX" -> 3,
+      "BR" -> 1, "PT" -> 2,
+      "SG" -> 1, "MY" -> 2, "BN" -> 3,
+      "HK" -> 1, "TW" -> 2, "CN" -> 3
+    )
+    val rawCandidates = candidates.map { case (cc, (score, evs)) =>
       CountryCandidate(cc, score, evs.reverse)
-    }.toList.sortBy(-_.score).take(5)
+    }.toList
+    val ranked = (if (isBarePersonName) {
+      rawCandidates.sortBy(c => (-c.score, bareNameTiePriority.getOrElse(c.countryCode, 100), c.countryCode))
+    } else {
+      rawCandidates.sortBy(-_.score)
+    }).take(5)
 
     val hasHardId     = ranked.exists(_.hasHardIdentifier)
     val hardIdCountry = ranked.find(_.hasHardIdentifier).flatMap(_.hardIdentifierCountry)

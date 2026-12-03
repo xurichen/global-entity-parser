@@ -42,6 +42,8 @@ final class BankAccountParser {
     "SE" -> IbanSpec(24, (0, 3),  None,         3),
     "IE" -> IbanSpec(22, (0, 4),  Some((4, 10)), 10),
     // Additional IBAN countries from iban.com registry
+    "BR" -> IbanSpec(29, (0, 8),  Some((8, 13)), 13),
+    "RU" -> IbanSpec(33, (0, 9),  Some((9, 14)), 14),
     "TR" -> IbanSpec(26, (0, 5),  None,         5),
     "QA" -> IbanSpec(29, (0, 4),  None,         4),
     "KW" -> IbanSpec(30, (0, 4),  None,         4),
@@ -87,7 +89,6 @@ final class BankAccountParser {
     "MR" -> IbanSpec(27, (0, 5),  None,         5),
     "MU" -> IbanSpec(30, (0, 4),  None,         4),
     "PS" -> IbanSpec(29, (0, 4),  None,         4),
-    "QA" -> IbanSpec(29, (0, 4),  None,         4),
     "RS" -> IbanSpec(22, (0, 3),  None,         3),
     "ST" -> IbanSpec(25, (0, 8),  None,         8),
     "SV" -> IbanSpec(28, (0, 4),  None,         4),
@@ -103,7 +104,7 @@ final class BankAccountParser {
   private val IfscRegex       = """^([A-Z]{4})0([A-Z0-9]{6})$""".r
   private val UkSortAccRegex  = """^(?:SORT\s*CODE\s*[:\-]?\s*)?(\d{2})[\-\s]?(\d{2})[\-\s]?(\d{2})[\s,/\-]+(?:ACC(?:OUNT)?\s*[:\-]?\s*)?(\d{8})$""".r
   private val AuBsbRegex      = """^(?:BSB\s*[:\-]?\s*)?(\d{3})[\-\s]?(\d{3})(?:[\s,/\-]+(?:ACC(?:OUNT)?\s*[:\-]?\s*)?(\d{6,10}))?$""".r
-  private val UsAbaRegex      = """^(?:ABA|RTN|ROUTING)?\s*[:\-]?\s*(\d{9})(?:[\s,/\-]+(?:ACC(?:OUNT)?\s*[:\-]?\s*)?(\d{6,17}))?$""".r
+  private val UsAbaRegex      = """^(?:US\s+)?(?:ABA|RTN|ROUTING)?\s*[:\-]?\s*(\d{9})(?:[\s,/\-]+(?:ACC(?:OUNT)?\s*[:\-]?\s*)?(\d{6,17}))?$""".r
   private val CnapsRegex      = """^(?:CNAPS|联行号)?\s*[:\-]?\s*(\d{12})(?:[\s,/\-]+(?:ACC(?:OUNT)?|账号)?\s*[:\-]?\s*(\d{12,19}))?$""".r
   private val JpBankRegex     = """^(?:JP|BANK)?\s*[:\-]?\s*(\d{4})[\-\s](\d{3})(?:[\-\s](\d{7}))?$""".r
 
@@ -113,28 +114,33 @@ final class BankAccountParser {
   private val HkBankRegex2 = """^(?:HSBC|Standard\s+Chartered)\s+(\d{3})[-](\d{9})$""".r
   private val HkBankRegex3 = """^(?:HSBC|Standard\s+Chartered)\s+(\d{3})\s+(\d{3})\s+(\d{6})\s+(\d{3})$""".r
   private val HkBankRegex4 = """^(?:HSBC|Standard\s+Chartered)\s+(\d{3})\s+(\d{12})$""".r
+  // General HK hyphenated forms (§9: 3-digit bank code + 9-12 digit combined branch/account)
+  private val HkSegmentedRegex = """^(?:HK\s+)?(?:[A-Z]+(?:\s+[A-Z]+)*\s+)?(\d{3})[-](\d{3})[-](\d{6})[-](\d{3})$""".r
+  private val HkCombinedRegex  = """^(?:HK\s+)?(?:[A-Z]+(?:\s+[A-Z]+)*\s+)?(\d{3})[-](\d{9,12})$""".r
 
   // MO: BNU 001-123456-7
   private val MoBankRegex = """^BNU\s+(\d{3})[-](\d{6})[-](\d)$""".r
 
   // TW: 004 1234 5678901 (bank code 3 digits, branch 4 digits, account 7 digits)
   private val TwBankRegex = """^(\d{3})\s+(\d{4})\s+(\d{7,10})$""".r
-  private val TwBankRegex2 = """^(\d{3})\s+(\d{4})\s+(\d{7,10})$""".r
 
-  // SG: DBS 7171 1234567, OCBC 7339 9876543210 (bank/branch 4 digits, account 7-10 digits)
-  private val SgBankRegex = """^(?:DBS|OCBC|UOB)\s+(\d{4})\s+(\d{7,10})$""".r
-  private val SgBankRegex2 = """^(?:DBS|OCBC|UOB)\s+(\d{4})\s+(\d{7,10})$""".r
+  // SG: DBS 7171 1234567, OCBC 7339 9876543210 (4-digit bank code + 7-10 digit account)
+  private val SgBankRegex = """^(?:SG\s+)?(?:DBS|OCBC|UOB)\s+(\d{4})\s+(\d{7,10})$""".r
 
   // CA: 00012-003 1234567 (transit 5 digits, institution 3 digits, account 7-12 digits)
-  private val CaBankRegex = """^(\d{5})[-](\d{3})\s+(\d{7,12})$""".r
+  private val CaBankRegex = """^(?:CA\s+)?(?:TRANSIT\s*[:\-]?\s*)?(\d{5})[-](\d{3})\s+(\d{7,12})$""".r
+
+  // NZ: BB-bbbb-AAAAAAA-SS/SSS (2-digit bank, 4-digit branch, 7-digit account, 2/3-digit suffix)
+  private val NzBankRegex = """^(?:NZ\s+)?(\d{2})[-](\d{4})[-](\d{7})[-](\d{2,3})$""".r
+
+  // MX CLABE: 18 digits (3 bank, 3 plaza, 11 account, 1 check digit)
+  private val MxClabeRegex = """^(?:MX\s+)?(?:CLABE\s*[:\-]?\s*)?(\d{18})$""".r
 
   // BR: 001 1234 5678901 2 (bank 3 digits, branch 4 digits, account 8-13 digits, check digit)
   private val BrBankRegex = """^(\d{3})\s+(\d{4})\s+(\d{8,13})\s+(\d)$""".r
-  private val BrBankRegex2 = """^(\d{3})\s+(\d{4})\s+(\d{8,13})\s+(\d)$""".r
 
   // AR CBU: 22 digits (bank 3, branch 4, account 13, check 2) - simplified
   private val ArCbuRegex = """^(\d{3})(\d{4})(\d{13})(\d{2})$""".r
-  private val ArCbuRegex2 = """^(\d{3})(\d{4})(\d{13})(\d{2})$""".r
 
   // ZA: 62345678901 (bank 2 digits, account 9 digits)
   private val ZaBankRegex = """^(\d{2})(\d{9,11})$""".r
@@ -144,43 +150,15 @@ final class BankAccountParser {
 
   // ID: BRINIDJA 1234567890 (SWIFT/BIC + account)
   private val IdBankRegex = """^([A-Z]{6}[A-Z0-9]{2}(?:[A-Z0-9]{3})?)\s+(\d{8,15})$""".r
-  private val IdBankRegex2 = """^([A-Z]{6}[A-Z0-9]{2}(?:[A-Z0-9]{3})?)\s+(\d{8,15})$""".r
 
   // NG NUBAN: 10 digits (bank 3, account 7)
   private val NgNubanRegex = """^(\d{3})(\d{7})$""".r
 
   // KE: 0200000123456 (bank 2, branch 4, account 6)
   private val KeBankRegex = """^(\d{2})(\d{4})(\d{6,10})$""".r
-  private val KeBankRegex2 = """^(\d{2})(\d{4})(\d{6,10})$""".r
 
   // KR: 088-01-1234567 (bank 3, branch 2, account 7)
   private val KrBankRegex = """^(\d{3})[-](\d{2})[-](\d{7})$""".r
-  // Local bank account format regexes
-  // HK: HSBC 004-123-456789-001, Standard Chartered 036-876543210
-
-  // MO: BNU 001-123456-7
-
-  // TW: 004 1234 5678901 (bank code 3 digits, branch 4 digits, account 7 digits)
-
-  // SG: DBS 7171 1234567, OCBC 7339 9876543210 (bank/branch 4 digits, account 7-10 digits)
-
-  // CA: 00012-003 1234567 (transit 5 digits, institution 3 digits, account 7-12 digits)
-
-  // BR: 001 1234 5678901 2 (bank 3 digits, branch 4 digits, account 8-13 digits, check digit)
-
-  // AR CBU: 22 digits (bank 3, branch 4, account 13, check 2) - simplified
-
-  // ZA: 62345678901 (bank 2 digits, account 9 digits)
-
-  // MY: MBBEMYKL 123456789012 (SWIFT/BIC + account)
-
-  // ID: BRINIDJA 1234567890 (SWIFT/BIC + account)
-
-  // NG NUBAN: 10 digits (bank 3, account 7)
-
-  // KE: 0200000123456 (bank 2, branch 4, account 6)
-
-  // KR: 088-01-1234567 (bank 3, branch 2, account 7)
 
   def parse(cleaned: CleanedInput, countryHint: Option[String] = None): ParseResult[ParsedBankAccount] = {
     val raw     = cleaned.cleanedText.trim
@@ -337,6 +315,32 @@ final class BankAccountParser {
             )
             (parsed, 0.90, Nil)
 
+          case HkSegmentedRegex(bank, branch, account, check) if ccHint.contains("HK") || upper.startsWith("HK ") =>
+            val parsed = ParsedBankAccount(
+              format = "HK_LOCAL",
+              country = Some("HK"),
+              normalizedCompact = s"$bank$branch$account$check",
+              bankCode = Some(bank),
+              branchCode = Some(branch),
+              accountNumber = Some(account + check),
+              checkDigits = Some(check),
+              checksumValid = None
+            )
+            (parsed, 0.90, Nil)
+
+          case HkCombinedRegex(bank, account) if ccHint.contains("HK") || upper.startsWith("HK ") =>
+            val parsed = ParsedBankAccount(
+              format = "HK_LOCAL",
+              country = Some("HK"),
+              normalizedCompact = s"$bank$account",
+              bankCode = Some(bank),
+              branchCode = None,
+              accountNumber = Some(account),
+              checkDigits = None,
+              checksumValid = None
+            )
+            (parsed, 0.90, Nil)
+
           case MoBankRegex(bank, branch, check) if ccHint.contains("MO") || upper.contains("BNU") =>
             val parsed = ParsedBankAccount(
               format = "MO_LOCAL",
@@ -363,46 +367,21 @@ final class BankAccountParser {
             )
             (parsed, 0.90, Nil)
 
-          case TwBankRegex2(bank, branch, account) if ccHint.contains("TW") =>
+          case SgBankRegex(bank, account) if ccHint.contains("SG") || upper.contains("DBS") || upper.contains("OCBC") || upper.contains("UOB") =>
+            val branch = if (upper.contains("DBS") && account.length >= 3) Some(account.take(3)) else None
             val parsed = ParsedBankAccount(
-              format = "TW_LOCAL",
-              country = Some("TW"),
-              normalizedCompact = s"$bank$branch$account",
+              format = "SG_LOCAL",
+              country = Some("SG"),
+              normalizedCompact = s"$bank$account",
               bankCode = Some(bank),
-              branchCode = Some(branch),
+              branchCode = branch,
               accountNumber = Some(account),
               checkDigits = None,
               checksumValid = None
             )
             (parsed, 0.90, Nil)
 
-          case SgBankRegex(branch, account) if ccHint.contains("SG") || upper.contains("DBS") || upper.contains("OCBC") || upper.contains("UOB") =>
-            val parsed = ParsedBankAccount(
-              format = "SG_LOCAL",
-              country = Some("SG"),
-              normalizedCompact = s"$branch$account",
-              bankCode = Some(branch.take(2)),
-              branchCode = Some(branch),
-              accountNumber = Some(account),
-              checkDigits = None,
-              checksumValid = None
-            )
-            (parsed, 0.90, Nil)
-
-          case SgBankRegex2(branch, account) if ccHint.contains("SG") || upper.contains("DBS") || upper.contains("OCBC") || upper.contains("UOB") =>
-            val parsed = ParsedBankAccount(
-              format = "SG_LOCAL",
-              country = Some("SG"),
-              normalizedCompact = s"$branch$account",
-              bankCode = Some(branch.take(2)),
-              branchCode = Some(branch),
-              accountNumber = Some(account),
-              checkDigits = None,
-              checksumValid = None
-            )
-            (parsed, 0.90, Nil)
-
-          case CaBankRegex(transit, institution, account) if ccHint.contains("CA") =>
+          case CaBankRegex(transit, institution, account) if ccHint.contains("CA") || upper.startsWith("CA ") =>
             val parsed = ParsedBankAccount(
               format = "CA_LOCAL",
               country = Some("CA"),
@@ -414,6 +393,34 @@ final class BankAccountParser {
               checksumValid = None
             )
             (parsed, 0.90, Nil)
+
+          case NzBankRegex(bank, branch, account, suffix) if ccHint.contains("NZ") || upper.startsWith("NZ ") =>
+            val parsed = ParsedBankAccount(
+              format = "NZ_LOCAL",
+              country = Some("NZ"),
+              normalizedCompact = s"$bank$branch$account$suffix",
+              bankCode = Some(bank),
+              branchCode = Some(branch),
+              accountNumber = Some(account + suffix),
+              checkDigits = None,
+              checksumValid = None
+            )
+            (parsed, 0.90, Nil)
+
+          case MxClabeRegex(clabe) if ccHint.contains("MX") || upper.contains("CLABE") =>
+            val valid = validateClabeChecksum(clabe)
+            val parsed = ParsedBankAccount(
+              format = "MX_CLABE",
+              country = Some("MX"),
+              normalizedCompact = clabe,
+              bankCode = Some(clabe.substring(0, 3)),
+              branchCode = Some(clabe.substring(3, 6)),
+              accountNumber = Some(clabe.substring(6, 17)),
+              checkDigits = Some(clabe.substring(17, 18)),
+              checksumValid = Some(valid)
+            )
+            val warns = if (valid) Nil else List(s"Mexico CLABE '$clabe' failed 3-7-1 mod-10 check digit validation")
+            (parsed, if (valid) 0.96 else 0.30, warns)
 
           case BrBankRegex(bank, branch, account, check) if ccHint.contains("BR") =>
             val parsed = ParsedBankAccount(
@@ -428,33 +435,7 @@ final class BankAccountParser {
             )
             (parsed, 0.90, Nil)
 
-          case BrBankRegex2(bank, branch, account, check) if ccHint.contains("BR") =>
-            val parsed = ParsedBankAccount(
-              format = "BR_LOCAL",
-              country = Some("BR"),
-              normalizedCompact = s"$bank$branch$account$check",
-              bankCode = Some(bank),
-              branchCode = Some(branch),
-              accountNumber = Some(account + check),
-              checkDigits = Some(check),
-              checksumValid = None
-            )
-            (parsed, 0.90, Nil)
-
           case ArCbuRegex(bank, branch, account, check) if ccHint.contains("AR") =>
-            val parsed = ParsedBankAccount(
-              format = "AR_CBU",
-              country = Some("AR"),
-              normalizedCompact = s"$bank$branch$account$check",
-              bankCode = Some(bank),
-              branchCode = Some(branch),
-              accountNumber = Some(account + check),
-              checkDigits = Some(check),
-              checksumValid = None
-            )
-            (parsed, 0.90, Nil)
-
-          case ArCbuRegex2(bank, branch, account, check) if ccHint.contains("AR") =>
             val parsed = ParsedBankAccount(
               format = "AR_CBU",
               country = Some("AR"),
@@ -506,19 +487,6 @@ final class BankAccountParser {
             )
             (parsed, 0.90, Nil)
 
-          case IdBankRegex2(swift, account) if ccHint.contains("ID") =>
-            val parsed = ParsedBankAccount(
-              format = "ID_SWIFT_ACCOUNT",
-              country = Some("ID"),
-              normalizedCompact = s"$swift$account",
-              bankCode = Some(swift),
-              branchCode = None,
-              accountNumber = Some(account),
-              checkDigits = None,
-              checksumValid = None
-            )
-            (parsed, 0.90, Nil)
-
           case NgNubanRegex(bank, account) if ccHint.contains("NG") =>
             val parsed = ParsedBankAccount(
               format = "NG_NUBAN",
@@ -533,19 +501,6 @@ final class BankAccountParser {
             (parsed, 0.90, Nil)
 
           case KeBankRegex(bank, branch, account) if ccHint.contains("KE") =>
-            val parsed = ParsedBankAccount(
-              format = "KE_LOCAL",
-              country = Some("KE"),
-              normalizedCompact = s"$bank$branch$account",
-              bankCode = Some(bank),
-              branchCode = Some(branch),
-              accountNumber = Some(account),
-              checkDigits = None,
-              checksumValid = None
-            )
-            (parsed, 0.90, Nil)
-
-          case KeBankRegex2(bank, branch, account) if ccHint.contains("KE") =>
             val parsed = ParsedBankAccount(
               format = "KE_LOCAL",
               country = Some("KE"),
@@ -647,6 +602,20 @@ case _ =>
     val d = aba.map(_.asDigit)
     val sum = 3 * (d(0) + d(3) + d(6)) + 7 * (d(1) + d(4) + d(7)) + (d(2) + d(5) + d(8))
     sum % 10 == 0
+  }
+
+  /** Mexico CLABE 18-digit check digit (§10: repeating weights 3,7,1 reduced mod 10). */
+  def validateClabeChecksum(clabe: String): Boolean = {
+    if (clabe.length != 18 || !clabe.forall(_.isDigit)) return false
+    val weights = Array(3, 7, 1)
+    var sum = 0
+    var i = 0
+    while (i < 17) {
+      sum += (clabe.charAt(i).asDigit * weights(i % 3)) % 10
+      i += 1
+    }
+    val expected = (10 - (sum % 10)) % 10
+    expected == clabe.charAt(17).asDigit
   }
 
   private def parseSwiftBic(compact: String): (ParsedBankAccount, Double, List[String]) = {
