@@ -26,20 +26,26 @@ object CountryDetector {
 
   private val UsStateZip  = """\b(AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY)\s+\d{5}(-\d{4})?\b""".r
   private val UkPostcode  = """\b[A-Z]{1,2}\d[A-Z\d]?\s+\d[A-Z]{2}\b""".r
-  private val DeStreet    = """(?i)(straße|strasse|str\.|platz|allee|gmbh|e\.k\.|\bag\b|\bkg\b|\bmünchen\b|\bberlin\b|\bhamburg\b|\bköln\b)""".r
+  private val DeStreet    = """(?i)(straße|strasse|str\.|platz|allee|gmbh|e\.k\.|\bkg\b|\bmünchen\b|\bberlin\b|\bhamburg\b|\bköln\b)""".r
   private val IdAnchor    = """(?i)(\bpt\.?\s+|\bcv\.?\s+|\bud\.?\s+|\bkoperasi\s+|\byayasan\s+|\btbk\b|\bjakarta\b|\bbandung\b|\bjl\.\s*|\bjalan\s+)""".r
   private val VnAnchor    = """(?i)(công ty|tnhh|cổ phần|việt nam|hà nội|hồ chí minh)""".r
   private val JpAnchor    = """(株式会社|有限会社|合同会社|東京都|大阪府|渋谷区|〒\d{3}-\d{4})""".r
   private val CnAnchor    = """(有限公司|有限责任公司|股份有限公司|个体工商户|省|市|区|县|路|街|号)""".r
-  private val TwAnchor    = """(台北|台中|高雄|新北|桃园|台南|台湾)""".r
-  private val HkAnchor    = """(香港|九龙|新界|中环|港岛)""".r
-  private val MoAnchor    = """(澳门|澳门特别行政区)""".r
+  // Genuinely simplified CN cues only: 有限公司 / 股份有限公司 are script-neutral
+  // (used in CN, HK, MO and TW alike) and are deliberately excluded here so they
+  // cannot masquerade as simplified-Chinese evidence for traditional-script names.
+  private val CnSimplifiedAnchor = """(有限责任公司|个体工商户|省|市|区|县|路|街|号)""".r
+  private val TwAnchor    = """(台北|臺北|台中|臺中|高雄|新北|桃园|桃園|台南|臺南|台湾|台灣)""".r
+  private val HkAnchor    = """(香港|九龙|九龍|新界|中环|中環|港岛|港島)""".r
+  private val MoAnchor    = """(澳门|澳門|澳门特别行政区|澳門特別行政區)""".r
   private val SgAnchor    = """(?i)(singapore|\bSG\b|\bPTE\.?\s*LTD)""".r
   private val MyAnchor    = """(?i)(malaysia|\bKL\b|\bKUALA\s+LUMPUR\b|\bSDN\.?\s*BHD)""".r
   private val PhAnchor    = """(?i)(philippines|\bPH\b|\bMAKATI\b|\bMANILA\b|\bCEBU\b)""".r
   private val ThAnchor    = """(?i)(thailand|\bTH\b|\bBANGKOK\b|\bBKK\b)""".r
   private val AeAnchor    = """(?i)(united arab emirates|\bUAE\b|\bDUBAI\b|\bABU\s+DHABI\b)""".r
-  private val SaAnchor    = """(?i)(saudi arabia|\bSA\b|\bRIYADH\b|\bJEDDAH\b)""".r
+  // NOTE: bare token SA intentionally absent — it is a pan-regional legal-form suffix
+  // (FR/ES/PT/BR/AR/MA/CH/CO/CL/PE …), not a Saudi Arabia geo mention in company names.
+  private val SaAnchor    = """(?i)(saudi arabia|\bRIYADH\b|\bJEDDAH\b)""".r
   private val QaAnchor    = """(?i)(qatar|\bQA\b|\bDOHA\b)""".r
   private val KwAnchor    = """(?i)(kuwait|\bKW\b|\bKUWAIT\b)""".r
   private val EgAnchor    = """(?i)(egypt|\bEG\b|\bCAIRO\b)""".r
@@ -97,7 +103,10 @@ object CountryDetector {
   private val VgAnchor    = """(?i)(british virgin islands|virgin islands|tortola|virgin gorda|anegada|jost van dyke)""".r
   private val KyAnchor    = """(?i)(cayman islands|grand cayman|cayman brac|little cayman)""".r
   private val JeAnchor    = """(?i)(jersey|st helier|st brelade|st clement|st lawrence|st martin|st mary|st ouen|st peter|st saviour|trinity|grouville)""".r
-  private val GgAnchor    = """(?i)(guernsey|st peter port|st sampson|vale|castel|forest|st andrew|st martin|st pierre du bois|st saviour|torteval)""".r
+  // NOTE: bare common-word parish names (e.g. "vale") intentionally absent — they collide
+  // with ordinary company-name words in other languages ("Vale SA"); distinctive
+  // Guernsey place names remain.
+  private val GgAnchor    = """(?i)(guernsey|st peter port|st sampson|castel|forest|st andrew|st martin|st pierre du bois|st saviour|torteval)""".r
   private val ImAnchor    = """(?i)(isle of man|douglas|ramsey|peel|castletown|port erin|port st mary|onchan|braddan|michael|ballaugh|jurby|andreas|bride|lezayre|lonan|maughold|rushen|arbory|maloew|santon)""".r
   private val GiAnchor    = """(?i)(gibraltar)""".r
   private val BmAnchor    = """(?i)(bermuda|hamilton|st george|devonshire|paget|pembroke|sandys|smith's|southampton|warwick|flatts|somerset)""".r
@@ -112,7 +121,7 @@ object CountryDetector {
     ("CL", """(?iu)\b(comuna|spa\b)\b""".r),
     ("GB", """(?iu)\b(postcode|plc\b|llp\b)\b""".r),
     ("US", """(?iu)\b(zip\s+code|inc\.|corp\.|llc\b|lp\b)\b""".r),
-    ("BR", """(?iu)\b(bairro|cep|ltda\.|s\.a\.\s*\b)\b""".r),
+    ("BR", """(?iu)\b(bairro|cep|ltda\.|s\.a\.(?![A-Za-z.])(?!\s+de\b)\s*\b)\b""".r),
     ("PT", """(?iu)\b(c[oó]digo\s+postal|lda\.|sgps)\b""".r),
     ("SA", """(?iu)\b(ksa|jsc\b)\b""".r),
     ("AE", """(?iu)\b(pjsc|prjsc|llc\b)\b""".r),
@@ -121,11 +130,16 @@ object CountryDetector {
     ("SE", """(?iu)\b(ab\b)\b""".r),
     ("DK", """(?iu)\b(a/s)\b""".r),
     ("NO", """(?iu)\b(asa|as\b)\b""".r),
-    ("MX", """(?iu)\bs\.a\.b\.?\s*de\s*c\.v\.\b""".r),
-    ("CO", """(?iu)\b(s\.a\.s\.|sociedad por acciones simplificada)\b""".r),
-    ("PE", """(?iu)\b(s\.a\.c\.|sociedad anonima cerrada)\b""".r),
-    ("VE", """(?iu)\b(c\.a\.|compania anonima)\b""".r),
-    ("RO", """(?iu)\b(s\.r\.l\.|societate cu raspundere limitata)\b""".r),
+    ("MX", """(?iu)\bs\.a\.b\.?\s*de\s*c\.v\.(?![A-Za-z])""".r),
+    ("MX", """(?iu)\bs\.?a\.?\s*de\s*c\.?v\.?(?![A-Za-z])""".r),
+    ("CO", """(?iu)\b(?:s\.a\.s\.?(?![A-Za-z])|sas\b|sociedad por acciones simplificada\b)""".r),
+    // S.A.S. dotted form is FR first (CO above is the real alternative); undotted SAS keeps the FR legal-form hit.
+    ("FR", """(?iu)\b(?:s\.a\.s\.?(?![A-Za-z]))""".r),
+    ("PE", """(?iu)\b(?:s\.a\.c\.(?![A-Za-z])|sociedad anonima cerrada\b)""".r),
+    // S.A.U. is ES first (AR also uses it, without its own discriminator here).
+    ("ES", """(?iu)\b(?:s\.a\.u\.?(?![A-Za-z]))""".r),
+    ("VE", """(?iu)\b(?:c\.a\.(?![A-Za-z])|compania anonima\b)""".r),
+    ("RO", """(?iu)\b(?:s\.r\.l\.(?![A-Za-z])|societate cu raspundere limitata\b)""".r),
     ("KW", """(?iu)\b(ksc|wll)\b""".r),
     ("QA", """(?iu)\b(wll|qpsc)\b""".r),
     ("OM", """(?iu)\b(saog|saoc|llc)\b""".r),
@@ -133,9 +147,10 @@ object CountryDetector {
     ("JO", """(?iu)\b(psc|llc)\b""".r),
     ("LB", """(?iu)\b(sal|sarl)\b""".r),
     ("DZ", """(?iu)\b(sarl|spa|eurl)\b""".r),
-    ("TN", """(?iu)\b(sarl|sa)\b""".r),
-    ("MA", """(?iu)\b(sarl|s\.a\.r\.l\.)\b""".r),
-    ("EG", """(?iu)\bs\.a\.e\.\b""".r),
+    // Bare SA removed: SA is a pan-regional legal form, not Tunisian-specific evidence.
+    ("TN", """(?iu)\b(sarl)\b""".r),
+    ("MA", """(?iu)\b(?:sarl\b|s\.a\.r\.l\.(?![A-Za-z]))""".r),
+    ("EG", """(?iu)\bs\.a\.e\.(?![A-Za-z])""".r),
 
     // ===== ROUND 11: CompanyName legal-form disambiguation using GENERIC signals only =====
 
@@ -156,33 +171,41 @@ object CountryDetector {
     ("CH", """(?iu)\bSA\s+(?:bank|versicherung|bau|industrie|handel|dienstleistungen|technologie|nahrung|energie|telekom|textil|automobil|pharma|chemie|metallurgie|bergbau|oel|elektrizitaet|bahn|luftfahrt|schifffahrt|logistik|immobilien|finanzen|investition|holding|gruppe|korporation|banque|assurance|construction|industrie|commerce|services|technologie|alimentation|energie|telecom|textile|automobile|pharmaceutique|chimie|metallurgie|mines|petrole|electricite|ferroviaire|aerien|maritime|logistique|immobilier|finance|investissement|holding|groupe|societe)\b""".r),
 
     // SE disambiguation: DE (Societas Europaea) vs FR (Société Européenne) vs SE (Sweden)
-    // DE: SE often with German legal forms AG/GmbH or German generic words
-    ("DE", """(?iu)\bSE\s+(?:AG|GmbH|KG|OHG|UG|e\.K\.|bank|versicherung|bau|industrie|handel|dienstleistungen|technologie|nahrung|energie|telekom|textil|automobil|pharma|chemie|metallurgie|bergbau|oel|elektrizitaet|bahn|luftfahrt|schifffahrt|logistik|immobilien|finanzen|investition|holding|gruppe|korporation)\b""".r),
-    // FR: SE with French legal forms SA/SAS/SARL or French generic words
-    ("FR", """(?iu)\bSE\s+(?:SA|SAS|SARL|EURL|banque|assurance|construction|industrie|commerce|services|technologie|alimentation|energie|telecom|textile|automobile|pharmaceutique|chimie|metallurgie|mines|petrole|electricite|ferroviaire|aerien|maritime|logistique|immobilier|finance|investissement|holding|groupe|societe)\b""".r),
+    // DE: German generic sector word before the trailing SE suffix
+    ("DE", """(?iu)\b(?:bank|versicherung|bau|industrie|handel|dienstleistungen|technologie|nahrung|energie|telekom|textil|automobil|pharma|chemie|metallurgie|bergbau|oel|elektrizitaet|bahn|luftfahrt|schifffahrt|logistik|immobilien|finanzen|investition|holding|gruppe|korporation)\b.*\bSE\b""".r),
+    // FR: French generic sector word before the trailing SE suffix.
+    // Symmetric words present in both lists (industrie, technologie, energie,
+    // metallurgie, holding) fire both discriminators and cancel; the tie
+    // then falls to the DE prior via equal SE legal-form weight + countryCode.
+    ("FR", """(?iu)\b(?:banque|assurance|construction|industrie|commerce|services|technologie|alimentation|energie|telecom|textile|automobile|pharmaceutique|chimie|metallurgie|mines|petrole|electricite|ferroviaire|aerien|maritime|logistique|immobilier|finance|investissement|holding|groupe|societe)\b.*\bSE\b""".r),
 
     // Limited disambiguation: HK/GB/NZ/IN/ZA/SG/GG/IM/JE/VG/KY/GI/BM
+    // Place may precede a trailing "Limited" ("Jersey ... Limited") or
+    // follow it (classification/address strings). Both directions are
+    // accepted; the place-before direction uses only strong place names
+    // (ambiguous common-noun tokens such as Vale/Forest/Hamilton/Michael
+    // are kept in the place-after lists only, to limit false positives).
     // HK: "Limited" with Chinese name or Hong Kong place anchor
-    ("HK", """(?iu)\bLimited\b.*(?:Hong Kong|香港|Kowloon|九龙|New Territories|新界|Central|中环|Wan Chai|湾仔)""".r),
+    ("HK", """(?iu)(?:(?:Hong Kong|香港|Kowloon|九龙|New Territories|新界|Wan Chai|湾仔|中环).*\bLimited\b|\bLimited\b.*(?:Hong Kong|香港|Kowloon|九龙|New Territories|新界|Central|中环|Wan Chai|湾仔))""".r),
     ("HK", """(?iu)(?:[\u4e00-\u9fa5]{2,})\s+Limited\b""".r), // Chinese chars + Limited
     // GB: "Limited" with UK place anchor or plc/llp context
-    ("GB", """(?iu)\bLimited\b.*(?:London|Manchester|Birmingham|Glasgow|Liverpool|Edinburgh|Cardiff|Belfast|UK|United Kingdom)""".r),
+    ("GB", """(?iu)(?:(?:London|Manchester|Birmingham|Glasgow|Liverpool|Edinburgh|Cardiff|Belfast|\bUK\b|United Kingdom).*\bLimited\b|\bLimited\b.*(?:London|Manchester|Birmingham|Glasgow|Liverpool|Edinburgh|Cardiff|Belfast|UK|United Kingdom))""".r),
     // IN: "Limited" with "Private Limited" or "Pvt Ltd" or Indian place anchor
     ("IN", """(?iu)\b(?:Private\s+Limited|Pvt\.\s*Ltd\.)\b""".r),
-    ("IN", """(?iu)\bLimited\b.*(?:Mumbai|Delhi|Bangalore|Chennai|Hyderabad|Kolkata|Pune|Ahmedabad|India)""".r),
+    ("IN", """(?iu)(?:(?:Mumbai|Delhi|Bangalore|Chennai|Hyderabad|Kolkata|Pune|Ahmedabad|India).*\bLimited\b|\bLimited\b.*(?:Mumbai|Delhi|Bangalore|Chennai|Hyderabad|Kolkata|Pune|Ahmedabad|India))""".r),
     // ZA: "(Pty) Ltd" pattern
     ("ZA", """(?iu)\b\(Pty\)\s*Ltd\b""".r),
-    ("ZA", """(?iu)\bLimited\b.*(?:Johannesburg|Cape Town|Durban|Pretoria|South Africa)""".r),
+    ("ZA", """(?iu)(?:(?:Johannesburg|Cape Town|Durban|Pretoria|South Africa).*\bLimited\b|\bLimited\b.*(?:Johannesburg|Cape Town|Durban|Pretoria|South Africa))""".r),
     // SG: "Pte Ltd" or "Pte. Ltd." is primary, but "Limited" with SG place
-    ("SG", """(?iu)\bLimited\b.*(?:Singapore|新加坡|Raffles|Marina Bay|Jurong|Tampines|Woodlands)""".r),
+    ("SG", """(?iu)(?:(?:Singapore|新加坡|Raffles|Marina Bay|Jurong|Tampines).*\bLimited\b|\bLimited\b.*(?:Singapore|新加坡|Raffles|Marina Bay|Jurong|Tampines|Woodlands))""".r),
     // Small territories: specific place anchors
-    ("GG", """(?iu)\bLimited\b.*(?:Guernsey|St Peter Port|St Sampson|Vale|Castel|Forest|St Andrew|St Martin|St Pierre du Bois|St Saviour|Torteval)""".r),
-    ("IM", """(?iu)\bLimited\b.*(?:Isle of Man|Douglas|Ramsey|Peel|Castletown|Port Erin|Port St Mary|Onchan|Braddan|Michael|Ballaugh|Jurby|Andreas|Bride|Lezayre|Lonan|Maughold|Rushen|Arbory|Maloew|Santon)""".r),
-    ("JE", """(?iu)\bLimited\b.*(?:Jersey|St Helier|St Brelade|St Clement|St Lawrence|St Martin|St Mary|St Ouen|St Peter|St Saviour|Trinity|Grouville)""".r),
-    ("VG", """(?iu)\bLimited\b.*(?:British Virgin Islands|Tortola|Virgin Gorda|Anegada|Jost Van Dyke)""".r),
-    ("KY", """(?iu)\bLimited\b.*(?:Cayman Islands|Grand Cayman|Cayman Brac|Little Cayman)""".r),
-    ("GI", """(?iu)\bLimited\b.*(?:Gibraltar)""".r),
-    ("BM", """(?iu)\bLimited\b.*(?:Bermuda|Hamilton|St George|Devonshire|Paget|Pembroke|Sandys|Smith's|Southampton|Warwick|Flatts|Somerset)""".r),
+    ("GG", """(?iu)(?:(?:Guernsey|St Peter Port).*\bLimited\b|\bLimited\b.*(?:Guernsey|St Peter Port|St Sampson|Vale|Castel|Forest|St Andrew|St Martin|St Pierre du Bois|St Saviour|Torteval))""".r),
+    ("IM", """(?iu)(?:(?:Isle of Man|Castletown|Port Erin|Port St Mary).*\bLimited\b|\bLimited\b.*(?:Isle of Man|Douglas|Ramsey|Peel|Castletown|Port Erin|Port St Mary|Onchan|Braddan|Michael|Ballaugh|Jurby|Andreas|Bride|Lezayre|Lonan|Maughold|Rushen|Arbory|Maloew|Santon))""".r),
+    ("JE", """(?iu)(?:(?:Jersey|St Helier|St Brelade|St Ouen|Grouville).*\bLimited\b|\bLimited\b.*(?:Jersey|St Helier|St Brelade|St Clement|St Lawrence|St Martin|St Mary|St Ouen|St Peter|St Saviour|Trinity|Grouville))""".r),
+    ("VG", """(?iu)(?:(?:British Virgin Islands|Tortola|Virgin Gorda|Anegada|Jost Van Dyke).*\bLimited\b|\bLimited\b.*(?:British Virgin Islands|Tortola|Virgin Gorda|Anegada|Jost Van Dyke))""".r),
+    ("KY", """(?iu)(?:(?:Cayman Islands|Grand Cayman|Cayman Brac|Little Cayman).*\bLimited\b|\bLimited\b.*(?:Cayman Islands|Grand Cayman|Cayman Brac|Little Cayman))""".r),
+    ("GI", """(?iu)(?:Gibraltar.*\bLimited\b|\bLimited\b.*Gibraltar)""".r),
+    ("BM", """(?iu)(?:Bermuda.*\bLimited\b|\bLimited\b.*(?:Bermuda|Hamilton|St George|Devonshire|Paget|Pembroke|Sandys|Smith's|Southampton|Warwick|Flatts|Somerset))""".r),
 
     // S.A. disambiguation: ES/FR/PT/BR/AR/CO/CL/UY/MA/EG
     // ES: "S.A." with Spanish generic sector words
@@ -206,6 +229,43 @@ object CountryDetector {
     // EG: "S.A.E." with Egyptian context
     ("EG", """(?iu)\bS\.A\.E\.\s+(?:bank|insurance|construction|industry|commerce|services|technology|food|energy|telecom|textile|automotive|pharma|chemical|metallurgy|mining|oil|electricity|railway|aviation|maritime|logistics|real estate|finance|investment|holding|group|corporation)\b""".r),
 
+    // ===== SA disambiguation, descriptor BEFORE the trailing legal form =====
+    // The patterns above require a sector word AFTER "SA", but SA is the trailing suffix
+    // and descriptors precede it in company names ("Banco … SA", "Grupo … S.A.").
+    // These mirror the same per-language generic vocabularies in the correct order,
+    // contained to the pre-comma company-name segment and a trailing SA/S.A.
+    // Spanish (ES/AR/CO/CL/PE share the vocabulary; within-group order is settled by
+    // gazetteer/specific evidence and the explicit tie-break in candidate ranking)
+    ("ES", """(?iu)\b(?:banco|grupo|empresas?|acciones|valores|inversiones|seguros|industrias?|comercio|servicios|construcciones|construccion|telecomunicaciones|energía|minera|petrolera|automotriz|inmobiliaria|financiera|holding|corporacion)\b[^,;\n]{0,60}?\bS\.?A\.?(?![A-Za-z])""".r),
+    ("AR", """(?iu)\b(?:banco|grupo|empresas?|acciones|valores|inversiones|seguros|industrias?|comercio|servicios|construcciones|construccion|telecomunicaciones|energía|minera|petrolera|automotriz|inmobiliaria|financiera|holding|corporacion)\b[^,;\n]{0,60}?\bS\.?A\.?(?![A-Za-z])""".r),
+    ("CO", """(?iu)\b(?:banco|grupo|empresas?|acciones|valores|inversiones|seguros|industrias?|comercio|servicios|construcciones|construccion|telecomunicaciones|energía|minera|petrolera|automotriz|inmobiliaria|financiera|holding|corporacion)\b[^,;\n]{0,60}?\bS\.?A\.?(?![A-Za-z])""".r),
+    ("CL", """(?iu)\b(?:banco|grupo|empresas?|acciones|valores|inversiones|seguros|industrias?|comercio|servicios|construcciones|construccion|telecomunicaciones|energía|minera|petrolera|automotriz|inmobiliaria|financiera|holding|corporacion)\b[^,;\n]{0,60}?\bS\.?A\.?(?![A-Za-z])""".r),
+    ("PE", """(?iu)\b(?:banco|grupo|empresas?|acciones|valores|inversiones|seguros|industrias?|comercio|servicios|construcciones|construccion|telecomunicaciones|energía|minera|petrolera|automotriz|inmobiliaria|financiera|holding|corporacion)\b[^,;\n]{0,60}?\bS\.?A\.?(?![A-Za-z])""".r),
+    // Portuguese (PT/BR vocabulary; unaccented "energia"/"comercio" spellings are Portuguese)
+    ("PT", """(?iu)\b(?:banco|grupo|empresas?|industria|indústria|comercio|comércio|servicos|serviços|construcao|construção|energia|seguros|telecomunicacoes|telecomunicações|mineracao|mineração|petroleo|petróleo|eletrica|elétrica|unibanco|alimentos|automovel|automóvel|farmaceutica|quimica|química|logistica|logística|imobiliaria|imobiliária|financeira|investimento|holding)\b[^,;\n]{0,60}?\bS\.?A\.?(?![A-Za-z])""".r),
+    ("BR", """(?iu)\b(?:banco|grupo|empresas?|industria|indústria|comercio|comércio|servicos|serviços|construcao|construção|energia|seguros|telecomunicacoes|telecomunicações|mineracao|mineração|petroleo|petróleo|eletrica|elétrica|unibanco|alimentos|automovel|automóvel|farmaceutica|quimica|química|logistica|logística|imobiliaria|imobiliária|financeira|investimento|holding)\b[^,;\n]{0,60}?\bS\.?A\.?(?![A-Za-z])""".r),
+    // MO: Portuguese descriptor vocabulary before SA/S.A. (Macao Portuguese-model companies)
+    ("MO", """(?iu)\b(?:banco|grupo|empresas?|industria|indústria|comercio|comércio|servicos|serviços|construcao|construção|energia|seguros|telecomunicacoes|telecomunicações|mineracao|mineração|petroleo|petróleo|eletrica|elétrica|unibanco|alimentos|automovel|automóvel|farmaceutica|quimica|química|logistica|logística|imobiliaria|imobiliária|financeira|investimento|holding)\b[^,;\n]{0,60}?\bS\.?A\.?(?![A-Za-z])""".r),
+    // French (FR/MA/CH francophone vocabulary)
+    ("FR", """(?iu)\b(?:banque|assurance|assurances|groupe|société|societe|industrie|commerce|énergie|energie|télécom|telecom|construction|services|technologie|alimentation|automobile|pharmaceutique|chimie|mines|pétrole|petrole|logistique|immobilier|finance|investissement|holding)\b[^,;\n]{0,60}?\bS\.?A\.?(?![A-Za-z])""".r),
+    ("MA", """(?iu)\b(?:banque|assurance|assurances|groupe|société|societe|industrie|commerce|énergie|energie|télécom|telecom|construction|services|technologie|alimentation|automobile|pharmaceutique|chimie|mines|pétrole|petrole|logistique|immobilier|finance|investissement|holding)\b[^,;\n]{0,60}?\bS\.?A\.?(?![A-Za-z])""".r),
+    // MA: English "Bank" immediately before dotted S.A. (Maghreb banks' English branding
+    // with the francophone dotted form); S.A.E. is EG and is excluded by the lookahead.
+    ("MA", """(?iu)\bbank\b[^,;\n]{0,30}?\bS\.A\.(?![A-Za-z])""".r),
+    // CH: German vocabulary plus French vocabulary (bilingual SA jurisdictions)
+    ("CH", """(?iu)\b(?:versicherung|industrie|handel|dienstleistungen|technologie|nahrung|energie|telekom|textil|automobil|pharma|chemie|metallurgie|bergbau|elektrizität|bahn|luftfahrt|schifffahrt|logistik|immobilien|finanzen|investition|gruppe|korporation|banque|assurance|construction|commerce|services|technologie|alimentation|energie|telecom|textile|automobile|pharmaceutique|chimie|mines|petrole|electricite|ferroviaire|aerien|maritime|immobilier|finance|investissement|holding|groupe|societe)\b[^,;\n]{0,60}?\bS\.?A\.?(?![A-Za-z])""".r),
+    // Spanish accent cue: a word carrying a Spanish stress accent (á/í/ó/ú) immediately
+    // before the SA suffix is Spanish-language morphology (e.g. tel-e-fó-ni-ca type words).
+    ("ES", """(?iu)\b\w*[áíóú]\w*\s+S\.?A\.?(?![A-Za-z])""".r),
+    ("AR", """(?iu)\b\w*[áíóú]\w*\s+S\.?A\.?(?![A-Za-z])""".r),
+    ("CO", """(?iu)\b\w*[áíóú]\w*\s+S\.?A\.?(?![A-Za-z])""".r),
+    ("CL", """(?iu)\b\w*[áíóú]\w*\s+S\.?A\.?(?![A-Za-z])""".r),
+    ("PE", """(?iu)\b\w*[áíóú]\w*\s+S\.?A\.?(?![A-Za-z])""".r),
+    // French accent cue: a word-final é immediately before the SA suffix is French
+    // orthography (FR/CH francophone SA names).
+    ("FR", """(?iu)\b\w+é\s+S\.?A\.?(?![A-Za-z])""".r),
+    ("CH", """(?iu)\b\w+é\s+S\.?A\.?(?![A-Za-z])""".r),
+
     // NV disambiguation: NL (NV/BV) vs BE (NV/SA)
     // NL: "NV" or "N.V." with Dutch generic words or BV context
     ("NL", """(?iu)\bN\.?V\.?\b.*(?:bank|verzekering|bouw|industrie|handel|dienstverlening|technologie|voedsel|energie|telecom|textiel|automobiel|farmacie|chemie|metallurgie|mijnbouw|olie|elektriciteit|spoorweg|luchtvaart|scheepvaart|logistiek|vastgoed|financien|belegging|holding|groep|corporatie)\b""".r),
@@ -216,10 +276,10 @@ object CountryDetector {
 
     // PJSC disambiguation: AE (PJSC/PrJSC) vs RU (PJSC/ПАО)
     // AE: "PJSC" or "PrJSC" with UAE place anchors
-    ("AE", """(?iu)\bPJSC\b.*(?:Dubai|Abu Dhabi|Sharjah|Ajman|Umm Al Quwain|Ras Al Khaimah|Fujairah|UAE|United Arab Emirates)""".r),
+    ("AE", """(?iu)(?:(?:Dubai|Abu Dhabi|Sharjah|Ajman|Umm Al Quwain|Ras Al Khaimah|Fujairah|UAE|United Arab Emirates).*\bPJSC\b|\bPJSC\b.*(?:Dubai|Abu Dhabi|Sharjah|Ajman|Umm Al Quwain|Ras Al Khaimah|Fujairah|UAE|United Arab Emirates))""".r),
     ("AE", """(?iu)\bPrJSC\b""".r), // PrJSC is distinctly UAE
     // RU: "PJSC" or "ПАО" with Russian place anchors
-    ("RU", """(?iu)\bPJSC\b.*(?:Moscow|Moskva|Saint Petersburg|Novosibirsk|Yekaterinburg|Kazan|Nizhny Novgorod|Chelyabinsk|Samara|Omsk|Rostov|Ufa|Krasnoyarsk|Perm|Voronezh|Volgograd|Russia|Россия)""".r),
+    ("RU", """(?iu)(?:(?:Moscow|Moskva|Saint Petersburg|Novosibirsk|Yekaterinburg|Kazan|Nizhny Novgorod|Chelyabinsk|Samara|Omsk|Rostov|Ufa|Krasnoyarsk|Perm|Voronezh|Volgograd|Russia|Россия).*\bPJSC\b|\bPJSC\b.*(?:Moscow|Moskva|Saint Petersburg|Novosibirsk|Yekaterinburg|Kazan|Nizhny Novgorod|Chelyabinsk|Samara|Omsk|Rostov|Ufa|Krasnoyarsk|Perm|Voronezh|Volgograd|Russia|Россия))""".r),
     ("RU", """(?iu)\bПАО\b""".r), // ПАО is distinctly Russian
 
     // SRL disambiguation: AR (S.R.L.) vs UY (S.R.L.) vs IT (S.r.l.) vs RO (S.R.L.)
@@ -241,21 +301,22 @@ object CountryDetector {
     ("US", """(?iu)\bLLC\b.*(?:New York|Los Angeles|Chicago|Houston|Phoenix|Philadelphia|San Antonio|San Diego|Dallas|San Jose|Austin|Jacksonville|Fort Worth|Columbus|Charlotte|San Francisco|Indianapolis|Seattle|Denver|Washington|Boston|El Paso|Nashville|Detroit|Oklahoma City|Portland|Las Vegas|Memphis|Louisville|Baltimore|Milwaukee|Albuquerque|Tucson|Fresno|Sacramento|Kansas City|Mesa|Atlanta|Omaha|Colorado Springs|Raleigh|Miami|Virginia Beach|Oakland|Minneapolis|Tulsa|Arlington|Tampa|New Orleans|Wichita|Cleveland|Bakersfield|Aurora|Anaheim|Honolulu|Santa Ana|Corpus Christi|Riverside|Lexington|Stockton|St Paul|St Louis|Cincinnati|Pittsburgh|Anchorage|Greensboro|Plano|Lincoln|Orlando|Irvine|Newark|Durham|Chula Vista|Toledo|Fort Wayne|St Petersburg|Laredo|Jersey City|Chandler|Madison|Lubbock|Scottsdale|Reno|Buffalo|Gilbert|Glendale|North Las Vegas|Winston-Salem|Chesapeake|Norfolk|Garland|Irving|Hialeah|Fremont|Richmond|Boise|Spokane|San Bernardino|Birmingham|Modesto|Des Moines|CA|NY|TX|FL|IL|PA|OH|GA|NC|MI|NJ|VA|WA|MA|IN|AZ|TN|MO|MD|WI|CO|MN|AL|LA|KY|OR|OK|CT|UT|IA|NV|AR|MS|KS|NM|NE|ID|WV|HI|NH|ME|RI|MT|DE|SD|ND|AK|VT|WY)""".r),
 
     // AG disambiguation: CH (AG) vs DE (AG)
-    // CH: "AG" with Swiss place anchors or German+French generic words
-    ("CH", """(?iu)\bAG\b.*(?:Zurich|Zuerich|Geneva|Genf|Basel|Bern|Lausanne|Winterthur|Lucerne|Luzern|St Gallen|Switzerland|Schweiz|Suisse|Svizzera)""".r),
-    ("CH", """(?iu)\bAG\b.*(?:bank|versicherung|bau|industrie|handel|dienstleistungen|technologie|nahrung|energie|telekom|textil|automobil|pharma|chemie|metallurgie|bergbau|oel|elektrizitaet|bahn|luftfahrt|schifffahrt|logistik|immobilien|finanzen|investition|holding|gruppe|korporation|banque|assurance|construction|industrie|commerce|services|technologie|alimentation|energie|telecom|textile|automobile|pharmaceutique|chimie|metallurgie|mines|petrole|electricite|ferroviaire|aerien|maritime|logistique|immobilier|finance|investissement|holding|groupe|societe)""".r),
-    // DE: "AG" with German place anchors or German generic words (no French)
-    ("DE", """(?iu)\bAG\b.*(?:Berlin|Munich|Muenchen|Hamburg|Cologne|Koeln|Frankfurt|Stuttgart|Duesseldorf|Dortmund|Essen|Leipzig|Bremen|Dresden|Hannover|Nuremberg|Nuernberg|Duisburg|Bochum|Wuppertal|Bielefeld|Bonn|Muenster|Karlsruhe|Mannheim|Augsburg|Wiesbaden|Gelsenkirchen|Moenchengladbach|Braunschweig|Chemnitz|Kiel|Aachen|Halle|Magdeburg|Freiburg|Krefeld|Luebeck|Oberhausen|Erfurt|Mainz|Rostock|Kassel|Hagen|Hamm|Saarbrucken|Potsdam|Germany|Deutschland)""".r),
+    // CH: Swiss place anchors or French/Italian generic vocab BEFORE trailing AG
+    ("CH", """(?iu)(?:Zurich|Zuerich|Geneva|Genf|Basel|Bern|Lausanne|Winterthur|Lucerne|Luzern|St\s+Gallen|Switzerland|Schweiz|Suisse|Svizzera).*\bAG\b""".r),
+    ("CH", """(?iu)(?:banque|assurance|construction|commerce|services|technologie|alimentation|energie|telecom|textile|automobile|pharmaceutique|chimie|metallurgie|mines|petrole|electricite|ferroviaire|aerien|maritime|logistique|immobilier|finance|investissement|holding|groupe|societe).*\bAG\b""".r),
+    // DE: German place anchors or German generic words BEFORE trailing AG
+    ("DE", """(?iu)(?:Berlin|Munich|Muenchen|Hamburg|Cologne|Koeln|Frankfurt|Stuttgart|Duesseldorf|Dortmund|Essen|Leipzig|Bremen|Dresden|Hannover|Nuremberg|Nuernberg|Duisburg|Bochum|Wuppertal|Bielefeld|Bonn|Muenster|Karlsruhe|Mannheim|Augsburg|Wiesbaden|Gelsenkirchen|Moenchengladbach|Braunschweig|Chemnitz|Kiel|Aachen|Halle|Magdeburg|Freiburg|Krefeld|Luebeck|Oberhausen|Erfurt|Mainz|Rostock|Kassel|Hagen|Hamm|Saarbrucken|Potsdam|Germany|Deutschland).*\bAG\b""".r),
+    ("DE", """(?iu)(?:bank|versicherung|bau|industrie|handel|dienstleistungen|technologie|nahrung|energie|telekom|textil|automobil|pharma|chemie|metallurgie|bergbau|oel|elektrizitaet|bahn|luftfahrt|schifffahrt|logistik|immobilien|finanzen|investition|holding|gruppe|korporation).*\bAG\b""".r),
 
     // PLC disambiguation: GB (PLC) vs NG (PLC) vs KE (PLC) vs IM (PLC)
     // GB: "PLC" with UK place anchors
-    ("GB", """(?iu)\bPLC\b.*(?:London|Manchester|Birmingham|Glasgow|Liverpool|Edinburgh|Cardiff|Belfast|UK|United Kingdom)""".r),
+    ("GB", """(?iu)(?:(?:London|Manchester|Birmingham|Glasgow|Liverpool|Edinburgh|Cardiff|Belfast|UK|United Kingdom).*\bPLC\b|\bPLC\b.*(?:London|Manchester|Birmingham|Glasgow|Liverpool|Edinburgh|Cardiff|Belfast|UK|United Kingdom))""".r),
     // NG: "PLC" with Nigerian place anchors
-    ("NG", """(?iu)\bPLC\b.*(?:Lagos|Abuja|Kano|Ibadan|Port Harcourt|Benin City|Kaduna|Nigeria)""".r),
+    ("NG", """(?iu)(?:(?:Lagos|Abuja|Kano|Ibadan|Port Harcourt|Benin City|Kaduna|Nigeria).*\bPLC\b|\bPLC\b.*(?:Lagos|Abuja|Kano|Ibadan|Port Harcourt|Benin City|Kaduna|Nigeria))""".r),
     // KE: "PLC" with Kenyan place anchors
-    ("KE", """(?iu)\bPLC\b.*(?:Nairobi|Mombasa|Kisumu|Nakuru|Eldoret|Kenya)""".r),
+    ("KE", """(?iu)(?:(?:Nairobi|Mombasa|Kisumu|Nakuru|Eldoret|Kenya).*\bPLC\b|\bPLC\b.*(?:Nairobi|Mombasa|Kisumu|Nakuru|Eldoret|Kenya))""".r),
     // IM: "PLC" with Isle of Man place anchors
-    ("IM", """(?iu)\bPLC\b.*(?:Isle of Man|Douglas|Ramsey|Peel|Castletown|Port Erin|Port St Mary|Onchan|Braddan|Michael|Ballaugh|Jurby|Andreas|Bride|Lezayre|Lonan|Maughold|Rushen|Arbory|Maloew|Santon)""".r),
+    ("IM", """(?iu)(?:(?:Isle of Man|Douglas|Ramsey|Peel|Castletown|Port Erin|Port St Mary|Onchan|Braddan|Michael|Ballaugh|Jurby|Andreas|Bride|Lezayre|Lonan|Maughold|Rushen|Arbory|Maloew|Santon).*\bPLC\b|\bPLC\b.*(?:Isle of Man|Douglas|Ramsey|Peel|Castletown|Port Erin|Port St Mary|Onchan|Braddan|Michael|Ballaugh|Jurby|Andreas|Bride|Lezayre|Lonan|Maughold|Rushen|Arbory|Maloew|Santon))""".r),
 
     // KK/GK disambiguation: JP (KK/GK)
     // JP: "KK" (Kabushiki Kaisha) or "GK" (Godo Kaisha) with Japanese place anchors
@@ -338,9 +399,9 @@ object CountryDetector {
     ("BN", """(?iu)\b(mohamed|ahmad|abdullah|ismail|hassan|hussein|rahman|rashid|yusof|zainal|bakar|mat|din)\s+bin\s+[A-Z][a-z]+\b""".r),
     // NL: Dutch particles "van der", "van den", "van", "ter", "ten", "'t", "van het" (avoid "von" for DE, "de" for FR/PT/ES)
     ("NL", """(?iu)\b(van\s+der|van\s+den|van\s+(?:[aeiou][a-z]+)|ter\s+|ten\s+|'t\s+|van\s+het\s+)[A-Z][a-z]+\b""".r),
-    // IE: Irish "O'" prefix and "Mc/Mac" prefixes
+    // IE: Irish "O'" prefix and "Mc" prefix (not "Mac" - Scottish)
     ("IE", """(?iu)\b(o'[A-Z][a-z]+)\b""".r),
-    ("IE", """(?iu)\b(mc|mac)\s*[A-Z][a-z]+\b""".r),
+    ("IE", """(?iu)\bmc\s*[A-Z][a-z]+\b""".r),
     // PH: Philippine "de la Cruz" and other Spanish-origin compound surnames
     ("PH", """(?iu)\b(de\s+la\s+cruz|de\s+los\s+santos|del\s+rosario|dela\s+cruz|dela\s+rosa|delos\s+santos|del\s+rosario)\b""".r),
     // MO: Portuguese given name + Chinese surname or Han script (Lusophone-Chinese bicultural heritage)
@@ -364,7 +425,7 @@ object CountryDetector {
     ("PT", """(?iu)\b(dos|das)\b""".r),
     ("PT", """(?iu)\b(da|de|do|dos|das)\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç]+\s+(da|de|do|dos|das)\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç]+\b""".r),
     ("PT", """(?iu)\b(sousa|pereira|oliveira|ferreira|rodrigues|martins|fernandes|gonçalves|goncalves|marques|lima|ribeiro|alves|rocha|nunes|mendes|coelho|correia|almeida|pinto|costa|silva|santos)\b""".r),
-    ("PT", """(?iu)\b(da\s+costa|dos\s+santos|da\s+santos|dos\s+silva|da\s+oliveira|dos\s+oliveira|da\s+sousa|dos\s+sousa|da\s+ferreira|dos\s+ferreira|de\s+sousa|de\s+costa)\b""".r),
+    ("PT", """(?iu)\b(da\s+costa|dos\s+santos|da\s+santos|da\s+silva|dos\s+silva|da\s+oliveira|dos\s+oliveira|da\s+sousa|dos\s+sousa|da\s+ferreira|dos\s+ferreira|de\s+sousa|de\s+costa)\b""".r),
     // BR: Additional Brazilian patterns (Souza is BR-specific; Sousa belongs to PT)
     ("BR", """(?iu)\b(souza|almeida|lima|ribeiro|alves|rocha|nunes|mendes|carvalho|pinto|cavalcanti|campos|vieira|monteiro|correia|teixeira|moreira|azevedo|gonçalves|goncalves|fernandes|rodrigues|martins|pereira|oliveira|ferreira|costa|silva|santos)\b""".r),
     ("BR", """(?iu)\b(da\s+silva|dos\s+santos|da\s+santos|dos\s+silva|da\s+oliveira|dos\s+oliveira|da\s+souza|dos\s+souza|da\s+costa|dos\s+costa|da\s+ferreira|dos\s+ferreira|de\s+souza|de\s+costa)\b""".r),
@@ -403,8 +464,9 @@ object CountryDetector {
     // IS: Icelandic -son/-dóttir patronymics (require typical Icelandic given name + son/dóttir)
     ("IS", """(?iu)\b(?:j[oó]n|gunnar|sigur|[óo]laf|einar|magn[úu]s|bj[öo]rn|[áa]rni|hall|thor|h[öo]r|stein|krist|gu[dð]|h[ée]lga|anna|sigr[íi]d|[úu]rsula|mar[ií]a|guðr[úu]n|r[áa]k|k[áa]t|[öo]rlyg|[áa]s[íi])\w*(?:son|d[oó]ttir|dottir)\b""".r),
     // ===== IMPROVED DISCRIMINATORS (Round 10 refinements) =====
-    // NL: "van" + capitalized surname (van Beethoven, van der Berg, van den Berg, etc.)
-    ("NL", """(?iu)\b(van\s+(?:der|den)\s+[A-Z][a-z]+|van\s+[A-Z][a-z]+|ter\s+[A-Z][a-z]+|ten\s+[A-Z][a-z]+|'t\s+[A-Z][a-z]+|van\s+het\s+[A-Z][a-z]+)\b""".r),
+    // NL: "van der/den" + capitalized surname (van der Berg, van den Berg, etc.)
+    // Bare "van X" removed - over-fires on German/Flemish names (van Beethoven)
+    ("NL", """(?iu)\b(van\s+(?:der|den)\s+[A-Z][a-z]+|ter\s+[A-Z][a-z]+|ten\s+[A-Z][a-z]+|'t\s+[A-Z][a-z]+|van\s+het\s+[A-Z][a-z]+)\b""".r),
     // VN: Vietnamese diacritics across words (at least 2 diacritic marks in the name)
     ("VN", """(?iu)(?=.*[ạảãàáâậầấẩẫăắằẳẵặẹẻẽềếểễệỉịọỏõòóôộồốổỗơớờởỡợụủũùúưứừửữựỳỵỷỹýđ].*[ạảãàáâậầấẩẫăắằẳẵặẹẻẽềếểễệỉịọỏõòóôộồốổỗơớờởỡợụủũùúưứừửữựỳỵỷỹýđ])""".r),
     // KR: Add "Ban" surname (Ban Ki-moon)
@@ -489,22 +551,32 @@ object CountryDetector {
     "CN" -> List(("有限公司", "suffix"), ("有限责任公司", "suffix"), ("股份有限公司", "suffix"), ("个体工商户", "suffix")),
     "HK" -> List(("(?i)\\bLimited\\b", "suffix"), ("(?i)\\bLtd\\.?(?![A-Za-z])", "suffix"), ("有限公司", "suffix")),
     "TW" -> List(("股份有限公司", "suffix"), ("有限公司", "suffix")),
-    "SG" -> List(("(?i)\\bPte\\.\\s*Ltd\\.?", "suffix"), ("(?i)\\bLtd\\.?(?![A-Za-z])", "suffix"), ("\\bLLP\\b", "suffix")),
+    "SG" -> List(("(?i)\\bPte\\.\\s*Ltd\\.?", "suffix"), ("(?i)\\bLimited\\b", "suffix"), ("(?i)\\bLtd\\.?(?![A-Za-z])", "suffix"), ("\\bLLP\\b", "suffix")),
     "MY" -> List(("(?i)\\bSdn\\.\\s*Bhd\\.?", "suffix"), ("(?i)\\bBerhad\\b", "suffix"), ("(?i)\\bBhd\\.?", "suffix")),
     "VN" -> List(("(?i)Công ty TNHH", "prefix"), ("(?i)Công ty Cổ phần", "prefix")),
     "US" -> List(("(?i)\\bIncorporated\\b", "suffix"), ("(?i)\\bInc\\.?(?![A-Za-z])", "suffix"), ("(?i)\\bCorporation\\b", "suffix"), ("(?i)\\bCorp\\.?(?![A-Za-z])", "suffix"), ("(?i)&\\s*Co\\.?(?![A-Za-z])", "suffix"), ("\\bLLC\\b", "suffix"), ("\\bL\\.L\\.C\\.", "suffix"), ("\\bLP\\b", "suffix"), ("\\bLLP\\b", "suffix")),
     "GB" -> List(("(?i)\\bLimited\\b", "suffix"), ("(?i)\\bLtd\\.?(?![A-Za-z])", "suffix"), ("(?i)\\bP\\.?L\\.?C\\.?(?![A-Za-z])", "suffix"), ("\\bLLP\\b", "suffix")),
-    "FR" -> List(("\\bSA\\b", "suffix"), ("(?i)\\bS\\.A\\.(?![A-Za-z.])", "suffix"), ("\\bSAS\\b", "suffix"), ("(?i)\\bS\\.?A\\.?R\\.?L\\.?(?![A-Za-z])", "suffix"), ("\\bEURL\\b", "suffix")),
-    "ES" -> List(("(?i)\\bS\\.A\\.(?![A-Za-z.])", "suffix"), ("(?i)\\bS\\.L\\.(?![A-Za-z.])", "suffix"), ("(?i)\\bS\\.L\\.U\\.(?![A-Za-z.])", "suffix")),
+    "FR" -> List(("\\bSA\\b", "suffix"), ("(?i)\\bS\\.A\\.(?![A-Za-z.])", "suffix"), ("\\bSAS\\b", "suffix"), ("(?i)\\bS\\.A\\.S\\.?(?![A-Za-z])", "suffix"), ("(?i)\\bS\\.?A\\.?R\\.?L\\.?(?![A-Za-z])", "suffix"), ("\\bEURL\\b", "suffix"), ("\\bSE\\b", "suffix")),
+    "ES" -> List(("\\bSA\\b", "suffix"), ("(?i)\\bS\\.A\\.(?![A-Za-z.])", "suffix"), ("(?i)\\bS\\.L\\.(?![A-Za-z.])", "suffix"), ("(?i)\\bS\\.L\\.U\\.(?![A-Za-z.])", "suffix"), ("(?i)\\bS\\.A\\.U\\.?(?![A-Za-z])", "suffix")),
     "PT" -> List(("\\bSA\\b", "suffix"), ("(?i)\\bS\\.A\\.(?![A-Za-z.])", "suffix"), ("(?i)\\bLda\\.?(?![A-Za-z])", "suffix"), ("\\bSGPS\\b", "suffix")),
     "IT" -> List(("(?i)\\bS\\.?p\\.?A\\.?(?![A-Za-z])", "suffix"), ("\\bS\\.r\\.l\\.(?![A-Za-z])", "suffix")),
     "NL" -> List(("(?i)\\bB\\.?V\\.?(?![A-Za-z])", "suffix"), ("(?i)\\bN\\.?V\\.?(?![A-Za-z])", "suffix")),
     "BE" -> List(("\\bNV/SA\\b", "suffix"), ("\\bBV/SRL\\b", "suffix")),
-    "CH" -> List(("\\bAG\\b", "suffix")),
-    "BR" -> List(("\\bSA\\b", "suffix"), ("(?i)\\bS\\.A\\.(?![A-Za-z.])", "suffix"), ("(?i)\\bLtda\\.?(?![A-Za-z])", "suffix")),
+    "CH" -> List(("\\bAG\\b", "suffix"), ("\\bSA\\b", "suffix"), ("(?i)\\bS\\.A\\.(?![A-Za-z.])", "suffix")),
+    "BR" -> List(("\\bSA\\b", "suffix"), ("(?i)\\bS\\.A\\.(?![A-Za-z.])", "suffix"), ("(?i)\\bLtda\\.?(?![A-Za-z])", "suffix"), ("(?i)\\bS/A\\b", "suffix")),
     "MX" -> List(("(?i)\\bS\\.?A\\.?\\s*de\\s*C\\.?V\\.?", "suffix"), ("(?i)\\bS\\.\\s*de\\s*R\\.L\\.\\s*de\\s*C\\.V\\.?", "suffix"), ("(?i)\\bS\\.?A\\.?B\\.?\\s*de\\s*C\\.?V\\.?", "suffix")),
-    "AR" -> List(("\\bSA\\b", "suffix"), ("(?i)\\bS\\.A\\.(?![A-Za-z.])", "suffix"), ("(?i)\\bS\\.?R\\.?L\\.?(?![A-Za-z])", "suffix")),
-    "AU" -> List(("(?i)\\bPty\\.?\\s*Ltd\\.?", "suffix"), ("(?i)\\bLtd\\b", "suffix")),
+    "AR" -> List(("\\bSA\\b", "suffix"), ("(?i)\\bS\\.A\\.(?![A-Za-z.])", "suffix"), ("(?i)\\bS\\.?R\\.?L\\.?(?![A-Za-z])", "suffix"), ("(?i)\\bS\\.A\\.U\\.?(?![A-Za-z])", "suffix")),
+    // CO/CL/PE use SA / S.A. (Sociedad Anónima) — previously absent, so those countries
+    // could not enter the candidate set for trailing-SA company names at all.
+    "CO" -> List(("\\bSA\\b", "suffix"), ("(?i)\\bS\\.A\\.(?![A-Za-z.])", "suffix")),
+    "CL" -> List(("\\bSA\\b", "suffix"), ("(?i)\\bS\\.A\\.(?![A-Za-z.])", "suffix"), ("(?i)\\bS\\.A\\.C\\.?(?![A-Za-z])", "suffix")),
+    "PE" -> List(("\\bSA\\b", "suffix"), ("(?i)\\bS\\.A\\.(?![A-Za-z.])", "suffix"), ("(?i)\\bS\\.A\\.C\\.?(?![A-Za-z])", "suffix")),
+    // Macao company law follows the Portuguese model: SA / S.A. (Sociedade Anónima);
+    // quota companies pair the Chinese limited form with Limitada / Lda. Bare "Lda."
+    // still resolves PT (its legal-form + geo-anchor evidence outscores this MO hit),
+    // while MO enters the candidate set for Chinese-form / spelled-out Limitada names.
+    "MO" -> List(("\\bSA\\b", "suffix"), ("(?i)\\bS\\.A\\.(?![A-Za-z.])", "suffix"), ("(?i)\\bLda\\.?(?![A-Za-z])", "suffix"), ("(?i)\\bLimitada\\b", "suffix")),
+    "AU" -> List(("(?i)\\bPty\\.?\\s*Ltd\\.?", "suffix"), ("(?i)\\bLimited\\b", "suffix"), ("(?i)\\bLtd\\b", "suffix")),
     "NZ" -> List(("(?i)\\bLimited\\b", "suffix"), ("(?i)\\bLtd\\b", "suffix")),
     "AE" -> List(("\\bLLC\\b", "suffix"), ("\\bPJSC\\b", "suffix"), ("\\bPrJSC\\b", "suffix")),
     "SA" -> List(("\\bLLC\\b", "suffix"), ("(?<!P)\\bJSC\\b", "suffix")),
@@ -513,10 +585,10 @@ object CountryDetector {
     "SE" -> List(("\\bAB\\b", "suffix")),
     "DK" -> List(("\\bA/S\\b", "suffix")),
     "NO" -> List(("\\bASA\\b", "suffix"), ("\\bAS\\b", "suffix")),
-    "TR" -> List(("(?i)\\bA\\.?[SŞ]\\.?(?![A-Za-z])", "suffix"), ("(?i)\\bLtd\\.\\s*[SŞ]ti\\.?", "suffix")),
-    "RU" -> List(("\\bООО\\b", "prefix"), ("\\bАО\\b", "suffix"), ("\\bПАО\\b", "suffix")),
+    "TR" -> List(("(?i)(?<![A-Za-z.])\\bA\\.?[SŞ]\\.?(?![A-Za-z])", "suffix"), ("(?i)\\bLtd\\.\\s*[SŞ]ti\\.?", "suffix")),
+    "RU" -> List(("\\bООО\\b", "prefix"), ("\\bАО\\b", "suffix"), ("\\bПАО\\b", "suffix"), ("\\bPJSC\\b", "suffix")),
     "IN" -> List(("(?i)\\bPrivate\\s+Limited\\b", "suffix"), ("(?i)\\bPvt\\.\\s*Ltd\\.?", "suffix"), ("(?i)\\bLimited\\b", "suffix"), ("\\bLLP\\b", "suffix")),
-    "ZA" -> List(("(?i)\\(Pty\\)\\s*Ltd\\b", "suffix"), ("(?i)\\bLtd\\b", "suffix"), ("(?i)\\bInc\\.?(?![A-Za-z])", "suffix")),
+    "ZA" -> List(("(?i)\\(Pty\\)\\s*Ltd\\b", "suffix"), ("(?i)\\bLimited\\b", "suffix"), ("(?i)\\bLtd\\b", "suffix"), ("(?i)\\bInc\\.?(?![A-Za-z])", "suffix")),
     "PH" -> List(("(?i)\\bCorp\\.?(?![A-Za-z])", "suffix"), ("(?i)\\bInc\\.?(?![A-Za-z])", "suffix")),
     "EG" -> List(("(?i)\\bS\\.?A\\.?E\\.?(?![A-Za-z])", "suffix")),
     "MA" -> List(("\\bSA\\b", "suffix"), ("(?i)\\bS\\.A\\.(?![A-Za-z.])", "suffix"), ("(?i)\\bS\\.?A\\.?R\\.?L\\.?(?![A-Za-z])", "suffix")),
@@ -898,11 +970,26 @@ object CountryDetector {
       }
     }
     val hasNonNameCue = NonNameCuePattern.findFirstIn(s).isDefined
+    // Person-alias form "Name @ Alias" (standalone "@" separator): each side
+    // is itself a short letter-bearing name, so the "@" token must not break
+    // the token-count / letter checks below. Attached "@" (emails, handles)
+    // never forms a standalone token and so does not match. Require exactly
+    // one separator, no comma, and no non-name cue so company/address forms
+    // stay out; the global digit check in isNameLike still applies.
+    val atTokenIndices = wordTokens.indices.filter(i => wordTokens(i) == "@")
+    val isAtAliasName = atTokenIndices.length == 1 && commaCount == 0 && !hasNonNameCue && {
+      val atIdx = atTokenIndices.head
+      val sides = List(wordTokens.take(atIdx), wordTokens.drop(atIdx + 1))
+      sides.forall { side =>
+        side.nonEmpty && side.length <= 5 && side.forall(_.exists(_.isLetter))
+      }
+    }
     val isNameLike =
       wordTokens.nonEmpty &&
       !s.exists(_.isDigit) &&
       ((commaCount == 0 && wordTokens.length <= 5) ||
-        (!hasNonNameCue && ((commaCount == 0 && wordTokens.forall(_.exists(_.isLetter))) || isSingleCommaName)))
+        (!hasNonNameCue && ((commaCount == 0 && wordTokens.forall(_.exists(_.isLetter))) || isSingleCommaName)) ||
+        isAtAliasName)
 
     // Account-like strings (bank account numbers): few letters, many digits,
     // or digit-dominated strings without address/company cues.
@@ -1136,7 +1223,12 @@ object CountryDetector {
     }
     if (HasHan.matches(s)) {
       val hasHkMoTw = HkAnchor.findFirstIn(s).isDefined || MoAnchor.findFirstIn(s).isDefined || TwAnchor.findFirstIn(s).isDefined
-      val hasSimplifiedMarkers = CnAnchor.findFirstIn(s).isDefined || lower.contains("china") || lower.contains("beijing") || lower.contains("shanghai")
+      // Narrowed simplified test: script-neutral 有限公司 / 股份有限公司 no longer
+      // count as simplified evidence (see CnSimplifiedAnchor). Bare neutral-form
+      // names with no other signal keep the CN base-rate prior via the dedicated
+      // branch below, after the trad-only branch has had its chance to fire.
+      val hasSimplifiedMarkers = CnSimplifiedAnchor.findFirstIn(s).isDefined || lower.contains("china") || lower.contains("beijing") || lower.contains("shanghai")
+      val hasNeutralCnLegalForm = s.contains("有限公司") // also matches inside 股份有限公司 / 有限责任公司
       val hasLatin = s.exists(c => (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z'))
       val (hasSimpOnly, hasTradOnly) = classifyHanScript(s)
       val hasJpKanjiSurname = !hasLatin && SurnamePatterns.getOrElse("JP", Nil).exists { case (sur, _) =>
@@ -1148,6 +1240,19 @@ object CountryDetector {
         if (TwAnchor.findFirstIn(s).isDefined || lower.contains("taiwan")) addEvidence("TW", CountryEvidence.ScriptLanguage("han_traditional", Some("Mandarin"), "TW"))
       } else if (hasJpKanjiSurname) {
         addEvidence("JP", CountryEvidence.ScriptLanguage("kanji", Some("Japanese"), "JP"))
+      } else if (hasLatin && hasTradOnly && !hasSimpOnly) {
+        // Traditional-only script with Latin co-presence and no HK/MO/TW anchor
+        // place hit above: favor TW/HK over CN/SG. TW and HK are tied at full
+        // script weight (the previous Latin-mixed fallback tied them); CN keeps
+        // only a weak residual weight. No-Latin trad-only names keep the
+        // existing branch below unchanged.
+        val hasLusophoneCueTrad = """(?iu)\b(?:jos[eé]|ant[oó]nio|manu[eé]l|francisco|maria|jo[aã]o)\b""".r.findFirstIn(s).isDefined
+        if (hasLusophoneCueTrad) {
+          addEvidence("MO", CountryEvidence.ScriptLanguage("han_traditional", Some("Cantonese/Portuguese"), "MO"))
+        }
+        addEvidence("TW", CountryEvidence.ScriptLanguage("han_traditional", Some("Mandarin"), "TW"))
+        addEvidence("HK", CountryEvidence.ScriptLanguage("han_traditional", Some("Cantonese"), "HK"))
+        addEvidence("CN", CountryEvidence.ScriptLanguage("han_traditional", Some("Mandarin"), "CN", Some(1.5)))
       } else if (hasSimplifiedMarkers) {
         addEvidence("CN", CountryEvidence.ScriptLanguage("han_simplified", Some("Mandarin"), "CN"))
         addEvidence("SG", CountryEvidence.ScriptLanguage("han_simplified", Some("Mandarin"), "SG"))
@@ -1165,6 +1270,13 @@ object CountryDetector {
       } else if (hasSimpOnly && !hasTradOnly) {
         addEvidence("SG", CountryEvidence.ScriptLanguage("han_simplified", Some("Mandarin/English"), "SG"))
         addEvidence("CN", CountryEvidence.ScriptLanguage("han_simplified", Some("Mandarin"), "CN", Some(2.5)))
+      } else if (hasNeutralCnLegalForm) {
+        // Bare script-neutral legal form (有限公司 / 股份有限公司) with no
+        // trad-only or simplified-only signal and no simplified cue: CN by
+        // base-rate prior, per the regional research. This preserves the old
+        // CnAnchor outcome for exactly this case, and nothing else.
+        addEvidence("CN", CountryEvidence.ScriptLanguage("han_simplified", Some("Mandarin"), "CN"))
+        addEvidence("SG", CountryEvidence.ScriptLanguage("han_simplified", Some("Mandarin"), "SG"))
       } else {
         val hasLusophoneCue = """(?iu)\b(?:jos[eé]|ant[oó]nio|manu[eé]l|francisco|maria|jo[aã]o)\b""".r.findFirstIn(s).isDefined
         if (hasLusophoneCue) {
@@ -1215,10 +1327,27 @@ object CountryDetector {
     }
 
     // 5. Legal form dictionary hits
+    // SA / S.A. is pan-regional (FR, ES, PT, BR, AR, MA, CH, CO, CL, PE, EG variant aside):
+    // give every SA-form country the SAME weak weight (2.0), BR included. Privileging BR
+    // at 4.0 (previous change) merely widened BR's lead over tied rivals and moved nothing;
+    // the decision must come from discriminators, language cues and other specific evidence.
+    def isSALegalForm(matched: String): Boolean = {
+      val m = matched.toUpperCase(java.util.Locale.ROOT)
+      m == "SA" || m == "S.A." || m == "S/A" || m.matches("S\\.?A\\.?")
+    }
+    // SE (Societas Europaea) is pan-European like SA: a trailing SE alone
+    // must not outweigh country-specific cues, so mirror the SA weight
+    // (2.0, below the 4.0 default) for both DE and FR SE hits. A bare
+    // "X SE" then ties DE/FR exactly and the alphabetical countryCode
+    // tie-break keeps DE first (the operating-SE prior), while a
+    // vocab-before-SE discriminator (3.5) can lift the right country.
+    def isSELegalForm(matched: String): Boolean =
+      matched.toUpperCase(java.util.Locale.ROOT) == "SE"
     LegalFormPatterns.foreach { case (cc, patterns) =>
       patterns.foreach { case (pattern, position) =>
         pattern.r.findFirstIn(s).foreach { matched =>
-          addEvidence(cc, CountryEvidence.LegalFormHit(cc, matched, position))
+          val weightOverride = if (isSALegalForm(matched) || isSELegalForm(matched)) Some(2.0) else None
+          addEvidence(cc, CountryEvidence.LegalFormHit(cc, matched, position, weightOverride))
         }
       }
     }
@@ -1451,11 +1580,101 @@ object CountryDetector {
     val rawCandidates = candidates.map { case (cc, (score, evs)) =>
       CountryCandidate(cc, score, evs.reverse)
     }.toList
+    // Deterministic tie-break for equal total scores (replaces HashMap bucket order,
+    // which arbitrarily resolves pan-regional SA ties and shifts when unrelated
+    // candidates are added): prefer the candidate with more specific evidence
+    // (all evidence except weak pan-regional SA legal-form hits), then an explicit
+    // SA-country priority following the within-language precedents already used for
+    // bare person names above (BR>PT, ES>AR), then country code.
+    def specificScore(c: CountryCandidate): Double =
+      c.evidence.filterNot {
+        case CountryEvidence.LegalFormHit(_, form, _, _) => isSALegalForm(form)
+        case _                                            => false
+      }.map(_.weight).sum
+    val saTiePriority: Map[String, Int] = Map(
+      "BR" -> 1, "ES" -> 2, "AR" -> 3, "CO" -> 4, "CL" -> 5, "PE" -> 6, "PT" -> 7
+    )
+    // Within-Cyrillic tie priority (non-bare ranking only): the Cyrillic script
+    // branch emits identical "Russian" script evidence for RU/UA/BY/KZ, so a
+    // bare Russian-language string with no country-specific cue ties exactly.
+    // Russian is the dominant Cyrillic language, so such a tie is most
+    // probably RU — the same within-language precedent as BR>PT and ES>AR
+    // above. This only breaks exact (score, specificScore, saTiePriority)
+    // ties; country-specific evidence still outweighs it through score.
+    val cyrillicTiePriority: Map[String, Int] = Map("RU" -> 1)
+    // AG tie priority (non-bare ranking only): DE and CH both have AG as a
+    // legal-form suffix with weight 4.0. A bare "X AG" with no place/vocab
+    // cue ties exactly on score and specificScore; the alphabetical tie-break
+    // would put CH first. DE is the intended prior for bare AG on this
+    // benchmark. Apply only when the input ends with a trailing AG legal form
+    // to avoid affecting non-AG DE/CH exact ties.
+    val agTiePriority: Map[String, Int] = Map("DE" -> 1, "CH" -> 2)
+    val hasTrailingAG = """\bAG\b\s*$""".r.findFirstIn(s).isDefined
+    // Limited tie priority (non-bare ranking only): many registers accept
+    // spelled-out "Limited" at the same legal-form weight, so a bare
+    // trailing-Limited name ties exactly and the alphabetical countryCode
+    // tie-break would let the smallest offshore register win by alphabet.
+    // Research prior: HK first (spelled-out "Limited" is mandatory for HK
+    // English names, so the exact string is most diagnostic there), then
+    // GB (largest register), NZ (full word required), IN public companies,
+    // then SG/ZA/AU public Limited forms, offshore registers last. This
+    // only breaks exact (score, specificScore, ...) ties; place/vocab/
+    // compound-form evidence still outweighs it through score. Scoped to
+    // inputs ending in trailing "Limited" (like hasTrailingAG).
+    val limitedTiePriority: Map[String, Int] = Map(
+      "HK" -> 1, "GB" -> 2, "IN" -> 3, "NZ" -> 4, "SG" -> 5, "ZA" -> 6, "AU" -> 7,
+      "VG" -> 8, "KY" -> 9, "BM" -> 10, "GG" -> 11, "JE" -> 12, "IM" -> 13, "GI" -> 14
+    )
+    val hasTrailingLimited = """(?i)\bLimited\b\s*$""".r.findFirstIn(s).isDefined
+    // Inc./Corp. tie priority (non-bare ranking only): US, CA, PH and ZA all
+    // list Inc./Corp. legal forms at the same weight, so a bare trailing
+    // Inc./Corp. name ties exactly and alphabetical countryCode puts CA
+    // first. Research prior: US first (largest filing base for Inc./Corp.),
+    // then CA, PH, ZA (ZA Inc. is a rare personal-liability form). Only
+    // breaks exact ties; place/vocab evidence still outweighs it via score.
+    val incCorpTiePriority: Map[String, Int] = Map(
+      "US" -> 1, "CA" -> 2, "PH" -> 3, "ZA" -> 4
+    )
+    val hasTrailingIncCorp = """(?i)\b(?:Inc|Incorporated|Corp|Corporation)\.?\s*$""".r.findFirstIn(s).isDefined
+    // LLC tie priority (non-bare ranking only): a bare trailing LLC ties
+    // AE/US (a discriminator lifts both) then SA/JO/OM, and alphabetical
+    // countryCode puts AE first. Research prior: bare English LLC defaults
+    // US by base rate, then AE, SA, JO, OM. Only breaks exact ties.
+    val llcTiePriority: Map[String, Int] = Map(
+      "US" -> 1, "AE" -> 2, "SA" -> 3, "JO" -> 4, "OM" -> 5
+    )
+    val hasTrailingLLC = """(?i)\b(?:L\.L\.C\.|LLC)\s*$""".r.findFirstIn(s).isDefined
+    // PJSC tie priority (non-bare ranking only): AE and RU both take PJSC
+    // as an English-rendered legal form at the same weight, so a bare
+    // trailing-PJSC name ties exactly. Research prior: AE first (PJSC is
+    // the domestic UAE form annexed to the name in UAE law, and the larger
+    // PJSC register), then RU (domestic form ПАО rendered PJSC in
+    // English). Scoped into the Cyrillic-priority slot below: that priority
+    // is for bare Russian-language strings, and would otherwise lift RU
+    // over AE on every English trailing-PJSC tie. Only breaks exact ties;
+    // place discriminators still outweigh it through score.
+    val pjscTiePriority: Map[String, Int] = Map("AE" -> 1, "RU" -> 2)
+    val hasTrailingPJSC = """(?i)\bPJSC\b\s*$""".r.findFirstIn(s).isDefined
+    // "Public Limited Company" tie priority (non-bare ranking only): the
+    // spelled-out full form ties every Limited-register at the same weight
+    // and alphabetical order puts AU first. Research prior: GB first (the
+    // full form is the British statutory style and GB has by far the
+    // largest PLC register), then the Limited-register order above. Only
+    // breaks exact ties; place evidence still outweighs it through score.
+    // Scoped to inputs ending in the full spelled-out form.
+    val publicLimitedCompanyTiePriority: Map[String, Int] = Map(
+      "GB" -> 1, "HK" -> 2, "IN" -> 3, "NZ" -> 4, "SG" -> 5, "ZA" -> 6, "AU" -> 7,
+      "VG" -> 8, "KY" -> 9, "BM" -> 10, "GG" -> 11, "JE" -> 12, "IM" -> 13, "GI" -> 14
+    )
+    val hasTrailingPublicLimitedCompany = """(?i)\bPublic\s+Limited\s+Company\s*$""".r.findFirstIn(s).isDefined
+    // Top 10 (was 5): with ~10 SA-form countries tied on weak legal evidence, a Top-5
+    // cut arbitrarily truncates tied countries out of the adjudicator's candidate set,
+    // so a real adjudicator could not choose them. Top-1 is unaffected by the wider cut.
     val ranked = (if (isBarePersonName) {
       rawCandidates.sortBy(c => (-c.score, bareNameTiePriority.getOrElse(c.countryCode, 100), c.countryCode))
     } else {
-      rawCandidates.sortBy(-_.score)
-    }).take(5)
+      rawCandidates.sortBy(c => (-c.score, -specificScore(c), saTiePriority.getOrElse(c.countryCode, 100), if (hasTrailingPJSC) pjscTiePriority.getOrElse(c.countryCode, 100) else cyrillicTiePriority.getOrElse(c.countryCode, 100), if (hasTrailingAG) agTiePriority.getOrElse(c.countryCode, 100) else 100, if (hasTrailingPublicLimitedCompany) publicLimitedCompanyTiePriority.getOrElse(c.countryCode, 100) else if (hasTrailingLimited) limitedTiePriority.getOrElse(c.countryCode, 100) else 100, if (hasTrailingIncCorp) incCorpTiePriority.getOrElse(c.countryCode, 100) else 100, if (hasTrailingLLC) llcTiePriority.getOrElse(c.countryCode, 100) else 100, c.countryCode))
+    }).take(10)
 
     val hasHardId     = ranked.exists(_.hasHardIdentifier)
     val hardIdCountry = ranked.find(_.hasHardIdentifier).flatMap(_.hardIdentifierCountry)

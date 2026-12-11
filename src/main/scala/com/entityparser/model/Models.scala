@@ -192,10 +192,15 @@ object CountryEvidence {
     val description = s"Postcode format matches $countryCode: $postcode"
     val weight      = 5.0
   }
-  final case class LegalFormHit(countryCode: String, legalForm: String, position: String) extends CountryEvidence {
-    val signalType  = "legal_form"
-    val description = s"Legal form '$legalForm' ($position) matches $countryCode"
-    val weight      = 4.0
+  final case class LegalFormHit(
+    countryCode: String,
+    legalForm: String,
+    position: String,
+    weightOverride: Option[Double] = None
+  ) extends CountryEvidence {
+    val signalType     = "legal_form"
+    val description    = s"Legal form '$legalForm' ($position) matches $countryCode"
+    val weight: Double = weightOverride.getOrElse(4.0)
   }
   final case class SurnameHit(countryCode: String, surname: String, culture: String) extends CountryEvidence {
     val signalType  = "surname"
@@ -233,10 +238,14 @@ object CountryEvidence {
     val description = s"Geo anchor from $source: $countryCode"
     val weight      = 3.0
   }
-  final case class DiscriminatorHit(countryCode: String, matched: String) extends CountryEvidence {
-    val signalType  = "discriminator"
-    val description = s"Discriminator '$matched' matches $countryCode"
-    val weight      = 3.5
+  final case class DiscriminatorHit(
+    countryCode: String,
+    matched: String,
+    weightOverride: Option[Double] = None
+  ) extends CountryEvidence {
+    val signalType     = "discriminator"
+    val description    = s"Discriminator '$matched' matches $countryCode"
+    val weight: Double = weightOverride.getOrElse(3.5)
   }
   final case class CountryNameMention(
     countryCode: String,
