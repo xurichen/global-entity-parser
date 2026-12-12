@@ -25,16 +25,23 @@ object CountryDetector {
   private val HasThai       = ".*\\p{InThai}.*".r
 
   private val UsStateZip  = """\b(AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY)\s+\d{5}(-\d{4})?\b""".r
+  // US state abbreviation at address tail: uppercase state code at end of string,
+  // with address context (comma immediately before OR street cue word earlier).
+  // Street cues: St, Street, Ave, Avenue, Road, Rd, Plaza, Blvd, Lane, Drive,
+  // Parkway, Suite, Apt, PO Box. Match against original-case string `s` to enforce uppercase.
+  private val UsStateTail = """(?:,\s*|\b(?i:St|Street|Ave|Avenue|Road|Rd|Plaza|Blvd|Lane|Drive|Parkway|Suite|Apt|PO Box)\b.*)\b(AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY)\s*$""".r
   private val UkPostcode  = """\b[A-Z]{1,2}\d[A-Z\d]?\s+\d[A-Z]{2}\b""".r
   private val DeStreet    = """(?i)(straße|strasse|str\.|platz|allee|gmbh|e\.k\.|\bkg\b|\bmünchen\b|\bberlin\b|\bhamburg\b|\bköln\b)""".r
   private val IdAnchor    = """(?i)(\bpt\.?\s+|\bcv\.?\s+|\bud\.?\s+|\bkoperasi\s+|\byayasan\s+|\btbk\b|\bjakarta\b|\bbandung\b|\bjl\.\s*|\bjalan\s+)""".r
   private val VnAnchor    = """(?i)(công ty|tnhh|cổ phần|việt nam|hà nội|hồ chí minh)""".r
   private val JpAnchor    = """(株式会社|有限会社|合同会社|東京都|大阪府|渋谷区|〒\d{3}-\d{4})""".r
   private val CnAnchor    = """(有限公司|有限责任公司|股份有限公司|个体工商户|省|市|区|县|路|街|号)""".r
-  // Genuinely simplified CN cues only: 有限公司 / 股份有限公司 are script-neutral
-  // (used in CN, HK, MO and TW alike) and are deliberately excluded here so they
-  // cannot masquerade as simplified-Chinese evidence for traditional-script names.
-  private val CnSimplifiedAnchor = """(有限责任公司|个体工商户|省|市|区|县|路|街|号)""".r
+  // Genuinely simplified CN cues only: 有限公司 / 股份有限公司 and 省 / 市 / 路 / 街
+  // are script-neutral (used in CN, HK, MO and TW alike) and are deliberately
+  // excluded here so they cannot masquerade as simplified-Chinese evidence for
+  // traditional-script names or addresses. 区 / 县 / 号 are simplified-only forms
+  // of 區 / 縣 / 號.
+  private val CnSimplifiedAnchor = """(有限责任公司|个体工商户|区|县|号)""".r
   private val TwAnchor    = """(台北|臺北|台中|臺中|高雄|新北|桃园|桃園|台南|臺南|台湾|台灣)""".r
   private val HkAnchor    = """(香港|九龙|九龍|新界|中环|中環|港岛|港島)""".r
   private val MoAnchor    = """(澳门|澳門|澳门特别行政区|澳門特別行政區)""".r
@@ -63,8 +70,10 @@ object CountryDetector {
   private val ClAnchor    = """(?i)(chile|\bCL\b|\bSANTIAGO\b)""".r
   private val CoAnchor    = """(?i)(colombia|\bBOGOTA\b)""".r
   private val PeAnchor    = """(?i)(peru|\bPE\b|\bLIMA\b)""".r
-  private val MxAnchor    = """(?i)(mexico|\bMX\b|\bMEXICO\s+CITY\b)""".r
+  private val MxAnchor    = """(?i)(mexico|\bMX\b|\bMEXICO\s+CITY\b|\bCDMX\b)""".r
   private val CaAnchor    = """(?i)(canada|\bCA\b|\bTORONTO\b|\bVANCOUVER\b|\bMONTREAL\b)""".r
+  private val UsAnchor    = """(?i)(\brouting\s+number\b|\bfedwire\b)""".r
+  private val GbAnchor    = """(?i)\bsort\s+code\b""".r
   private val AuAnchor    = """(?i)(australia|\bAU\b|\bSYDNEY\b|\bMELBOURNE\b|\bBRISBANE\b)""".r
   private val NzAnchor    = """(?i)(new zealand|\bNZ\b|\bAUCKLAND\b|\bWELLINGTON\b)""".r
   private val FrAnchor    = """(?i)(france|\bFR\b|\bPARIS\b|\bLYON\b|\bMARSEILLE\b|\bsarl\b|\bsas\b)""".r
@@ -115,6 +124,31 @@ object CountryDetector {
   // Company/Address discriminators: always run
   // --- Tier-2 in-language-group discriminator patterns (weight 3.5, max 1 per country) ---
   // Company/Address discriminators: always run
+  // HK Cantonese-romanized two-syllable company name before descriptor/legal form
+  private val HkCantoneseCompanyRegex: scala.util.matching.Regex = {
+    val initials = "(?:Kw|Ts|Ch|Sh|Ng|[BPMFDTNLGKHSYW])"
+    val distinctiveInitials = "(?:Kw|Ts)"
+    val allFinalsList = List(
+      "aang", "eung", "eong",
+      "aai", "aau", "aam", "aan", "aap", "aat", "aak",
+      "ang", "eoi", "eon", "eot", "eng", "ing", "oei", "ong", "ung", "yun", "yut",
+      "ai", "au", "am", "an", "ap", "at", "ak",
+      "ei", "eu", "ek", "iu", "im", "in", "ip", "it", "ik",
+      "ou", "on", "ot", "ok", "ui", "un", "ut", "uk", "yu"
+    )
+    val distFinalsList = List(
+      "aang", "eung", "eong",
+      "aai", "aau", "aak", "aat", "aap", "eoi", "eng", "yun", "yu"
+    )
+    def cap(fs: List[String]): String = fs.map(f => f.head.toUpper + f.tail).mkString("|")
+    val allFinals = allFinalsList.mkString("|")
+    val distFinals = distFinalsList.mkString("|")
+    val syl = s"(?:$initials(?:$allFinals)|(?:${cap(allFinalsList)}))"
+    val distSyl = s"(?:$distinctiveInitials(?:$allFinals)|$initials(?:$distFinals)|(?:${cap(distFinalsList)}))"
+    val descriptor = "(?i:Bank|Limited|Ltd|Holdings|Group|Company|Corporation|Insurance|Securities|Properties|Development|International)"
+    raw"""(?<![A-Za-z'-])\b(?:$distSyl\s+$syl|$syl\s+$distSyl)\s+$descriptor\b""".r
+  }
+
   private val CompanyDiscriminatorPatterns: List[(String, scala.util.matching.Regex)] = List(
     ("MX", """(?iu)\b(?:colonia|delegaci[oó]n|s\.a\.b\.|sab de cv)\b""".r),
     ("AR", """(?iu)\b(caba|s\.r\.l\.|sociedad de responsabilidad limitada)\b""".r),
@@ -188,6 +222,8 @@ object CountryDetector {
     // HK: "Limited" with Chinese name or Hong Kong place anchor
     ("HK", """(?iu)(?:(?:Hong Kong|香港|Kowloon|九龙|New Territories|新界|Wan Chai|湾仔|中环).*\bLimited\b|\bLimited\b.*(?:Hong Kong|香港|Kowloon|九龙|New Territories|新界|Central|中环|Wan Chai|湾仔))""".r),
     ("HK", """(?iu)(?:[\u4e00-\u9fa5]{2,})\s+Limited\b""".r), // Chinese chars + Limited
+    // HK: Two Cantonese-romanized syllables (with at least one distinctive Cantonese marker) before descriptor/legal form
+    ("HK", HkCantoneseCompanyRegex),
     // GB: "Limited" with UK place anchor or plc/llp context
     ("GB", """(?iu)(?:(?:London|Manchester|Birmingham|Glasgow|Liverpool|Edinburgh|Cardiff|Belfast|\bUK\b|United Kingdom).*\bLimited\b|\bLimited\b.*(?:London|Manchester|Birmingham|Glasgow|Liverpool|Edinburgh|Cardiff|Belfast|UK|United Kingdom))""".r),
     // IN: "Limited" with "Private Limited" or "Pvt Ltd" or Indian place anchor
@@ -399,6 +435,8 @@ object CountryDetector {
     ("BN", """(?iu)\b(mohamed|ahmad|abdullah|ismail|hassan|hussein|rahman|rashid|yusof|zainal|bakar|mat|din)\s+bin\s+[A-Z][a-z]+\b""".r),
     // NL: Dutch particles "van der", "van den", "van", "ter", "ten", "'t", "van het" (avoid "von" for DE, "de" for FR/PT/ES)
     ("NL", """(?iu)\b(van\s+der|van\s+den|van\s+(?:[aeiou][a-z]+)|ter\s+|ten\s+|'t\s+|van\s+het\s+)[A-Z][a-z]+\b""".r),
+    // DE: German Rhineland "van" surname convention disambiguated by a distinctively German given name
+    ("DE", """(?iu)^(?:ludwig|johann|johannes|friedrich|wilhelm|heinrich|karl|otto|franz|hans|dieter|wolfgang|gerhard|günter|guenter|helmut|werner|kurt|ernst|hermann|theodor|august|emil|konrad|leopold|rudolf|walter|fritz|georg|josef|anton|bernhard|christoph|gertrud|hildegard|waltraud|helga|ursula|gudrun|brigitte|renate|monika|gabriele|petra|sabine)\s+van\s+(?:(?:der|den)\s+)?[A-Z][a-z]+$""".r),
     // IE: Irish "O'" prefix and "Mc" prefix (not "Mac" - Scottish)
     ("IE", """(?iu)\b(o'[A-Z][a-z]+)\b""".r),
     ("IE", """(?iu)\bmc\s*[A-Z][a-z]+\b""".r),
@@ -410,12 +448,16 @@ object CountryDetector {
     // MY: Malay "bin/binti" with MY-specific high-frequency names + female patronymic "binti"
     ("MY", """(?iu)\bbinti\b""".r),
     ("MY", """(?iu)\b(mohamed|ahmad|abdullah|ismail|hassan|hussein|rahman|rashid|yusof|zainal|bakar|mat|din|siti|nur|sri|putri|putera|tengku|raja|datuk|dato|tan|lee|lim|ng|wong|ong|teh|goh|yap|khoo|chua|liew|cheah|yeoh|toh|ang|chin|lau|loh|foo|seah|kwek|ho|low|sim|soh|tham|wee)\s+(?:bin|binti)\s+[A-Z][a-z]+\b""".r),
+    // MY: Bare name starting with "Siti" (case-insensitive) followed by another capitalized name token
+    ("MY", """(?iu)^siti\s+[A-Z][a-z]+\b""".r),
+    // MY: Fully-spaced 3-syllable Pinyin-surname Chinese name (MY IC/passport convention)
+    ("MY", """(?iu)^(?:wang|li|zhang|liu|chen|yang|huang|zhao|wu|zhou|xu|sun|hu|zhu|gao|lin|he|guo|ma|liang|song|zheng|xie|han|feng|deng|cao|peng|xue|ye|yu|pan|du|dai|xia|jiang|tian|fang|shi|yao|zeng|xiao|cheng|lu|wei)\s+(?:wei|ming|jia|hao|xiao|li|cheng|yu|jun|yong|lei|tao|feng|peng|chao|hui|bin|qiang|qing|an|shu|kai|jie|yang|hao|qiang|min|ping|jing|ting|li|na|juan|ying|hong|yan|lan|mei|lan|fang|qin|xia|yan|hua|yue|yuan|yun)\s+(?:wei|ming|jia|hao|xiao|li|cheng|yu|jun|yong|lei|tao|feng|peng|chao|hui|bin|qiang|qing|an|shu|kai|jie|yang|hao|qiang|min|ping|jing|ting|li|na|juan|ying|hong|yan|lan|mei|lan|fang|qin|xia|yan|hua|yue|yuan|yun)$""".r),
     // IN: Indian naming patterns - patronymics, compound given names
     ("IN", """(?iu)\b(patel|singh|sharma|kumar|gupta|reddy|yadav|jain|agarwal|verma|shah|mehta|rao|nair|menon|iyer|venkataraman|subramanian|gandhi|modi|bose|chatterjee|mukherjee|banerjee|ghosh|das|dutta|sarkar|roy|chakraborty|sengupta|basu|pal|mandal|biswas|kar|dhar|sinha|jha|mishra|tiwari|dubey|pandey|shukla|trivedi|upadhyay|vyas|joshi|pathak|tripathi|chaturvedi|shastri|acharya|desai|parikh|vora|sanghvi|dalal)\b""".r),
     // CN: Additional Pinyin given name patterns (Wei, Ming, Jia, Hao, etc. with common CN surnames)
-    ("CN", """(?iu)\b(wang|li|zhang|liu|chen|yang|huang|zhao|wu|zhou|xu|sun|hu|zhu|gao|lin|he|guo|ma|liang|song|zheng|xie|han|feng|deng|cao|peng|xue|ye|yu|pan|du|dai|xia|jiang|tian|fang|shi|yao|zeng|xiao|cheng|lu|wei)\s+(?:wei|ming|jia|hao|xiao|li|cheng|yu|jun|yong|lei|tao|feng|peng|chao|hui|bin|qiang|qing|an|shu|kai|jie|hao|yang|hao)\b""".r),
+    ("CN", """(?iu)(?<!(?:wang|li|zhang|liu|chen|yang|huang|zhao|wu|zhou|xu|sun|hu|zhu|gao|lin|he|guo|ma|liang|song|zheng|xie|han|feng|deng|cao|peng|xue|ye|yu|pan|du|dai|xia|jiang|tian|fang|shi|yao|zeng|xiao|cheng|lu|wei)\s)\b(wang|li|zhang|liu|chen|yang|huang|zhao|wu|zhou|xu|sun|hu|zhu|gao|lin|he|guo|ma|liang|song|zheng|xie|han|feng|deng|cao|peng|xue|ye|yu|pan|du|dai|xia|jiang|tian|fang|shi|yao|zeng|xiao|cheng|lu|wei)\s+(?:wei|ming|jia|hao|xiao|li|cheng|yu|jun|yong|lei|tao|feng|peng|chao|hui|bin|qiang|qing|an|shu|kai|jie|hao|yang|hao)\b(?!\s+(?:wei|ming|jia|hao|xiao|li|cheng|yu|jun|yong|lei|tao|feng|peng|chao|hui|bin|qiang|qing|an|shu|kai|jie|hao|yang|hao)$)""".r),
     // TW: Additional Wade-Giles given name patterns with TW-skewed surnames
-    ("TW", """(?iu)\b(chen|lin|huang|chang|wu|wang|liu|yang|tsai|hsu|hsieh|lu|cheng|kuo|liao|tu|chou|su|hsiao|kang|fan|peng|tseng|chiang|tung|yeh|shih|chiu|chao|huo)\s+(?:chia|mei|wei|hsiao|hsu|tsai|chou|kuo|liao|tu|shih|chiang|tung|yeh|ching|hua|lan|ling|ping|shu|yun|an|chun|fang|hsiu|huai|hui|i|jen|jing|ju|jun|kao|kuan|kuo|li|lien|lin|ling|lu|mei|ming|ning|ping|shan|shu|shui|su|tai|ting|tsai|tsu|wan|wei|wen|wu|ya|yuan|yue|yun)\b""".r),
+    ("TW", """(?iu)(?<!(?:chen|lin|huang|chang|wu|wang|liu|yang|tsai|hsu|hsieh|lu|cheng|kuo|liao|tu|chou|su|hsiao|kang|fan|peng|tseng|chiang|tung|yeh|shih|chiu|chao|huo)\s)\b(chen|lin|huang|chang|wu|wang|liu|yang|tsai|hsu|hsieh|lu|cheng|kuo|liao|tu|chou|su|hsiao|kang|fan|peng|tseng|chiang|tung|yeh|shih|chiu|chao|huo)\s+(?:chia|mei|wei|hsiao|hsu|tsai|chou|kuo|liao|tu|shih|chiang|tung|yeh|ching|hua|lan|ling|ping|shu|yun|an|chun|fang|hsiu|huai|hui|i|jen|jing|ju|jun|kao|kuan|kuo|li|lien|lin|ling|lu|mei|ming|ning|ping|shan|shu|shui|su|tai|ting|tsai|tsu|wan|wei|wen|wu|ya|yuan|yue|yun)\b(?!\s+(?:chia|mei|wei|hsiao|hsu|tsai|chou|kuo|liao|tu|shih|chiang|tung|yeh|ching|hua|lan|ling|ping|shu|yun|an|chun|fang|hsiu|huai|hui|i|jen|jing|ju|jun|kao|kuan|kuo|li|lien|lin|ling|lu|mei|ming|ning|ping|shan|shu|shui|su|tai|ting|tsai|tsu|wan|wei|wen|wu|ya|yuan|yue|yun)$)""".r),
     // HK: Additional Cantonese given name elements with HK surnames
     ("HK", """(?iu)\b(chan|lee|wong|lam|cheung|leung|chow|ng|lau|ho|yip|tsang|fong|mak|tang|wan|ko|kwan|shum|yuen|lo|luk|chiu|ku|sin|yim)\s+(?:tai|siu|kwok|ka|man|chi|wing|yuk|kam|ching|hong|wai|yin|fai|kin|yiu|ming|chun|pui|shun|wah|yuk|man|kin|fai|ching|hong|wai|yin|pui|shun|yiu|chun|ming|tai|kwok|siu|ka|chi|wing|yuk|kam)\b""".r),
     // SG: Additional Hokkien/Teochew patterns + "Ah X" extended
@@ -455,6 +497,8 @@ object CountryDetector {
     ("CA", """(?iu)^(?!.*[\u4e00-\u9fff])\b[A-Z][a-z]+-[A-Z][a-z]+\s+(?!tan\b|lim\b|chen\b|lin\b|huang\b|chang\b|wu\b|wang\b|liu\b|yang\b|kim\b|lee\b|park\b|choi\b|jung\b|kang\b|ng\b|wong\b|chan\b)[A-Z][A-Za-z']+\b""".r),
     // GB: British knighthood honorific
     ("GB", """(?iu)^Sir\s+[A-Z]""".r),
+    // US: Anglo middle-initial bare person-name shape ("Given X. Surname", excluding JP surname endings)
+    ("US", """^[A-Z][a-z]+ [A-Z]\. (?!(?i:[a-z]*(?:moto|yama|oka|kawa|gawa|hara|bara|shima|jima|numa|sawa|zawa|bayashi|hayashi|iwa|saki|zaki|tani|mura|hama|shita|hashi|bashi|naka|aka)|(?:sa|ka|i|go|en|an|ku|sai)to)$)[A-Z][a-z]+$""".r),
     // NZ: Maori names with "Te", "Ngati", etc.
     ("NZ", """(?iu)\b(te\s+|ngati\s+|ngai\s+|hapu\s+|iwi\s+)[A-Z][a-z]+\b""".r),
     // TR: Turkish "oğlu" / "zade" suffixes
@@ -478,7 +522,7 @@ object CountryDetector {
     // AR: Italian-origin surnames common in Argentina
     ("AR", """(?iu)\b(bergoglio|peron|menem|kirchner|messi|maradona|borges|cortazar|sabato|bioy|casares|guiraldes|ferrari|romano|russo|conti|costa|dias|silva|oliveira|santos|pereira|almeida|lima|ribeiro|carvalho|pinto|cavalcanti|campos|vieira|monteiro|correia|teixeira|moreira|azevedo|fernandes|rodrigues|martins)\b""".r),
     // CN: Additional common given name elements (single char given names are common)
-    ("CN", """(?iu)\b(wang|li|zhang|liu|chen|yang|huang|zhao|wu|zhou|xu|sun|hu|zhu|gao|lin|he|guo|ma|liang|song|zheng|xie|han|feng|deng|cao|peng|xue|ye|yu|pan|du|dai|xia|jiang|tian|fang|shi|yao|zeng|xiao|cheng|lu|wei)\s+(?:wei|ming|jia|hao|xiao|li|cheng|yu|jun|yong|lei|tao|feng|peng|chao|hui|bin|qiang|qing|an|shu|kai|jie|yang|hao|qiang|min|ping|jing|ting|li|na|juan|ying|hong|yan|lan|mei|lan|fang|qin|xia|yan|hua|yue|yuan|yun)\b""".r),
+    ("CN", """(?iu)(?<!(?:wang|li|zhang|liu|chen|yang|huang|zhao|wu|zhou|xu|sun|hu|zhu|gao|lin|he|guo|ma|liang|song|zheng|xie|han|feng|deng|cao|peng|xue|ye|yu|pan|du|dai|xia|jiang|tian|fang|shi|yao|zeng|xiao|cheng|lu|wei)\s)\b(wang|li|zhang|liu|chen|yang|huang|zhao|wu|zhou|xu|sun|hu|zhu|gao|lin|he|guo|ma|liang|song|zheng|xie|han|feng|deng|cao|peng|xue|ye|yu|pan|du|dai|xia|jiang|tian|fang|shi|yao|zeng|xiao|cheng|lu|wei)\s+(?:wei|ming|jia|hao|xiao|li|cheng|yu|jun|yong|lei|tao|feng|peng|chao|hui|bin|qiang|qing|an|shu|kai|jie|yang|hao|qiang|min|ping|jing|ting|li|na|juan|ying|hong|yan|lan|mei|lan|fang|qin|xia|yan|hua|yue|yuan|yun)\b(?!\s+(?:wei|ming|jia|hao|xiao|li|cheng|yu|jun|yong|lei|tao|feng|peng|chao|hui|bin|qiang|qing|an|shu|kai|jie|yang|hao|qiang|min|ping|jing|ting|li|na|juan|ying|hong|yan|lan|mei|lan|fang|qin|xia|yan|hua|yue|yuan|yun)$)""".r),
     // HK: English given name + Cantonese surname (e.g., "John Chan", "Mary Lee")
     ("HK", """(?iu)\b(john|mary|david|peter|paul|michael|james|william|robert|thomas|charles|richard|joseph|andrew|steven|kevin|brian|george|edward|ronald|anthony|mark|donald|kenneth|jason|jeffrey|ryan|gary|timothy|jose|larry|jeff|frank|scott|eric|stephen|raymond|gregory|benjamin|samuel|patrick|alexander|jack|dennis|jerry|tyler|aaron|henry|douglas|jose|adam|zachary|nathan|kyle|justin|christian|sean|austin|brandon|matthew|joshua|dylan|nathan|ethan|jacob|noah|liam|mason|lucas|oliver|elijah|logan|caleb|aiden|owen|lucas|jayden|elijah|grayson|levi|isaac|gabriel|julian|mateo|david|john|peter|paul|mark|andrew|james|michael)\s+(chan|lee|wong|lam|cheung|leung|chow|ng|lau|ho|yip|tsang|fong|mak|tang|wan|ko|kwan|shum|yuen|lo|luk|chiu|ku|sin|yim)\b""".r),
     // SG: English given name + Chinese surname (e.g., "John Tan", "Mary Lim")
@@ -503,6 +547,10 @@ object CountryDetector {
   private val UkSortAccountPattern    = """\b\d{2}-\d{2}-\d{2}\s+\d{8}\b""".r
   private val HkHyphenSegmentedPattern = """^\s*(?:[A-Za-z]+(?:\s+[A-Za-z]+)*\s+)?\d{3}-\d{3}-\d{6}-\d{3}\s*$""".r
   private val HkHyphenCombinedPattern  = """^\s*(?:[A-Za-z]+(?:\s+[A-Za-z]+)*\s+)?\d{3}-\d{9,12}\s*$""".r
+  private val TwGroupedAccountPattern  = """^\s*\d{3}\s+\d{4}\s+\d{7}\s*$""".r
+  private val BrGroupedAccountPattern  = """^\s*\d{3}\s+\d{4}\s+\d{7}\s+\d\s*$""".r
+  private val ArCbuAccountPattern      = """^\s*\d{22}\s*$""".r
+  private val KeBareAccountPattern     = """^\s*\d{13}\s*$""".r
   private val PhonePattern = """\+(\d{1,3})\s*\d""".r
   private val CctldPattern = """\b[a-z0-9-]+\.([a-z]{2})\b""".r
 
@@ -955,6 +1003,9 @@ object CountryDetector {
   private val NonNameCuePattern =
     """(?iu)(?:\b(?:street|st\.?|road|rd\.?|avenue|ave\.?|boulevard|blvd\.?|lane|ln\.?|drive|apt|suite|floor|box|rue|calle|via|rua|straße|strasse|plaza|square|district|city|province|state|postcode|zip|inc\.?|ltd\.?|llc|corp\.?|gmbh|plc|sarl|sas|spa|srl|oyj|tbk|berhad|bhd|pte|sdn|pao|bank|group|holdings|company|limited|trust|fund|reinsurance|cement|telecom|construction|engineering|software)\b|[&/省市区區县縣路街号號樓楼])""".r
 
+  private val LatinInitialTokenPattern = """^[A-Z](?:\.[A-Z]){0,2}\.?$""".r
+  private val LatinNameWordPattern     = """^(?:[A-Z][a-z]+|[A-Z]['-][A-Za-z][a-z]+)(?:['-][A-Za-z][a-z]+)*$""".r
+
   def extractCandidates(text: String, gazetteer: GeoGazetteer, explicitHint: Option[String] = None): CountryCandidates = {
     val s          = text.trim
     val lower      = s.toLowerCase(java.util.Locale.ROOT)
@@ -1306,6 +1357,21 @@ object CountryDetector {
       if (!prefixCc.contains("GB") && UkSortAccountPattern.findFirstIn(s).isDefined) {
         addEvidence("GB", CountryEvidence.ExplicitHint("GB", "uk_sort_account"))
       }
+      // National account format shapes (guarded against leading 2-letter country prefix)
+      if (prefixCc.isEmpty) {
+        if (TwGroupedAccountPattern.matches(s)) {
+          addEvidence("TW", CountryEvidence.ExplicitHint("TW", "tw_account_format"))
+        }
+        if (BrGroupedAccountPattern.matches(s)) {
+          addEvidence("BR", CountryEvidence.ExplicitHint("BR", "br_account_format"))
+        }
+        if (ArCbuAccountPattern.matches(s)) {
+          addEvidence("AR", CountryEvidence.ExplicitHint("AR", "ar_account_format"))
+        }
+        if (KeBareAccountPattern.matches(s)) {
+          addEvidence("KE", CountryEvidence.ExplicitHint("KE", "ke_account_format"))
+        }
+      }
     }
     // HK hyphenated 3-digit clearing code + 9..12-digit branch/account (§9)
     if (!hasNonNameCue && (HkHyphenSegmentedPattern.matches(s) || HkHyphenCombinedPattern.matches(s))) {
@@ -1377,8 +1443,8 @@ object CountryDetector {
     val geoAnchors: List[(String, String, Double)] = List(
       ("VN", "VN", if (VnAnchor.findFirstIn(s).isDefined) 0.5 else 0.0),
       ("ID", "ID", if (IdAnchor.findFirstIn(s).isDefined) 0.5 else 0.0),
-      ("US", "US", if (UsStateZip.findFirstIn(s).isDefined || lower.contains("united states") || "\\busa\\b".r.findFirstIn(lower).isDefined) 0.6 else 0.0),
-      ("GB", "GB", if (UkPostcode.findFirstIn(s.toUpperCase(java.util.Locale.ROOT)).isDefined || lower.contains("united kingdom") || lower.contains("london")) 0.6 else 0.0),
+      ("US", "US", if (UsStateZip.findFirstIn(s).isDefined || UsStateTail.findFirstIn(s).isDefined || lower.contains("united states") || "\\busa\\b".r.findFirstIn(lower).isDefined || UsAnchor.findFirstIn(lower).isDefined) 0.6 else 0.0),
+      ("GB", "GB", if (UkPostcode.findFirstIn(s.toUpperCase(java.util.Locale.ROOT)).isDefined || lower.contains("united kingdom") || lower.contains("london") || GbAnchor.findFirstIn(lower).isDefined) 0.6 else 0.0),
       ("DE", "DE", if (DeStreet.findFirstIn(s).isDefined || lower.contains("germany") || lower.contains("deutschland")) 0.5 else 0.0),
       ("SG", "SG", if (SgAnchor.findFirstIn(lower).isDefined) 0.5 else 0.0),
       ("MY", "MY", if (MyAnchor.findFirstIn(lower).isDefined) 0.5 else 0.0),
@@ -1565,6 +1631,26 @@ object CountryDetector {
           }
         }
       }
+    }
+
+    // Last-resort Anglo prior for bare ASCII Latin person names with zero country evidence.
+    // Only fires when every evidence pass produced nothing, so it can never override a real signal.
+    if (
+      candidates.isEmpty &&
+      isBarePersonName &&
+      wordTokens.length >= 2 &&
+      wordTokens.length <= 3 &&
+      wordTokens.init.forall(t =>
+        LatinInitialTokenPattern.findFirstIn(t).isDefined ||
+        LatinNameWordPattern.findFirstIn(t).isDefined
+      ) &&
+      wordTokens.last.length >= 3 &&
+      LatinNameWordPattern.findFirstIn(wordTokens.last).isDefined
+    ) {
+      addEvidence(
+        "GB",
+        CountryEvidence.ScriptLanguage("latin_name_fallback", Some("English"), "GB", Some(0.5))
+      )
     }
 
     // Keep raw accumulated scores (no maxScore normalization), sort descending, take Top 5.
